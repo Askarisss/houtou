@@ -1,7 +1,7 @@
 #include "Header.h"
 
 std::string GetAppPath() {
-	return "C:\\travail\\iim\\jv\\A2\\les bases du c++\\ChronoSpacer 2\\x64\\Debug\\";
+	return "..\\x64\\Debug\\";
 }
 
 std::string GetAssetPath() {
