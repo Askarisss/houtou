@@ -1,5 +1,5 @@
 #include "Header.h"
-
+#include "GameManager.h"
 std::string GetAppPath() {
 	return "..\\x64\\Debug\\";
 }
@@ -13,8 +13,7 @@ int main()
 {
 	sf::RenderWindow window(sf::VideoMode(800, 600), "ChronoSpacer");
 	// Initialise everything below
-	
-
+	GameManager manager{};
 	sf::Clock clock;
 
 
@@ -31,7 +30,9 @@ int main()
 			}
 		}
 
+		manager.player.Update(deltaTime);
 		window.clear();
+		window.draw(manager.player.shape);
 		// Whatever I want to draw goes here
 
 		window.display();

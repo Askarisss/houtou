@@ -2,7 +2,10 @@
 
 Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos), runSpeed(runSpeed), walkSpeed(walkSpeed)
 {
-	comportement = std::make_unique<PlayerComportement>();
+	comportement = std::make_unique<OffensiveComportementPlayer>(this);
+	shape.setPosition({ 100,100 });
+	shape.setRadius(10);
+	shape.setFillColor(sf::Color(100, 250, 50));
 }
 
 sf::Vector2f Player::GetPosition()
@@ -27,5 +30,11 @@ void Player::SetPosition(sf::Vector2f pos)
 
 void Player::ChangeComportement(std::unique_ptr<PlayerComportement> newComportement)
 {
-	comportement = std::move(newComportement);
+	//comportement = std::move(newComportement);
+}
+
+void Player::Update(float dt)
+{
+	comportement->DetectInput(dt);
+	shape.setPosition(position);
 }
