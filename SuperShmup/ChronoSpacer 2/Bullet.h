@@ -29,6 +29,10 @@ private :
 
 public :
 
+	sf::CircleShape shape;
+
+	sf::Color color;
+
 	Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration);
 
 	void UpdateBullet(float deltaTime);
