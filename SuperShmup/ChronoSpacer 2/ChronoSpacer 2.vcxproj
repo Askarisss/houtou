@@ -145,11 +145,31 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="ChronoSpacer 2.cpp" />
-    <ClCompile Include="Source.cpp" />
+    <ClCompile Include="Collisionnable.cpp" />
+    <ClCompile Include="DefensiveComportementPlayer.cpp" />
+    <ClCompile Include="DefensivePhaseGM.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="GameManager.cpp" />
+    <ClCompile Include="OffensiveComportementPlayer.cpp" />
+    <ClCompile Include="OffensivePhaseGM.cpp" />
+    <ClCompile Include="Phase.cpp" />
+    <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerComportement.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Header.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="Collisionnable.h" />
+    <ClInclude Include="DefensiveComportementPlayer.h" />
+    <ClInclude Include="DefensivePhaseGM.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="GameManager.h" />
+    <ClInclude Include="OffensiveComportementPlayer.h" />
+    <ClInclude Include="OffensivePhaseGM.h" />
+    <ClInclude Include="Phase.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerComportement.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
