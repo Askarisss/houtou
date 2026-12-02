@@ -32,7 +32,12 @@ void OffensiveComportementPlayer::DetectInput(float dt)
         dir.x+=1;
     }
     dir = normalized(dir);
-    player->SetPosition({ pos.x + (dir.x* player->GetRunSpeed() * dt),pos.y + (dir.y * player->GetRunSpeed() * dt) });
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift)) {
+        player->SetPosition({ pos.x + (dir.x * player->GetWalkSpeed() * dt),pos.y + (dir.y * player->GetWalkSpeed() * dt) });
+    }
+    else {
+        player->SetPosition({ pos.x + (dir.x * player->GetRunSpeed() * dt),pos.y + (dir.y * player->GetRunSpeed() * dt) });
+    }
 }
 
 OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):player(player)
