@@ -11,5 +11,6 @@ class Collision
 	public:
 		Collision(sf::Vector2f center, float radius);
 		bool IsThereACollision(Collision other);
+		sf::CircleShape GetHitBoxShape();
 };
 
