@@ -11,6 +11,7 @@ Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position
 
 	collision = std::make_unique<Collision>();
 
+
 }
 
 
@@ -24,13 +25,24 @@ void Bullet::UpdateBullet(float deltaTime) {
 
 bool Bullet::IsBulletOutsideOfTheGameWindow() {
 
-	if (this->position.x + this->collision < 0) {
+	if (this->position.x + this->collision->GetRadius() < 0) {
 		return true;
 	}
 
-	if (this->position.x > windowX) {
+	if (this->position.x - this->collision->GetRadius() > windowX) {
 		return true;
 	}
+
+	if (this->position.y + this->collision->GetRadius() < 0) {
+		return true;
+	}
+
+	if (this->position.y - this->collision->GetRadius() > windowX) {
+		return true;
+	}
+
+	return false;
+
 
 }
 
@@ -41,10 +53,10 @@ Status Bullet::GetBulletStatus() {
 		return Status::TouchEnemy;
 	}
 
-	else if(){
-
+	else if(IsBulletOutsideOfTheGameWindow()){
+		return Status::TouchBordure;
 	}
 
-	return Status::None
+	return Status::None;
 
 }
