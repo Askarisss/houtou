@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "PlayerComportement.h"
 #include "OffensiveComportementPlayer.h"
+#include "Collision.h"
 class Player
 {
 private:
@@ -9,6 +10,7 @@ private:
 	float runSpeed;
 	float walkSpeed;
 	std::unique_ptr<PlayerComportement> comportement;
+	std::unique_ptr<Collision> collision;
 public:
 	sf::CircleShape shape;
 	Player(sf::Vector2f pos, float runSpeed, float WalkSpeed);

@@ -1,4 +1,15 @@
 #include "OffensiveComportementPlayer.h"
+#include <math.h>
+
+sf::Vector2f normalized(sf::Vector2f vector) {
+    float magnitude = sqrt((vector.x * vector.x) + (vector.y * vector.y));
+    if (magnitude != 0) {
+        return { vector.x / magnitude, vector.y / magnitude };
+    }
+    return vector;
+
+}
+
 
 void OffensiveComportementPlayer::DetectInput(float dt)
 {
@@ -20,7 +31,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     {
         dir.x+=1;
     }
-    
+    dir = normalized(dir);
     player->SetPosition({ pos.x + (dir.x* player->GetRunSpeed() * dt),pos.y + (dir.y * player->GetRunSpeed() * dt) });
 }
 

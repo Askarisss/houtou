@@ -3,9 +3,9 @@
 Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos), runSpeed(runSpeed), walkSpeed(walkSpeed)
 {
 	comportement = std::make_unique<OffensiveComportementPlayer>(this);
-	shape.setPosition({ 100,100 });
-	shape.setRadius(10);
+	shape = sf::CircleShape (20.f, 3);
 	shape.setFillColor(sf::Color(100, 250, 50));
+	collision = std::make_unique<Collision>();
 }
 
 sf::Vector2f Player::GetPosition()
@@ -37,4 +37,5 @@ void Player::Update(float dt)
 {
 	comportement->DetectInput(dt);
 	shape.setPosition(position);
+	collision->MoveCenter(position);
 }
