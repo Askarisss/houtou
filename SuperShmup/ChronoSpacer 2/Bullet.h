@@ -9,6 +9,8 @@ class Bullet
 {
 private :
 
+	sf::Vector2f position;
+
 	sf::Vector2f direction;
 
 	float speed;
@@ -19,7 +21,9 @@ private :
 
 public :
 
-	Bullet(sf::Vector2f direction, float speed, float acceleration);
+	Bullet(sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration);
+
+	void UpdateBullet(float deltaTime);
 
 };
 
