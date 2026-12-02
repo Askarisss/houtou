@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include "Collision.h"
 
 
 
@@ -13,6 +14,8 @@ private :
 	float speed;
 
 	float acceleration;
+
+	std::unique_ptr<Collision> collision;
 
 public :
 
