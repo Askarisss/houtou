@@ -39,3 +39,9 @@ void Player::Update(float dt)
 	shape.setPosition(position);
 	collision->MoveCenter(position);
 }
+
+std::shared_ptr<Collision> Player::GetCollision() {
+
+	return collision;
+
+}

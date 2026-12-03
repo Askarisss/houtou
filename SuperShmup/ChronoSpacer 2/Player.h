@@ -10,7 +10,8 @@ private:
 	float runSpeed;
 	float walkSpeed;
 	std::unique_ptr<PlayerComportement> comportement;
-	std::unique_ptr<Collision> collision;
+	std::shared_ptr<Collision> collision;
+
 public:
 	sf::CircleShape shape;
 	Player(sf::Vector2f pos, float runSpeed, float WalkSpeed);
@@ -20,5 +21,7 @@ public:
 	void SetPosition(sf::Vector2f pos);
 	void ChangeComportement(std::unique_ptr<PlayerComportement> newComportement);
 	void Update(float dt);
+
+	std::shared_ptr<Collision> GetCollision();
 };
 
