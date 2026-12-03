@@ -1,5 +1,9 @@
 #include "GameManager.h"
 
-GameManager::GameManager():player({{0,0},200,50})
+GameManager::GameManager(sf::RenderWindow& window):player({{0,0},200,50}),window(&window)
+{
+}
+
+void GameManager::Init()
 {
 }
