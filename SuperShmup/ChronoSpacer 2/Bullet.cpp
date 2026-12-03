@@ -1,15 +1,15 @@
 #include "Bullet.h"
 
- enum class Status{
-	None,
-	TouchEnemy,
-	TouchBordure
-};
+
 
 Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration) : targetCollision(targetCollision), position(position), direction(direction), speed(speed), acceleration(acceleration)
 {
 
-	collision = std::make_unique<Collision>();
+	collision = std::make_unique<Collision>(sf::Vector2f(0,0), 10);
+
+	shape.setPosition({ 100,100 });
+	shape.setRadius(10);
+	shape.setFillColor(sf::Color::Red);
 
 
 }
@@ -20,6 +20,10 @@ void Bullet::UpdateBullet(float deltaTime) {
 	this->speed += this->acceleration * deltaTime;
 
 	this->position += this->direction * this->speed * deltaTime;
+
+	collision->MoveCenter(position);
+
+	shape.setPosition(this->position);
 
 }
 
@@ -47,16 +51,18 @@ bool Bullet::IsBulletOutsideOfTheGameWindow() {
 }
 
 
-Status Bullet::GetBulletStatus() {
+BulletStatus Bullet::GetBulletStatus() {
 
 	if (collision->IsThereACollision(*targetCollision)) {
-		return Status::TouchEnemy;
+		std::cout << "Bullet a touch cible, destroy" << std::endl;
+		return BulletStatus::TouchEnemy;
 	}
 
 	else if(IsBulletOutsideOfTheGameWindow()){
-		return Status::TouchBordure;
+		std::cout << "Bullet touche bordure, destroy" << std::endl;
+		return BulletStatus::TouchBordure;
 	}
 
-	return Status::None;
+	return BulletStatus::None;
 
 }

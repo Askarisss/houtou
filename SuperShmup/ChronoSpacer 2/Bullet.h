@@ -3,11 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include "Collision.h"
 #include "Utils.h"
-
-
-enum class Status;
-
-
+#include "BulletStatus.h"
 
 class Bullet
 {
@@ -31,13 +27,13 @@ public :
 
 	sf::CircleShape shape;
 
-	sf::Color color;
+	sf::Color color = sf::Color::Red;
 
 	Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration);
 
 	void UpdateBullet(float deltaTime);
 
-	Status GetBulletStatus();
+	BulletStatus GetBulletStatus();
 
 };
 

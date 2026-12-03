@@ -146,6 +146,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="BulletStatus.cpp" />
     <ClCompile Include="ChronoSpacer 2.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="Collisionnable.cpp" />
@@ -161,6 +162,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bullet.h" />
+    <ClInclude Include="BulletStatus.h" />
     <ClInclude Include="Collisionnable.h" />
     <ClInclude Include="DefensiveComportementPlayer.h" />
     <ClInclude Include="DefensivePhaseGM.h" />

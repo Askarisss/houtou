@@ -1,5 +1,7 @@
 #include "Header.h"
 #include "GameManager.h"
+#include "Bullet.h"
+
 std::string GetAppPath() {
 	return "..\\x64\\Debug\\";
 }
@@ -17,6 +19,9 @@ int main()
 	sf::Clock clock;
 
 
+	std::unique_ptr<Bullet> bullet = std::make_unique<Bullet>(manager.player.GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0);
+
+
 	// Game loop
 	while (window.isOpen()) {
 		float deltaTime = clock.getElapsedTime().asSeconds();
@@ -31,9 +36,29 @@ int main()
 		}
 
 		manager.player.Update(deltaTime);
+		bullet->UpdateBullet(deltaTime);
+
+		if (bullet->GetBulletStatus() == BulletStatus::TouchBordure) {
+
+			bullet = nullptr;
+
+		}
+
+
+
 		window.clear();
-		window.draw(manager.player.shape);
 		// Whatever I want to draw goes here
+
+		window.draw(manager.player.shape);
+
+		if (bullet != nullptr) {
+			window.draw(bullet->shape);
+		}
+		
+
+
+
+
 
 		window.display();
 	}
