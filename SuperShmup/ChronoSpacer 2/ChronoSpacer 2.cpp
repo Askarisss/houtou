@@ -15,11 +15,11 @@ int main()
 {
 	sf::RenderWindow window(sf::VideoMode(800, 600), "ChronoSpacer");
 	// Initialise everything below
-	GameManager manager{};
+	GameManager manager{window};
 	sf::Clock clock;
 
 
-	std::unique_ptr<Bullet> bullet = std::make_unique<Bullet>(manager.player.GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0);
+	//std::unique_ptr<Bullet> bullet = std::make_unique<Bullet>(manager.player.GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0);
 
 
 	// Game loop
@@ -36,13 +36,13 @@ int main()
 		}
 
 		manager.player.Update(deltaTime);
-		bullet->UpdateBullet(deltaTime);
+		//bullet->UpdateBullet(deltaTime);
 
-		if (bullet->GetBulletStatus() == BulletStatus::TouchBordure) {
+		//if (bullet->GetBulletStatus() == BulletStatus::TouchBordure) {
 
-			bullet = nullptr;
+		//	bullet = nullptr;
 
-		}
+		//}
 
 
 
@@ -51,9 +51,9 @@ int main()
 
 		window.draw(manager.player.shape);
 
-		if (bullet != nullptr) {
-			window.draw(bullet->shape);
-		}
+		//if (bullet != nullptr) {
+		//	window.draw(bullet->shape);
+		//}
 		
 
 
