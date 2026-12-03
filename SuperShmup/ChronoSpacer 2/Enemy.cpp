@@ -13,7 +13,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	isDead = false;
 }
 
-void Enemy::TakeAHit(int damage = 1)
+void Enemy::TakeAHit(int damage)
 {
 	healthPoint -= damage;
 	if (healthPoint <= 0)
@@ -21,7 +21,7 @@ void Enemy::TakeAHit(int damage = 1)
 }
 
 
-void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox = false)
+void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox)
 {
 	window.draw(shape);
 	if (drawHitbox) 
