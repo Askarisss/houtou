@@ -31,6 +31,11 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     {
         dir.x+=1;
     }
+    //if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+    //{
+    //    player->GetAllBulletsPtr()->push_front(std::make_unique<Bullet>(player->GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0));
+    //}
+
     dir = normalized(dir);
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift)) {
         player->SetPosition({ pos.x + (dir.x * player->GetWalkSpeed() * dt),pos.y + (dir.y * player->GetWalkSpeed() * dt) });
@@ -40,6 +45,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     }
 }
 
-OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):player(player)
+OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):
+    player(player)
 {
 }

@@ -35,7 +35,7 @@ int main()
 			}
 		}
 
-		manager.player.Update(deltaTime);
+		manager.Update(deltaTime);
 		//bullet->UpdateBullet(deltaTime);
 
 		//if (bullet->GetBulletStatus() == BulletStatus::TouchBordure) {
@@ -49,7 +49,7 @@ int main()
 		window.clear();
 		// Whatever I want to draw goes here
 
-		window.draw(manager.player.shape);
+		manager.Draw();
 
 		//if (bullet != nullptr) {
 		//	window.draw(bullet->shape);
@@ -61,5 +61,6 @@ int main()
 
 
 		window.display();
+		manager.DestroyBullets();
 	}
 }

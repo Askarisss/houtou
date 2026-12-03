@@ -1,7 +1,8 @@
 #pragma once
 #include "PlayerComportement.h"
 #include "Player.h"
-
+#include "Bullet.h"
+#include <list>
 class Player;
 
 class OffensiveComportementPlayer 
@@ -11,5 +12,6 @@ public :
 	void DetectInput(float dt) override;
 	OffensiveComportementPlayer(Player* player);
 	Player* player;
+	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 };
 

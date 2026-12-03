@@ -3,6 +3,8 @@
 #include "PlayerComportement.h"
 #include "OffensiveComportementPlayer.h"
 #include "Collision.h"
+#include <list>
+#include "Bullet.h"
 class Player
 {
 private:
@@ -11,6 +13,7 @@ private:
 	float walkSpeed;
 	std::unique_ptr<PlayerComportement> comportement;
 	std::shared_ptr<Collision> collision;
+	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 
 public:
 	sf::CircleShape shape;
@@ -21,6 +24,7 @@ public:
 	void SetPosition(sf::Vector2f pos);
 	void ChangeComportement(std::unique_ptr<PlayerComportement> newComportement);
 	void Update(float dt);
+	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 
 	std::shared_ptr<Collision> GetCollision();
 };

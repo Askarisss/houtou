@@ -6,6 +6,8 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	shape = sf::CircleShape (20.f, 3);
 	shape.setFillColor(sf::Color(100, 250, 50));
 	collision = std::make_unique<Collision>();
+	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
+	bullets->push_front(std::make_unique<Bullet>(GetCollision(), sf::Vector2f(200, 200), sf::Vector2f(0, -1), 100, 0));
 }
 
 sf::Vector2f Player::GetPosition()
@@ -38,6 +40,11 @@ void Player::Update(float dt)
 	comportement->DetectInput(dt);
 	shape.setPosition(position);
 	collision->MoveCenter(position);
+}
+
+std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Player::GetAllBulletsPtr()
+{
+	return bullets;
 }
 
 std::shared_ptr<Collision> Player::GetCollision() {

@@ -7,7 +7,7 @@ Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position
 
 	collision = std::make_unique<Collision>(sf::Vector2f(0,0), 10);
 
-	shape.setPosition({ 100,100 });
+	shape.setPosition({ 200,200 });
 	shape.setRadius(10);
 	shape.setFillColor(sf::Color::Red);
 
