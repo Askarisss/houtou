@@ -1,7 +1,7 @@
 #include "GameManager.h"
 
 GameManager::GameManager(sf::RenderWindow& window) :
-	player({ { 0,0 },200,50 }),
+	player({ { 100,300 },200,50 }),
 	window(&window),
 	enemy(100, 100,50,0,200,0,70)
 {
@@ -73,7 +73,7 @@ void GameManager::Draw()
 
 void GameManager::DrawOffense()
 {
-	window->draw(player.shape);
+	player.Draw(*window,true);
 	DrawBullets();
 	enemy.Draw(*window);
 }
