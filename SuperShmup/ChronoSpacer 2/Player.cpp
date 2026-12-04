@@ -65,6 +65,7 @@ void Player::Init()
 {
 	offense->Init();
 	defense->Init();
+	comportement = std::move(offense);
 
 }
 

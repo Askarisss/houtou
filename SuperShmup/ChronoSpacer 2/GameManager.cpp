@@ -12,7 +12,6 @@ void GameManager::Init()
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
 	player.Init();
-	player.ChangeComportement(true);
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision());
 }

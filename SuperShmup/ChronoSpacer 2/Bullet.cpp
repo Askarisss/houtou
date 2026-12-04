@@ -2,7 +2,7 @@
 
 
 
-Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration) : targetCollision(targetCollision), position(position), direction(direction), speed(speed), acceleration(acceleration)
+Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration/*, sf::Color color = sf::Color::Red*/) : targetCollision(targetCollision), position(position), direction(direction), speed(speed), acceleration(acceleration)/*, color(color)*/
 {
 
 	collision = std::make_unique<Collision>(sf::Vector2f(0,0), 10);
