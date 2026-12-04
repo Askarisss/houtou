@@ -19,13 +19,14 @@ void GameManager::Init()
 void GameManager::UpdateBullets(float deltaTime)
 {
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemyBullets, playerBullets };
+	bool touchedPlayer = false;
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
 		while (it != bullets[i]->end()) {
 			(*it)->UpdateBullet(deltaTime);
 			BulletStatus status = (*it)->GetBulletStatus();
-			if (status == BulletStatus::TouchBordure) {
+			if (status == BulletStatus::TouchBordure || touchedPlayer) {
 				bulletsToDestroy.push_front(std::move((*it)));
 				it = bullets[i]->erase(it);
 				continue;
@@ -34,7 +35,7 @@ void GameManager::UpdateBullets(float deltaTime)
 				if (status == BulletStatus::TouchEnemy) {
 					bulletsToDestroy.push_front(std::move((*it)));
 					it = bullets[i]->erase(it);
-					if (i == 0) {
+					if (i == 1) {
 						enemy.TakeAHit();
 					}
 					else {
@@ -43,6 +44,7 @@ void GameManager::UpdateBullets(float deltaTime)
 							//player.Init();
 							screen = State::Defense;
 							cooldownTimer = 0;
+							touchedPlayer = true;
 
 						}
 						else {
@@ -115,7 +117,7 @@ void GameManager::UpdateDefense(float deltaTime)
 	UpdateBullets(deltaTime);
 	enemy.Update(deltaTime);
 	cooldownTimer += deltaTime;
-	if (cooldownTimer < defenseCooldown) {
+	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
 		player.ChangeComportement(true);
 	}
