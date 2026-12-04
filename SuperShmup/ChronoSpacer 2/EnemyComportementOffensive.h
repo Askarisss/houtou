@@ -18,6 +18,7 @@ class EnemyComportementOffensive
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
+		void BeginComportement() override;
 		void ShootForward();
 };
 

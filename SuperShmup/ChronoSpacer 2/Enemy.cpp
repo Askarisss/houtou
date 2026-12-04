@@ -54,6 +54,38 @@ void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision)
 	playerCollision = newPlayerCollision;
 }
 
+void Enemy::MoveTowards(sf::Vector2f target, float dt)
+{
+	sf::Vector2f newDirection = { target.x - position.x, target.y - position.y };
+	float newDirectionMagnitude = sqrtf(newDirection.x * newDirection.x + newDirection.y * newDirection.y);
+
+	direction = { newDirection.x / newDirectionMagnitude, newDirection.y / newDirectionMagnitude };
+	
+	MovePosition(position + (direction * speed * dt));
+}
+
+void Enemy::ChangeComportement(bool isNewComportementOffense)
+{
+	if (isNewComportementOffense) 
+	{
+		//if (dynamic_cast<EnemyComportementOffensive*>(currentComportement) != nullptr) 
+		//{
+
+		//}
+	}
+}
+
+void Enemy::SwitchComportement()
+{
+	std::unique_ptr<EnemyComportement> transitionComportement;
+
+	transitionComportement = std::move(currentComportement);
+	currentComportement = std::move(inactiveComportement);
+	inactiveComportement = std::move(transitionComportement);
+
+	currentComportement->BeginComportement();
+}
+
 std::shared_ptr<Collision> Enemy::GetCollision()
 {
 	return collision;

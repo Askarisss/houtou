@@ -39,8 +39,8 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 
         if (bulletCooldownTimer >= bulletCooldown) {
 
-            bullets->push_front(std::make_unique<Bullet>(player->enemyCollision, player->GetPosition() + offset, sf::Vector2f(0, -1), 100, 0));
-            bulletCooldownTimer = 0.f;
+            //bullets->push_front(std::make_unique<Bullet>(player->enemyCollision, player->GetPosition() + offset, sf::Vector2f(0, -1), 100, 0));
+            //bulletCooldownTimer = 0.f;
         }
 
 

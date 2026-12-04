@@ -21,7 +21,9 @@ class Enemy
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		bool isDead;
 		std::unique_ptr<EnemyComportement> currentComportement;
+		std::unique_ptr<EnemyComportement> inactiveComportement;
 		std::shared_ptr<Collision> playerCollision;
+
 
 	public:
 		Enemy(float heathPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY);
@@ -31,6 +33,9 @@ class Enemy
 		void MovePosition(sf::Vector2f newPosition);
 		bool IsDead();
 		void SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision);
+		void MoveTowards(sf::Vector2f target, float dt);
+		void ChangeComportement(bool isNewComportementOffense);
+		void SwitchComportement();
 
 
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
