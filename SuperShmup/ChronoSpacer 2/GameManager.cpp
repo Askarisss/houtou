@@ -41,6 +41,7 @@ void GameManager::UpdateBullets(float deltaTime)
 					else {
 						if (screen == State::Offense) {
 							player.ChangeComportement(false);
+							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
 							cooldownTimer = 0;

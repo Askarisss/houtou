@@ -8,7 +8,12 @@ void EnemyComportementDefensive::Update(float dt)
 	}
 	else 
 	{
-		//ShootFromRandomSpawner();
+		shootTimer += dt;
+		if (shootTimer >= shootCooldown) 
+		{
+			shootTimer = 0;
+			ShootFromRandomSpawner();
+		}
 	}
 }
 
@@ -29,11 +34,11 @@ void EnemyComportementDefensive::ShootFromRandomSpawner()
 			break;
 
 		case 3:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerNorth, sf::Vector2f{ 0,1 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerNorth, sf::Vector2f{ 0,-1 }, 150, 0));
 			break;
 
 		case 4:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerSouth, sf::Vector2f{ 0,-1 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerSouth, sf::Vector2f{ 0,1 }, 150, 0));
 			break;
 
 		default:
@@ -45,6 +50,12 @@ void EnemyComportementDefensive::ShootFromRandomSpawner()
 EnemyComportementDefensive::EnemyComportementDefensive(Enemy* enemy)
 	: enemy(enemy)
 {
+	shootCooldown = 0.3f;
+	shootTimer = 0;
+
 	bullets = enemy->GetAllBulletsPtr();
-	bulletSpawnerNorth = { 0, 100 };
+	bulletSpawnerEast = { windowX/2 + 100, windowY/2 };
+	bulletSpawnerWest = { windowX/2 - 100, windowY/2 };
+	bulletSpawnerNorth = { windowX/2, windowY/2 + 100 };
+	bulletSpawnerSouth = { windowX/2, windowY/2 - 100 };
 }
