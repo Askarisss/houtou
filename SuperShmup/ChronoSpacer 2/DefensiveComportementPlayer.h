@@ -14,11 +14,11 @@ public:
 	void DetectInput(float dt) override;
 	void Draw(sf::RenderWindow& window) override;
 	void Init() override;
+	void Begin() override;
+	void End() override;
 	DefensiveComportementPlayer(Player* player);
 	Player* player;
 	std::unique_ptr<Shield> shield;
-
-	void Begin();
 
 
 };

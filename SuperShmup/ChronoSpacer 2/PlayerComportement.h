@@ -8,5 +8,6 @@ public:
 	virtual void Init()=0;
 	virtual void Draw(sf::RenderWindow& window)=0;
 	virtual void Begin() = 0;
+	virtual void End() = 0;
 };
 
