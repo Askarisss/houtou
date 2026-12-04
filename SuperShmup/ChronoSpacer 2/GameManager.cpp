@@ -1,9 +1,9 @@
 #include "GameManager.h"
 
 GameManager::GameManager(sf::RenderWindow& window) :
-	player({ { 0,0 },200,50 }),
+	player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
 	window(&window),
-	enemy(100, 100,50,0,200,0,70)
+	enemy(100, 100,50,0, windowX ,0,70)
 {
 }
 
