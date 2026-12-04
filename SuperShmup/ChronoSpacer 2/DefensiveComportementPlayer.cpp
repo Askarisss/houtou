@@ -40,6 +40,10 @@ void DefensiveComportementPlayer::Init() {
 
 }
 
+void DefensiveComportementPlayer::End()
+{
+}
+
 
 DefensiveComportementPlayer::DefensiveComportementPlayer(Player* player) :
     player(player)

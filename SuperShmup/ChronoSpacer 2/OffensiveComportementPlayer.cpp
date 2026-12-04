@@ -76,3 +76,7 @@ void OffensiveComportementPlayer::Draw(sf::RenderWindow& window)
 void OffensiveComportementPlayer::Begin() {
 
 }
+
+void OffensiveComportementPlayer::End()
+{
+}

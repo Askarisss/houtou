@@ -39,12 +39,14 @@ void Player::SetPosition(sf::Vector2f pos)
 
 void Player::ChangeComportement(bool isOffensive)
 {
+	comportement->Begin();
 	if (isOffensive) {
+		comportement->End();
 		comportement = offense.get();
 	}
 	else {
+		comportement->End();
 		comportement = defense.get();
-		comportement->Begin();
 	}
 }
 

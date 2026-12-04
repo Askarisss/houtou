@@ -12,10 +12,11 @@ class OffensiveComportementPlayer
 public : 
 	void DetectInput(float dt) override;
 	void Init() override;
+	void Begin() override;
+	void End() override;
 	OffensiveComportementPlayer(Player* player);
 	Player* player;
 	void Draw(sf::RenderWindow& window);
-	void Begin();
 
 private:
 

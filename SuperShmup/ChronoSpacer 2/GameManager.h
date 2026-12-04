@@ -21,7 +21,7 @@ public:
 	Enemy enemy;
 	State screen = State::Offense;
 	sf::RenderWindow* window;
-	float defenseCooldown =30.0f;
+	float defenseCooldown =20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
 	//std::shared_ptr<DefensiveComportementPlayer> defensivePlayer;
