@@ -47,6 +47,11 @@ std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Player::GetAllBulletsPtr()
 	return bullets;
 }
 
+void Player::Init()
+{
+	comportement->Init();
+}
+
 std::shared_ptr<Collision> Player::GetCollision() {
 
 	return collision;

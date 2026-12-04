@@ -25,7 +25,7 @@ public:
 	void ChangeComportement(std::unique_ptr<PlayerComportement> newComportement);
 	void Update(float dt);
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
-
+	void Init();
 	std::shared_ptr<Collision> GetCollision();
 };
 

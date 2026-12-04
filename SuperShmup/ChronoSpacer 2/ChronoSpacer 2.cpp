@@ -16,6 +16,7 @@ int main()
 	sf::RenderWindow window(sf::VideoMode(800, 600), "ChronoSpacer");
 	// Initialise everything below
 	GameManager manager{window};
+	manager.Init();
 	sf::Clock clock;
 
 

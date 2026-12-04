@@ -10,6 +10,7 @@ class OffensiveComportementPlayer
 {
 public : 
 	void DetectInput(float dt) override;
+	void Init() override;
 	OffensiveComportementPlayer(Player* player);
 	Player* player;
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
