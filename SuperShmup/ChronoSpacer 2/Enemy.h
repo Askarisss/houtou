@@ -24,6 +24,7 @@ class Enemy
 		std::unique_ptr<EnemyComportement> currentComportement;
 		std::unique_ptr<EnemyComportement> inactiveComportement;
 		std::shared_ptr<Collision> playerCollision;
+		std::shared_ptr<Collision> shieldCollision;
 
 
 	public:
@@ -33,7 +34,7 @@ class Enemy
 		void Draw(sf::RenderWindow& window, bool drawHitbox = false);
 		void MovePosition(sf::Vector2f newPosition);
 		bool IsDead();
-		void SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision);
+		void SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision, std::shared_ptr<Collision> newShieldCollision = nullptr);
 		void MoveTowards(sf::Vector2f target, float dt);
 		void ChangeComportement(bool isNewComportementOffense);
 		void SwitchComportement();

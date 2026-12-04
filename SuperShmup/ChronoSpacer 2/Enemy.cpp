@@ -50,9 +50,10 @@ bool Enemy::IsDead()
 	return isDead;
 }
 
-void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision)
+void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision, std::shared_ptr<Collision> newShieldCollision)
 {
 	playerCollision = newPlayerCollision;
+	shieldCollision = newShieldCollision;
 }
 
 void Enemy::MoveTowards(sf::Vector2f target, float dt)
@@ -69,9 +70,16 @@ void Enemy::ChangeComportement(bool isNewComportementOffense)
 {
 	if (isNewComportementOffense) 
 	{
-		if (dynamic_cast<EnemyComportementOffensive*>(currentComportement.get()) != nullptr) 
+		if (!(dynamic_cast<EnemyComportementOffensive*>(currentComportement.get()) != nullptr))
 		{
-
+			SwitchComportement();
+		}
+	}
+	else 
+	{
+		if (dynamic_cast<EnemyComportementOffensive*>(currentComportement.get()) != nullptr)
+		{
+			SwitchComportement();
 		}
 	}
 }
