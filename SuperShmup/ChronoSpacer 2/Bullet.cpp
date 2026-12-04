@@ -9,6 +9,7 @@ Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position
 
 	shape.setPosition({ 200,200 });
 	shape.setRadius(10);
+	shape.setOrigin(shape.getLocalBounds().height / 2, shape.getLocalBounds().width / 2);
 	shape.setFillColor(sf::Color::Red);
 
 
