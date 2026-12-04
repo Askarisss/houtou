@@ -12,7 +12,7 @@ void GameManager::Init()
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
 	player.Init();
-	//player.SetEnemy()
+	player.SetEnemy(enemy.GetCollision());
 }
 
 void GameManager::UpdateBullets(float deltaTime)
@@ -31,10 +31,10 @@ void GameManager::UpdateBullets(float deltaTime)
 			}
 			else {
 				if (status == BulletStatus::TouchEnemy) {
-					//bulletsToDestroy.push_front(std::move((*it)));
-					//it = bullets[i]->erase(it);
-					//enemy.TakeAHit();
-					//continue;
+					bulletsToDestroy.push_front(std::move((*it)));
+					it = bullets[i]->erase(it);
+					enemy.TakeAHit();
+					continue;
 				}
 			}
 			it++;
@@ -46,7 +46,7 @@ void GameManager::Draw()
 {
 	window->draw(player.shape);
 	DrawBullets();
-
+	enemy.Draw(*window);
 
 }
 
@@ -67,6 +67,7 @@ void GameManager::Update(float deltaTime)
 {
 	player.Update(deltaTime);
 	UpdateBullets(deltaTime);
+	enemy.Update(deltaTime);
 }
 
 void GameManager::DestroyBullets()
