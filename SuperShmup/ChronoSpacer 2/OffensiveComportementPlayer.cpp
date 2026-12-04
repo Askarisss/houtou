@@ -15,6 +15,9 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 {
     sf::Vector2f dir;
     sf::Vector2f pos = player->GetPosition();
+
+    bulletCooldownTimer += dt;
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
     {
         dir.y -= 1;
@@ -33,8 +36,18 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
     {
-        bullets->push_front(std::make_unique<Bullet>(player->GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0));
+
+        if (bulletCooldownTimer >= bulletCooldown) {
+
+            bullets->push_front(std::make_unique<Bullet>(player->GetCollision(), player->GetPosition() + offset, sf::Vector2f(0, -1), 100, 0));
+            bulletCooldownTimer = 0.f;
+        }
+
+
+
     }
+
+        
 
     dir = normalized(dir);
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift)) {
@@ -53,4 +66,6 @@ void OffensiveComportementPlayer::Init()
 OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):
     player(player)
 {
+
+    bulletCooldownTimer = bulletCooldown;
 }

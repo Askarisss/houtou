@@ -3,7 +3,7 @@
 Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos), runSpeed(runSpeed), walkSpeed(walkSpeed)
 {
 	comportement = std::make_unique<OffensiveComportementPlayer>(this);
-	shape = sf::CircleShape (20.f, 3);
+	shape = sf::CircleShape (playerSize, 3);
 	shape.setFillColor(sf::Color(100, 250, 50));
 	collision = std::make_unique<Collision>();
 	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
