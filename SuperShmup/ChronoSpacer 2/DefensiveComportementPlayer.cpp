@@ -51,5 +51,5 @@ DefensiveComportementPlayer::DefensiveComportementPlayer(Player* player) :
 
 void DefensiveComportementPlayer::Begin() {
 
-    player->SetPosition(sf::Vector2f(windowX / 2  - playerSize, windowY / 2  - playerSize));
+    player->SetPosition(sf::Vector2f(windowX / 2, windowY / 2));
 }
