@@ -52,4 +52,5 @@ DefensiveComportementPlayer::DefensiveComportementPlayer(Player* player) :
 void DefensiveComportementPlayer::Begin() {
 
     player->SetPosition(sf::Vector2f(windowX / 2, windowY / 2));
+    shield->shieldBegin(player->GetPosition());
 }

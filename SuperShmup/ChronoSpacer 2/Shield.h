@@ -15,13 +15,13 @@ private:
 
 	sf::Color color = sf::Color::Yellow;
 
-	float Xsize = 10.f;
+	float Xsize = 50.f;
 
-	float Ysize = 2.f;
+	float Ysize = 6.f;
 
-	sf::Vector2f playerCenterPosition = sf::Vector2f(0, 0);
+	sf::Vector2f playerPosition = sf::Vector2f(0, 0);
 
-	float distanceShieldPlayer = 10.f;
+	float distanceShieldPlayer = 40.f;
 
 
 public :

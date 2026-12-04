@@ -8,22 +8,27 @@ Shield::Shield() {
 	shape.setPosition({ 200,200 });
 	shape.setSize(sf::Vector2f(Xsize, Ysize));
 	shape.setFillColor(color);
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
 
 }
 
 
 void Shield::shieldBegin(sf::Vector2f playerPos) {
 
-	playerCenterPosition = sf::Vector2f(playerPos.x + (playerSize / 2),playerPos.y - (playerSize / 2));
+	position = sf::Vector2f(playerPos.x , playerPos.y - distanceShieldPlayer);
 
-	position = sf::Vector2f(playerCenterPosition.x , playerCenterPosition.y - distanceShieldPlayer);
+	playerPosition = playerPos;
+
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
 }
 
 void Shield::GoUp() {
 
 	shape.setSize(sf::Vector2f(Xsize, Ysize));
 
-	position = sf::Vector2f(playerCenterPosition.x, playerCenterPosition.y - distanceShieldPlayer);
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
+
+	position = sf::Vector2f(playerPosition.x, playerPosition.y - distanceShieldPlayer);
 
 }
 
@@ -31,7 +36,9 @@ void Shield::GoDown() {
 
 	shape.setSize(sf::Vector2f(Xsize, Ysize));
 
-	position = sf::Vector2f(playerCenterPosition.x, playerCenterPosition.y + distanceShieldPlayer);
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
+
+	position = sf::Vector2f(playerPosition.x, playerPosition.y + distanceShieldPlayer);
 
 }
 
@@ -39,7 +46,9 @@ void Shield::GoLeft() {
 
 	shape.setSize(sf::Vector2f(Ysize, Xsize));
 
-	position = sf::Vector2f(playerCenterPosition.x - distanceShieldPlayer, playerCenterPosition.y);
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
+
+	position = sf::Vector2f(playerPosition.x + distanceShieldPlayer, playerPosition.y);
 
 }
 
@@ -47,7 +56,9 @@ void Shield::GoRight() {
 
 	shape.setSize(sf::Vector2f(Ysize, Xsize));
 
-	position = sf::Vector2f(playerCenterPosition.x + distanceShieldPlayer, playerCenterPosition.y);
+	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
+
+	position = sf::Vector2f(playerPosition.x - distanceShieldPlayer, playerPosition.y);
 
 }
 
