@@ -1,14 +1,26 @@
 #pragma once
 #include "Enemy.h"
+#include "EnemyComportement.h"
+#include <list>
+#include <iostream>
+class Enemy;
+
 
 class EnemyComportementDefensive
-	:EnemyComportement
+	 : public EnemyComportement
 {
 	private:
 		Enemy* enemy;
+		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
+		sf::Vector2f bulletSpawnerEast;
+		sf::Vector2f bulletSpawnerWest;
+		sf::Vector2f bulletSpawnerNorth;
+		sf::Vector2f bulletSpawnerSouth;
 
 	public:
+		EnemyComportementDefensive(Enemy* enemy);
 		void Update(float dt) override;
 		void BeginComportement() override;
+		void ShootFromRandomSpawner();
 };
 
