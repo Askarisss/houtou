@@ -29,7 +29,7 @@ public :
 
 	sf::Color color = sf::Color::Red;
 
-	Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration/*, sf::Color color = sf::Color::Red*/);
+	Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration, sf::Color color = sf::Color::Red);
 
 	void UpdateBullet(float deltaTime);
 
