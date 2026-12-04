@@ -28,7 +28,7 @@ public:
 	std::list<std::unique_ptr<Bullet>>& GetAllBulletsRef();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();
-	std::unique_ptr<PlayerComportement> comportement;
+	PlayerComportement* comportement;
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
 };
