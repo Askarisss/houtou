@@ -11,7 +11,7 @@ class Enemy
 		float speed;
 		sf::CircleShape shape;
 		sf::Vector2f position;
-		Collision collision;
+		std::shared_ptr<Collision> collision;
 		float minPosX;
 		float maxPosX;
 		float minPosY;
@@ -27,6 +27,7 @@ class Enemy
 		void MovePosition(sf::Vector2f newPosition);
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 		bool IsDead();
+		std::shared_ptr<Collision> GetCollision();
 
 };
 

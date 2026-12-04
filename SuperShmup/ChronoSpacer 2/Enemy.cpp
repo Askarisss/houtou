@@ -8,7 +8,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	shape.setOrigin(shape.getLocalBounds().height / 2, shape.getLocalBounds().width / 2);
 	shape.setFillColor({ 150,50,50,255 });
 	shape.setPosition(position);
-	collision = Collision(position, size);
+	collision = std::make_shared<Collision>(position, size);
 	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
 	isDead = false;
 	direction = { 1,1 };
@@ -27,7 +27,7 @@ void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox)
 	window.draw(shape);
 	if (drawHitbox) 
 	{
-		window.draw(collision.GetHitBoxShape());
+		window.draw(collision->GetHitBoxShape());
 	}
 }
 
@@ -35,7 +35,7 @@ void Enemy::MovePosition(sf::Vector2f newPosition)
 {
 	position = newPosition;
 	shape.setPosition(position);
-	collision.MoveCenter(position);
+	collision->MoveCenter(position);
 }
 
 std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Enemy::GetAllBulletsPtr()
@@ -46,6 +46,11 @@ std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Enemy::GetAllBulletsPtr()
 bool Enemy::IsDead()
 {
 	return isDead;
+}
+
+std::shared_ptr<Collision> Enemy::GetCollision()
+{
+	return collision;
 }
 
 void Enemy::Update(float dt)
@@ -67,11 +72,6 @@ void Enemy::Update(float dt)
 		direction.y = 1;
 	}
 
-	std::cout << "direction : (" << direction.x << ", " << direction.y << ")" << std::endl;
-
 	MovePosition(position + (direction * speed * dt));
-	
-	std::cout << "position : (" << position.x << ", " << position.y << ")" << std::endl;
-
 }
 
