@@ -40,7 +40,6 @@ public:
 	void UpdateOffense(float deltaTime);
 	void DestroyBullets();
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> playerBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
 
 };
