@@ -2,7 +2,7 @@
 
 
 
-Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration,sf::Color color ) : targetCollision(targetCollision), position(position), direction(direction), speed(speed), acceleration(acceleration), color(color)
+Bullet::Bullet(std::shared_ptr<Collision> targetCollision, sf::Vector2f position, sf::Vector2f direction, float speed, float acceleration, std::shared_ptr<Collision> shieldCollision, sf::Color color ) : targetCollision(targetCollision), shieldCollision(shieldCollision), position(position), direction(direction), speed(speed), acceleration(acceleration), color(color)
 {
 
 	collision = std::make_unique<Collision>(sf::Vector2f(0,0), 10);
@@ -57,6 +57,15 @@ BulletStatus Bullet::GetBulletStatus() {
 	if (collision->IsThereACollision(*targetCollision)) {
 		std::cout << "Bullet a touch cible, destroy" << std::endl;
 		return BulletStatus::TouchEnemy;
+	}
+
+	else if (shieldCollision != nullptr) {
+
+		if (collision->IsThereACollision(*shieldCollision)) {
+			std::cout << "Bullet a touch shield, destroy" << std::endl;
+			return BulletStatus::TouchBordure;
+		}
+
 	}
 
 	else if(IsBulletOutsideOfTheGameWindow()){

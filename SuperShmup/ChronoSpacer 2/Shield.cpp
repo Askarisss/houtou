@@ -3,7 +3,7 @@
 
 Shield::Shield() {
 
-	collision = std::make_unique<Collision>(sf::Vector2f(0, 0), 10);
+	collision = std::make_shared<Collision>(sf::Vector2f(0, 0), 10);
 
 	shape.setPosition({ 200,200 });
 	shape.setSize(sf::Vector2f(Xsize, Ysize));
@@ -68,5 +68,11 @@ void Shield::Draw() {
 
 	shape.setPosition(position);
 
+
+}
+
+std::shared_ptr<Collision> Shield::GetCollision() {
+
+	return collision;
 
 }

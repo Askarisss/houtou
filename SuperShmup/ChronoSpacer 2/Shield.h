@@ -11,7 +11,7 @@ private:
 
 	sf::Vector2f position;
 
-	std::unique_ptr<Collision> collision;
+	std::shared_ptr<Collision> collision;
 
 	sf::Color color = sf::Color::Yellow;
 
@@ -39,6 +39,8 @@ public :
 	void GoDown();
 
 	void Draw();
+
+	std::shared_ptr<Collision> GetCollision();
 
 
 
