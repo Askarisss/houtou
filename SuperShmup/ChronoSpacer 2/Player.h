@@ -11,7 +11,6 @@ private:
 	sf::Vector2f position;
 	float runSpeed;
 	float walkSpeed;
-	std::unique_ptr<PlayerComportement> comportement;
 	std::shared_ptr<Collision> collision;
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 public:
@@ -23,10 +22,11 @@ public:
 	float GetWalkSpeed();
 	void SetEnemy(std::shared_ptr<Collision> newEnemyCollision);
 	void SetPosition(sf::Vector2f pos);
-	void ChangeComportement(std::unique_ptr<PlayerComportement> newComportement);
+	void ChangeComportement(std::shared_ptr<PlayerComportement> newComportement);
 	void Update(float dt);
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();
+	std::shared_ptr<PlayerComportement> comportement;
 };
 
