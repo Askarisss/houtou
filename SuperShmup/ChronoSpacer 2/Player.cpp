@@ -25,6 +25,11 @@ float Player::GetWalkSpeed()
 	return walkSpeed;
 }
 
+void Player::SetEnemy(std::shared_ptr<Collision> newEnemyCollision)
+{
+	enemyCollision = newEnemyCollision;
+}
+
 void Player::SetPosition(sf::Vector2f pos)
 {
 	position = pos;
@@ -45,6 +50,11 @@ void Player::Update(float dt)
 std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Player::GetAllBulletsPtr()
 {
 	return bullets;
+}
+
+void Player::Init()
+{
+	comportement->Init();
 }
 
 std::shared_ptr<Collision> Player::GetCollision() {

@@ -4,7 +4,7 @@
 #include "Bullet.h"
 #include "Enemy.h"
 
-enum class Screen {
+enum class State {
 	StartScreen,
 	GameScreen,
 	VictoryScreen,
@@ -17,7 +17,7 @@ class GameManager
 public:
 	Player player;
 	Enemy enemy;
-	Screen screen = Screen::GameScreen;
+	State screen = State::GameScreen;
 	sf::RenderWindow* window;
 	GameManager(sf::RenderWindow& window);
 	void Init();

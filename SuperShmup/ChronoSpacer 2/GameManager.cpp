@@ -11,11 +11,13 @@ void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
+	player.Init();
+	//player.SetEnemy()
 }
 
 void GameManager::UpdateBullets(float deltaTime)
 {
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemy.GetAllBulletsPtr(), player.GetAllBulletsPtr() };
+	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemyBullets, playerBullets };
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
@@ -44,6 +46,8 @@ void GameManager::Draw()
 {
 	window->draw(player.shape);
 	DrawBullets();
+
+
 }
 
 void GameManager::DrawBullets()
