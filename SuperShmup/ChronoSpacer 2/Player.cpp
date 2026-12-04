@@ -7,7 +7,6 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	shape.setFillColor(sf::Color(100, 250, 50));
 	collision = std::make_unique<Collision>(position,playerSize/2);
 	collision->MoveCenter(position);
-	bullets.push_front(std::make_unique<Bullet>(GetCollision(), sf::Vector2f(200, 200), sf::Vector2f(0, -1), 100, 0));
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();

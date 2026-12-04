@@ -44,7 +44,6 @@ void OffensiveComportementPlayer::DetectInput(float dt)
         }
 
 
-
     }
 
         
