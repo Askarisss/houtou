@@ -11,6 +11,8 @@ class EnemyComportementDefensive
 {
 	private:
 		Enemy* enemy;
+		float shootCooldown;
+		float shootTimer;
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		sf::Vector2f bulletSpawnerEast;
 		sf::Vector2f bulletSpawnerWest;

@@ -69,10 +69,10 @@ void Enemy::ChangeComportement(bool isNewComportementOffense)
 {
 	if (isNewComportementOffense) 
 	{
-		//if (dynamic_cast<EnemyComportementOffensive*>(currentComportement) != nullptr) 
-		//{
+		if (dynamic_cast<EnemyComportementOffensive*>(currentComportement.get()) != nullptr) 
+		{
 
-		//}
+		}
 	}
 }
 
