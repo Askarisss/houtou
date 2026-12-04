@@ -2,9 +2,10 @@
 
 void EnemyComportementDefensive::Update(float dt)
 {
-	if (enemy->GetPosition() != sf::Vector2f{ 253, 50 }) 
+	if (enemy->GetPosition().x < windowX/2 -5 || enemy->GetPosition().x > windowX / 2 + 5
+		|| enemy->GetPosition().y < 100 - 5 || enemy->GetPosition().y > 100 + 5)
 	{
-		enemy->MoveTowards(sf::Vector2f{ 253,50 }, dt);
+		enemy->MoveTowards(sf::Vector2f{ 253,100 }, dt);
 	}
 	else 
 	{
@@ -54,8 +55,8 @@ EnemyComportementDefensive::EnemyComportementDefensive(Enemy* enemy)
 	shootTimer = 0;
 
 	bullets = enemy->GetAllBulletsPtr();
-	bulletSpawnerEast = { windowX/2 + 100, windowY/2 };
-	bulletSpawnerWest = { windowX/2 - 100, windowY/2 };
-	bulletSpawnerNorth = { windowX/2, windowY/2 + 100 };
-	bulletSpawnerSouth = { windowX/2, windowY/2 - 100 };
+	bulletSpawnerEast = { windowX/2 + 250, windowY/2 };
+	bulletSpawnerWest = { windowX/2 - 250, windowY/2 };
+	bulletSpawnerNorth = { windowX/2, windowY/2 + 250 };
+	bulletSpawnerSouth = { windowX/2, windowY/2 - 250 };
 }
