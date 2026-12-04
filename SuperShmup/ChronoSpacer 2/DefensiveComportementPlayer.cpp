@@ -1,1 +1,45 @@
 #include "DefensiveComportementPlayer.h"
+
+
+
+
+void DefensiveComportementPlayer::DetectInput(float dt)
+{
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
+    {
+        shield->GoUp();
+        shield->Draw();
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::S))
+    {
+        shield->GoDown();
+        shield->Draw();
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::A))
+    {
+        shield->GoRight();
+        shield->Draw();
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::D))
+    {
+        shield->GoLeft();
+        shield->Draw();
+    }
+  
+
+    }
+
+
+void DefensiveComportementPlayer::Init() {
+
+}
+
+
+DefensiveComportementPlayer::DefensiveComportementPlayer(Player* player) :
+    player(player)
+{
+
+    shield = std::make_unique<Shield>();
+
+}

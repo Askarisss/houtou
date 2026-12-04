@@ -1,5 +1,21 @@
 #pragma once
-class DefensiveComportementPlayer
-{
-};
+#include "PlayerComportement.h"
+#include "Player.h"
+#include "Bullet.h"
+#include <list>
+#include "Shield.h"
 
+class Player;
+
+class DefensiveComportementPlayer
+	: public PlayerComportement
+{
+public:
+	void DetectInput(float dt) override;
+	void Init() override;
+	DefensiveComportementPlayer(Player* player);
+	Player* player;
+	std::unique_ptr<Shield> shield;
+
+
+};
