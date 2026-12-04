@@ -46,4 +46,5 @@ EnemyComportementDefensive::EnemyComportementDefensive(Enemy* enemy)
 	: enemy(enemy)
 {
 	bullets = enemy->GetAllBulletsPtr();
+	bulletSpawnerNorth = { 0, 100 };
 }
