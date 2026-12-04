@@ -11,6 +11,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	collision = Collision(position, size);
 	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
 	isDead = false;
+	direction = { 1,1 };
 }
 
 void Enemy::TakeAHit(int damage)
@@ -47,8 +48,30 @@ bool Enemy::IsDead()
 	return isDead;
 }
 
-void Enemy::Update()
+void Enemy::Update(float dt)
 {
+	if (position.x > maxPosX) 
+	{
+		direction.x = -1;
+	}
+	if (position.x < minPosX) 
+	{
+		direction.x = 1;
+	}
+	if (position.y > maxPosY) 
+	{
+		direction.y = -1;
+	}
+	if (position.y < minPosY) 
+	{
+		direction.y = 1;
+	}
+
+	std::cout << "direction : (" << direction.x << ", " << direction.y << ")" << std::endl;
+
+	MovePosition(position + (direction * speed * dt));
+	
+	std::cout << "position : (" << position.x << ", " << position.y << ")" << std::endl;
 
 }
 

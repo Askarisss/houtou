@@ -16,14 +16,13 @@ class Enemy
 		float maxPosX;
 		float minPosY;
 		float maxPosY;
-		bool isGoingRight;
-		bool isGoingUp;
+		sf::Vector2f direction;
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		bool isDead;
 	public:
 		Enemy(float heathPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY);
 		void TakeAHit(int damage = 1);
-		void Update();
+		void Update(float dt);
 		void Draw(sf::RenderWindow& window, bool drawHitbox = false);
 		void MovePosition(sf::Vector2f newPosition);
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
