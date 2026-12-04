@@ -14,13 +14,14 @@ private:
 	std::unique_ptr<PlayerComportement> comportement;
 	std::shared_ptr<Collision> collision;
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
-
 public:
+	std::shared_ptr<Collision> enemyCollision;
 	sf::CircleShape shape;
 	Player(sf::Vector2f pos, float runSpeed, float WalkSpeed);
 	sf::Vector2f GetPosition();
 	float GetRunSpeed();
 	float GetWalkSpeed();
+	void SetEnemy(std::shared_ptr<Collision> newEnemyCollision);
 	void SetPosition(sf::Vector2f pos);
 	void ChangeComportement(std::unique_ptr<PlayerComportement> newComportement);
 	void Update(float dt);

@@ -33,7 +33,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     }
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
     {
-        bullets->push_front(std::make_unique<Bullet>(player->GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0));
+        bullets->push_front(std::make_unique<Bullet>(player->enemyCollision, sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0));
     }
 
     dir = normalized(dir);

@@ -12,6 +12,7 @@ void GameManager::Init()
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
 	player.Init();
+	//player.SetEnemy()
 }
 
 void GameManager::UpdateBullets(float deltaTime)
@@ -45,6 +46,8 @@ void GameManager::Draw()
 {
 	window->draw(player.shape);
 	DrawBullets();
+
+
 }
 
 void GameManager::DrawBullets()
