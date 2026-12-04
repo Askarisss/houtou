@@ -27,23 +27,23 @@ void EnemyComportementDefensive::ShootFromRandomSpawner()
 	switch (rand() % 5)
 	{
 		case 1:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerEast, sf::Vector2f{ -1,0 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerEast, sf::Vector2f{ -1,0 }, 150, 0,enemy->GetShieldCollision()));
 			break;
-
+			
 		case 2:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerWest, sf::Vector2f{ 1,0 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerWest, sf::Vector2f{ 1,0 }, 150, 0, enemy->GetShieldCollision()));
 			break;
 
 		case 3:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerNorth, sf::Vector2f{ 0,-1 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerNorth, sf::Vector2f{ 0,-1 }, 150, 0, enemy->GetShieldCollision()));
 			break;
 
 		case 4:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerSouth, sf::Vector2f{ 0,1 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerSouth, sf::Vector2f{ 0,1 }, 150, 0, enemy->GetShieldCollision()));
 			break;
 
 		default:
-			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerEast, sf::Vector2f{ -1,0 }, 150, 0));
+			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerEast, sf::Vector2f{ -1,0 }, 150, 0, enemy->GetShieldCollision()));
 			break;
 	}
 }

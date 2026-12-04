@@ -52,6 +52,7 @@ class Enemy
 		void SetDirectionX(float newX);
 		void SetDirectionY(float newY);
 		std::shared_ptr<Collision> GetPlayerCollision();
+		std::shared_ptr<Collision> GetShieldCollision();
 
 };
 

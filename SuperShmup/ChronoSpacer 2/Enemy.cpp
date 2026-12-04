@@ -150,6 +150,11 @@ std::shared_ptr<Collision> Enemy::GetPlayerCollision()
 	return playerCollision;
 }
 
+std::shared_ptr<Collision> Enemy::GetShieldCollision()
+{
+	return shieldCollision;
+}
+
 
 
 

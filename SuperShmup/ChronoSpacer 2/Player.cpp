@@ -69,8 +69,7 @@ void Player::Draw(sf::RenderWindow& window, bool drawHitbox)
 
 std::shared_ptr<Collision> Player::GetShield()
 {
-
-	return std::shared_ptr<Collision>();
+	return dynamic_cast<DefensiveComportementPlayer*>(defense.get())->shield->GetCollision();
 }
 
 std::list<std::unique_ptr<Bullet>>& Player::GetAllBulletsRef()
