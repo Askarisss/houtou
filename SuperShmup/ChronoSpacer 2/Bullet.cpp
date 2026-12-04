@@ -42,7 +42,7 @@ bool Bullet::IsBulletOutsideOfTheGameWindow() {
 		return true;
 	}
 
-	if (this->position.y - this->collision->GetRadius() > windowX) {
+	if (this->position.y - this->collision->GetRadius() > windowY) {
 		return true;
 	}
 
