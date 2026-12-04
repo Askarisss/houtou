@@ -25,6 +25,11 @@ float Player::GetWalkSpeed()
 	return walkSpeed;
 }
 
+void Player::SetEnemy(std::shared_ptr<Collision> newEnemyCollision)
+{
+	enemyCollision = newEnemyCollision;
+}
+
 void Player::SetPosition(sf::Vector2f pos)
 {
 	position = pos;
