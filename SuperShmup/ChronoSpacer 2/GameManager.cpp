@@ -73,7 +73,7 @@ void GameManager::Draw()
 
 void GameManager::DrawOffense()
 {
-	window->draw(player.shape);
+	player.Draw(*window,true);
 	DrawBullets();
 	enemy.Draw(*window);
 }

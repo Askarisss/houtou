@@ -23,7 +23,6 @@ private:
 
 	float bulletCooldownTimer;
 
-	sf::Vector2f offset = { playerSize/2, -playerSize/2 };
 	
 };
 
