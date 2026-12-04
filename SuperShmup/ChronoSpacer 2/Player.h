@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "PlayerComportement.h"
 #include "OffensiveComportementPlayer.h"
+#include "DefensiveComportementPlayer.h"
 #include "Collision.h"
 #include <list>
 #include "Bullet.h"
@@ -22,11 +23,13 @@ public:
 	float GetWalkSpeed();
 	void SetEnemy(std::shared_ptr<Collision> newEnemyCollision);
 	void SetPosition(sf::Vector2f pos);
-	void ChangeComportement(std::shared_ptr<PlayerComportement> newComportement);
+	void ChangeComportement(bool isOffensive);
 	void Update(float dt);
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();
-	std::shared_ptr<PlayerComportement> comportement;
+	std::unique_ptr<PlayerComportement> comportement;
+	std::unique_ptr<PlayerComportement> offense;
+	std::unique_ptr<PlayerComportement> defense;
 };
 

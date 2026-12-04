@@ -11,10 +11,8 @@ void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
-	offensivePlayer = std::make_shared<OffensiveComportementPlayer>(&player);
-	defensivePlayer = std::make_shared<DefensiveComportementPlayer>(&player);
-	player.ChangeComportement(offensivePlayer);
 	player.Init();
+	player.ChangeComportement(true);
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision());
 }
@@ -42,7 +40,7 @@ void GameManager::UpdateBullets(float deltaTime)
 					}
 					else {
 						if (screen == State::Offense) {
-							//player.ChangeComportement(defensivePlayer);
+							player.ChangeComportement(false);
 							//player.Init();
 							screen = State::Defense;
 							cooldownTimer = 0;
@@ -120,6 +118,7 @@ void GameManager::UpdateDefense(float deltaTime)
 	cooldownTimer += deltaTime;
 	if (cooldownTimer < defenseCooldown) {
 		screen = State::Offense;
+		player.ChangeComportement(true);
 	}
 }
 
