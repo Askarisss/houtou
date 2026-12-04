@@ -12,6 +12,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
 	isDead = false;
 	direction = { 1,1 };
+	currentComportement = std::make_unique<EnemyComportementOffensive>(this);
 }
 
 void Enemy::TakeAHit(int damage)
@@ -21,7 +22,7 @@ void Enemy::TakeAHit(int damage)
 		isDead = true;
 }
 
-
+ 
 void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox)
 {
 	window.draw(shape);
@@ -48,30 +49,71 @@ bool Enemy::IsDead()
 	return isDead;
 }
 
+void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision)
+{
+	playerCollision = newPlayerCollision;
+}
+
 std::shared_ptr<Collision> Enemy::GetCollision()
 {
 	return collision;
 }
 
+float Enemy::GetMaxPosX()
+{
+	return maxPosX;
+}
+
+float Enemy::GetMinPosX()
+{
+	return minPosX;
+}
+
+float Enemy::GetMaxPosY()
+{
+	return maxPosY;
+}
+
+float Enemy::GetMinPosY()
+{
+	return minPosY;
+}
+
+sf::Vector2f Enemy::GetPosition()
+{
+	return position;
+}
+
+float Enemy::GetSpeed()
+{
+	return speed;
+}
+
+sf::Vector2f Enemy::GetDirection()
+{
+	return direction;
+}
+
+void Enemy::SetDirectionX(float newX)
+{
+	direction.x = newX;
+}
+
+void Enemy::SetDirectionY(float newY)
+{
+	direction.y = newY;
+}
+
+std::shared_ptr<Collision> Enemy::GetPlayerCollion()
+{
+	return playerCollision;
+}
+
+
+
+
 void Enemy::Update(float dt)
 {
-	if (position.x > maxPosX) 
-	{
-		direction.x = -1;
-	}
-	if (position.x < minPosX) 
-	{
-		direction.x = 1;
-	}
-	if (position.y > maxPosY) 
-	{
-		direction.y = -1;
-	}
-	if (position.y < minPosY) 
-	{
-		direction.y = 1;
-	}
-
-	MovePosition(position + (direction * speed * dt));
+	currentComportement->Update(dt);
 }
 

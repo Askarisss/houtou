@@ -16,6 +16,7 @@ void GameManager::Init()
 	player.ChangeComportement(offensivePlayer);
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
+	enemy.SetPlayerCollision(player.GetCollision());
 }
 
 void GameManager::UpdateBullets(float deltaTime)
