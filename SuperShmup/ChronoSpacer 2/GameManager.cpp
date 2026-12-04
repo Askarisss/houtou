@@ -10,7 +10,6 @@ GameManager::GameManager(sf::RenderWindow& window) :
 void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
-	playerBullets = player.GetAllBulletsPtr();
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision());
@@ -18,7 +17,7 @@ void GameManager::Init()
 
 void GameManager::UpdateBullets(float deltaTime)
 {
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemyBullets, playerBullets };
+	std::list<std::unique_ptr<Bullet>> *bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef()};
 	bool touchedPlayer = false;
 	for (int i = 0; i < 2;i++) {
 
@@ -57,6 +56,9 @@ void GameManager::UpdateBullets(float deltaTime)
 			it++;
 		}
 	}
+	if (touchedPlayer) {
+		//
+	}
 }
 
 void GameManager::Draw()
@@ -88,7 +90,7 @@ void GameManager::DrawDefense()
 
 void GameManager::DrawBullets()
 {
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemy.GetAllBulletsPtr(), player.GetAllBulletsPtr() };
+	std::list<std::unique_ptr<Bullet>>* bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef() };
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
