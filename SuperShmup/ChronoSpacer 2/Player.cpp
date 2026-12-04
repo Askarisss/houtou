@@ -8,6 +8,8 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	collision = std::make_unique<Collision>();
 	bullets = std::make_shared<std::list<std::unique_ptr<Bullet>>>();
 	bullets->push_front(std::make_unique<Bullet>(GetCollision(), sf::Vector2f(200, 200), sf::Vector2f(0, -1), 100, 0));
+	offense = std::make_unique<OffensiveComportementPlayer>(this);
+	defense = std::make_unique<DefensiveComportementPlayer>(this);
 }
 
 sf::Vector2f Player::GetPosition()
@@ -35,9 +37,16 @@ void Player::SetPosition(sf::Vector2f pos)
 	position = pos;
 }
 
-void Player::ChangeComportement(std::shared_ptr<PlayerComportement> newComportement)
+void Player::ChangeComportement(bool isOffensive)
 {
-	comportement = newComportement;
+	if (isOffensive) {
+		defense = std::move(comportement);
+		comportement = std::move(offense);
+	}
+	else {
+		offense = std::move(comportement);
+		comportement = std::move(defense);
+	}
 }
 
 void Player::Update(float dt)
@@ -54,7 +63,10 @@ std::shared_ptr<std::list<std::unique_ptr<Bullet>>> Player::GetAllBulletsPtr()
 
 void Player::Init()
 {
-	comportement->Init();
+	offense->Init();
+	defense->Init();
+	comportement = std::move(offense);
+
 }
 
 std::shared_ptr<Collision> Player::GetCollision() {
