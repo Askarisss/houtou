@@ -12,6 +12,7 @@ class DefensiveComportementPlayer
 {
 public:
 	void DetectInput(float dt) override;
+	void Draw(sf::RenderWindow& window) override;
 	void Init() override;
 	DefensiveComportementPlayer(Player* player);
 	Player* player;

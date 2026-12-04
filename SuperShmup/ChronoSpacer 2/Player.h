@@ -13,7 +13,7 @@ private:
 	float runSpeed;
 	float walkSpeed;
 	std::shared_ptr<Collision> collision;
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
+	std::list<std::unique_ptr<Bullet>> bullets;
 public:
 	std::shared_ptr<Collision> enemyCollision;
 	sf::CircleShape shape;
@@ -25,10 +25,10 @@ public:
 	void SetPosition(sf::Vector2f pos);
 	void ChangeComportement(bool isOffensive);
 	void Update(float dt);
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
+	std::list<std::unique_ptr<Bullet>>& GetAllBulletsRef();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();
-	std::unique_ptr<PlayerComportement> comportement;
+	PlayerComportement* comportement;
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
 };

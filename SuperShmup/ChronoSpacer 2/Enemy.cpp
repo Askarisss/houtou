@@ -13,6 +13,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	isDead = false;
 	direction = { 1,1 };
 	currentComportement = std::make_unique<EnemyComportementOffensive>(this);
+	inactiveComportement = std::make_unique<EnemyComportementDefensive>(this);
 }
 
 void Enemy::TakeAHit(int damage)
@@ -52,6 +53,38 @@ bool Enemy::IsDead()
 void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision)
 {
 	playerCollision = newPlayerCollision;
+}
+
+void Enemy::MoveTowards(sf::Vector2f target, float dt)
+{
+	sf::Vector2f newDirection = { target.x - position.x, target.y - position.y };
+	float newDirectionMagnitude = sqrtf(newDirection.x * newDirection.x + newDirection.y * newDirection.y);
+
+	direction = { newDirection.x / newDirectionMagnitude, newDirection.y / newDirectionMagnitude };
+	
+	MovePosition(position + (direction * speed * dt));
+}
+
+void Enemy::ChangeComportement(bool isNewComportementOffense)
+{
+	if (isNewComportementOffense) 
+	{
+		//if (dynamic_cast<EnemyComportementOffensive*>(currentComportement) != nullptr) 
+		//{
+
+		//}
+	}
+}
+
+void Enemy::SwitchComportement()
+{
+	std::unique_ptr<EnemyComportement> transitionComportement;
+
+	transitionComportement = std::move(currentComportement);
+	currentComportement = std::move(inactiveComportement);
+	inactiveComportement = std::move(transitionComportement);
+
+	currentComportement->BeginComportement();
 }
 
 std::shared_ptr<Collision> Enemy::GetCollision()
@@ -104,7 +137,7 @@ void Enemy::SetDirectionY(float newY)
 	direction.y = newY;
 }
 
-std::shared_ptr<Collision> Enemy::GetPlayerCollion()
+std::shared_ptr<Collision> Enemy::GetPlayerCollision()
 {
 	return playerCollision;
 }

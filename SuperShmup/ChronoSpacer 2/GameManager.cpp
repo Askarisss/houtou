@@ -10,23 +10,21 @@ GameManager::GameManager(sf::RenderWindow& window) :
 void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
-	playerBullets = player.GetAllBulletsPtr();
 	player.Init();
-	player.ChangeComportement(true);
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision());
 }
 
 void GameManager::UpdateBullets(float deltaTime)
 {
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemyBullets, playerBullets };
+	std::list<std::unique_ptr<Bullet>> *bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef()};
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
 		while (it != bullets[i]->end()) {
 			(*it)->UpdateBullet(deltaTime);
 			BulletStatus status = (*it)->GetBulletStatus();
-			if (status == BulletStatus::TouchBordure) {
+			if (status == BulletStatus::TouchBordure || playerTouched) {
 				bulletsToDestroy.push_front(std::move((*it)));
 				it = bullets[i]->erase(it);
 				continue;
@@ -35,15 +33,17 @@ void GameManager::UpdateBullets(float deltaTime)
 				if (status == BulletStatus::TouchEnemy) {
 					bulletsToDestroy.push_front(std::move((*it)));
 					it = bullets[i]->erase(it);
-					if (i == 0) {
+					if (i == 1) {
 						enemy.TakeAHit();
 					}
 					else {
 						if (screen == State::Offense) {
 							player.ChangeComportement(false);
+							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
 							cooldownTimer = 0;
+							playerTouched = true;
 
 						}
 						else {
@@ -83,11 +83,12 @@ void GameManager::DrawDefense()
 	window->draw(player.shape);
 	DrawBullets();
 	enemy.Draw(*window);
+	player.comportement->Draw(*window);
 }
 
 void GameManager::DrawBullets()
 {
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets[2] = { enemy.GetAllBulletsPtr(), player.GetAllBulletsPtr() };
+	std::list<std::unique_ptr<Bullet>>* bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef() };
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
@@ -116,9 +117,10 @@ void GameManager::UpdateDefense(float deltaTime)
 	UpdateBullets(deltaTime);
 	enemy.Update(deltaTime);
 	cooldownTimer += deltaTime;
-	if (cooldownTimer < defenseCooldown) {
+	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
 		player.ChangeComportement(true);
+		enemy.SwitchComportement();
 	}
 }
 
@@ -131,5 +133,10 @@ void GameManager::UpdateOffense(float deltaTime)
 
 void GameManager::DestroyBullets()
 {
+	if (playerTouched) {
+		enemyBullets.get()->clear();
+		player.GetAllBulletsRef().clear();
+		playerTouched = false;
+	}
 	bulletsToDestroy.clear();
 }

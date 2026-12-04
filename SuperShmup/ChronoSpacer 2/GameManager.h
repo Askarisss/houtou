@@ -23,6 +23,7 @@ public:
 	sf::RenderWindow* window;
 	float defenseCooldown =30.0f;
 	float cooldownTimer;
+	bool playerTouched = false;
 	//std::shared_ptr<DefensiveComportementPlayer> defensivePlayer;
 	//std::shared_ptr<OffensiveComportementPlayer> offensivePlayer;
 	GameManager(sf::RenderWindow& window);
@@ -40,7 +41,6 @@ public:
 	void UpdateOffense(float deltaTime);
 	void DestroyBullets();
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> playerBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
 
 };

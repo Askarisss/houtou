@@ -7,8 +7,7 @@
 
 class Shield
 {
-
-	sf::RectangleShape shape;
+private:
 
 	sf::Vector2f position;
 
@@ -26,7 +25,7 @@ class Shield
 
 
 public :
-
+	sf::RectangleShape shape;
 	Shield();
 
 	void shieldBegin(sf::Vector2f playerPos);
