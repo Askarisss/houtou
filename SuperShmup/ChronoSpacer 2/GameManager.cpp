@@ -11,6 +11,9 @@ void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
+	offensivePlayer = std::make_shared<OffensiveComportementPlayer>(player);
+	defensivePlayer = std::make_shared<DefensiveComportementPlayer>(player);
+	player.ChangeComportement(offensivePlayer);
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
 }
@@ -33,7 +36,21 @@ void GameManager::UpdateBullets(float deltaTime)
 				if (status == BulletStatus::TouchEnemy) {
 					bulletsToDestroy.push_front(std::move((*it)));
 					it = bullets[i]->erase(it);
-					enemy.TakeAHit();
+					if (i == 0) {
+						enemy.TakeAHit();
+					}
+					else {
+						if (screen == State::Offense) {
+							//player.ChangeComportement(defensivePlayer);
+							//player.Init();
+							screen = State::Defense;
+							cooldownTimer = 0;
+
+						}
+						else {
+							screen = State::Defeat;
+						}
+					}
 					continue;
 				}
 			}
@@ -44,10 +61,29 @@ void GameManager::UpdateBullets(float deltaTime)
 
 void GameManager::Draw()
 {
+	switch ((int)screen) {
+	case 1:
+		DrawOffense();
+		break;
+	case 2:
+		DrawDefense();
+		break;
+	}
+
+}
+
+void GameManager::DrawOffense()
+{
 	window->draw(player.shape);
 	DrawBullets();
 	enemy.Draw(*window);
+}
 
+void GameManager::DrawDefense()
+{
+	window->draw(player.shape);
+	DrawBullets();
+	enemy.Draw(*window);
 }
 
 void GameManager::DrawBullets()
@@ -64,6 +100,29 @@ void GameManager::DrawBullets()
 }
 
 void GameManager::Update(float deltaTime)
+{
+	switch ((int)screen) {
+	case 1:
+		UpdateOffense(deltaTime);
+		break;
+	case 2: 
+		UpdateDefense(deltaTime);
+		break;
+	}
+}
+
+void GameManager::UpdateDefense(float deltaTime)
+{
+	player.Update(deltaTime);
+	UpdateBullets(deltaTime);
+	enemy.Update(deltaTime);
+	cooldownTimer += deltaTime;
+	if (cooldownTimer < defenseCooldown) {
+		screen = State::Offense;
+	}
+}
+
+void GameManager::UpdateOffense(float deltaTime)
 {
 	player.Update(deltaTime);
 	UpdateBullets(deltaTime);

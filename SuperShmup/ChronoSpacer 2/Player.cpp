@@ -35,9 +35,9 @@ void Player::SetPosition(sf::Vector2f pos)
 	position = pos;
 }
 
-void Player::ChangeComportement(std::unique_ptr<PlayerComportement> newComportement)
+void Player::ChangeComportement(std::shared_ptr<PlayerComportement> newComportement)
 {
-	//comportement = std::move(newComportement);
+	comportement = newComportement;
 }
 
 void Player::Update(float dt)
