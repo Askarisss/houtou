@@ -18,5 +18,7 @@ public:
 	Player* player;
 	std::unique_ptr<Shield> shield;
 
+	void Begin();
+
 
 };

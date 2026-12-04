@@ -13,7 +13,7 @@ std::string GetAssetPath() {
 
 int main()
 {
-	sf::RenderWindow window(sf::VideoMode(800, 600), "ChronoSpacer");
+	sf::RenderWindow window(sf::VideoMode(windowX, windowY), "ChronoSpacer");
 	// Initialise everything below
 	GameManager manager{window};
 	manager.Init();

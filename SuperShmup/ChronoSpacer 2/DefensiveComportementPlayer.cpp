@@ -48,3 +48,8 @@ DefensiveComportementPlayer::DefensiveComportementPlayer(Player* player) :
     shield = std::make_unique<Shield>();
 
 }
+
+void DefensiveComportementPlayer::Begin() {
+
+    player->SetPosition(sf::Vector2f(windowX / 2  - playerSize, windowY / 2  - playerSize));
+}

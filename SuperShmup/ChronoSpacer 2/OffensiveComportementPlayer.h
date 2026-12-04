@@ -15,6 +15,7 @@ public :
 	OffensiveComportementPlayer(Player* player);
 	Player* player;
 	void Draw(sf::RenderWindow& window);
+	void Begin();
 
 private:
 

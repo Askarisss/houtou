@@ -43,6 +43,7 @@ void Player::ChangeComportement(bool isOffensive)
 	}
 	else {
 		comportement = defense.get();
+		comportement->Begin();
 	}
 }
 
