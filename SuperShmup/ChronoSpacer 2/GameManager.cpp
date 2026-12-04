@@ -11,8 +11,8 @@ void GameManager::Init()
 {
 	enemyBullets = enemy.GetAllBulletsPtr();
 	playerBullets = player.GetAllBulletsPtr();
-	offensivePlayer = std::make_shared<OffensiveComportementPlayer>(player);
-	defensivePlayer = std::make_shared<DefensiveComportementPlayer>(player);
+	offensivePlayer = std::make_shared<OffensiveComportementPlayer>(&player);
+	defensivePlayer = std::make_shared<DefensiveComportementPlayer>(&player);
 	player.ChangeComportement(offensivePlayer);
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
