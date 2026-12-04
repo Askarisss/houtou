@@ -69,3 +69,7 @@ OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):
 
     bulletCooldownTimer = bulletCooldown;
 }
+
+void OffensiveComportementPlayer::Draw(sf::RenderWindow& window)
+{
+}

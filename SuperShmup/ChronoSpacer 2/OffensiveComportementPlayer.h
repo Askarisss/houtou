@@ -14,6 +14,7 @@ public :
 	void Init() override;
 	OffensiveComportementPlayer(Player* player);
 	Player* player;
+	void Draw(sf::RenderWindow& window);
 
 private:
 

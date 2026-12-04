@@ -30,6 +30,11 @@ void DefensiveComportementPlayer::DetectInput(float dt)
 
     }
 
+void DefensiveComportementPlayer::Draw(sf::RenderWindow& window)
+{
+    window.draw(shield->shape);
+}
+
 
 void DefensiveComportementPlayer::Init() {
 

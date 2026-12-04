@@ -6,5 +6,6 @@ class PlayerComportement
 public: 
 	virtual void DetectInput(float dt)=0;
 	virtual void Init()=0;
+	virtual void Draw(sf::RenderWindow& window)=0;
 };
 

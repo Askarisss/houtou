@@ -86,6 +86,7 @@ void GameManager::DrawDefense()
 	window->draw(player.shape);
 	DrawBullets();
 	enemy.Draw(*window);
+	player.comportement->Draw(*window);
 }
 
 void GameManager::DrawBullets()
