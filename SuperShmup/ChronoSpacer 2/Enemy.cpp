@@ -49,6 +49,11 @@ bool Enemy::IsDead()
 	return isDead;
 }
 
+void Enemy::SetPlayerCollision(std::shared_ptr<Collision> newPlayerCollision)
+{
+	playerCollision = newPlayerCollision;
+}
+
 std::shared_ptr<Collision> Enemy::GetCollision()
 {
 	return collision;
@@ -97,6 +102,11 @@ void Enemy::SetDirectionX(float newX)
 void Enemy::SetDirectionY(float newY)
 {
 	direction.y = newY;
+}
+
+std::shared_ptr<Collision> Enemy::GetPlayerCollion()
+{
+	return playerCollision;
 }
 
 

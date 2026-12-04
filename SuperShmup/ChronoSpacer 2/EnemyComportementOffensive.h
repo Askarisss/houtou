@@ -1,6 +1,9 @@
 #pragma once
 #include "EnemyComportement.h"
 #include "Enemy.h"
+#include <iostream>
+#include <list>
+
 class Enemy;
 
 class EnemyComportementOffensive 
@@ -8,9 +11,13 @@ class EnemyComportementOffensive
 {
 	private:
 		Enemy* enemy;
+		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
+		float shootTimer;
+		float shootCooldown;
 		
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
+		void ShootForward();
 };
 

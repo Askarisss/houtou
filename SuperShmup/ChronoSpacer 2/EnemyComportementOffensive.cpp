@@ -3,12 +3,13 @@
 EnemyComportementOffensive::EnemyComportementOffensive(Enemy* enemy)
 	: enemy(enemy)
 {
+	bullets = enemy->GetAllBulletsPtr();
+	shootTimer = 0;
+	shootCooldown = 0.3;
 }
 
 void EnemyComportementOffensive::Update(float dt)
 {
-
-
 	if (enemy->GetPosition().x > enemy->GetMaxPosX())
 	{
 		enemy->SetDirectionX(-1);
@@ -27,4 +28,21 @@ void EnemyComportementOffensive::Update(float dt)
 	}
 
 	enemy->MovePosition(enemy->GetPosition() + (enemy->GetDirection() * enemy->GetSpeed() * dt));
+
+
+
+
+	shootTimer += dt;
+
+	if (shootTimer >= shootCooldown) 
+	{
+		shootTimer = 0;
+		ShootForward();
+	}
 }
+
+void EnemyComportementOffensive::ShootForward()
+{
+	bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollion(), enemy->GetPosition(), sf::Vector2f{0,1}, 100, 0));
+}
+
