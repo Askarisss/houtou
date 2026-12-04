@@ -18,14 +18,13 @@ void GameManager::Init()
 void GameManager::UpdateBullets(float deltaTime)
 {
 	std::list<std::unique_ptr<Bullet>> *bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef()};
-	bool touchedPlayer = false;
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
 		while (it != bullets[i]->end()) {
 			(*it)->UpdateBullet(deltaTime);
 			BulletStatus status = (*it)->GetBulletStatus();
-			if (status == BulletStatus::TouchBordure || touchedPlayer) {
+			if (status == BulletStatus::TouchBordure || playerTouched) {
 				bulletsToDestroy.push_front(std::move((*it)));
 				it = bullets[i]->erase(it);
 				continue;
@@ -43,7 +42,7 @@ void GameManager::UpdateBullets(float deltaTime)
 							//player.Init();
 							screen = State::Defense;
 							cooldownTimer = 0;
-							touchedPlayer = true;
+							playerTouched = true;
 
 						}
 						else {
@@ -55,9 +54,6 @@ void GameManager::UpdateBullets(float deltaTime)
 			}
 			it++;
 		}
-	}
-	if (touchedPlayer) {
-		//
 	}
 }
 
@@ -135,5 +131,9 @@ void GameManager::UpdateOffense(float deltaTime)
 
 void GameManager::DestroyBullets()
 {
+	if (playerTouched) {
+		enemyBullets.get()->clear();
+		player.GetAllBulletsRef().clear();
+	}
 	bulletsToDestroy.clear();
 }

@@ -23,6 +23,7 @@ public:
 	sf::RenderWindow* window;
 	float defenseCooldown =30.0f;
 	float cooldownTimer;
+	bool playerTouched = false;
 	//std::shared_ptr<DefensiveComportementPlayer> defensivePlayer;
 	//std::shared_ptr<OffensiveComportementPlayer> offensivePlayer;
 	GameManager(sf::RenderWindow& window);
