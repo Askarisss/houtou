@@ -12,7 +12,7 @@ void GameManager::Init()
 	enemyBullets = enemy.GetAllBulletsPtr();
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
-	enemy.SetPlayerCollision(player.GetCollision());
+	enemy.SetPlayerCollision(player.GetCollision(),player.GetCollision());
 }
 
 void GameManager::UpdateBullets(float deltaTime)

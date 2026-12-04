@@ -26,6 +26,7 @@ public:
 	void ChangeComportement(bool isOffensive);
 	void Update(float dt);
 	void Draw(sf::RenderWindow& window, bool drawHitbox = false);
+	std::shared_ptr<Collision> GetShield();
 	std::list<std::unique_ptr<Bullet>>& GetAllBulletsRef();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();

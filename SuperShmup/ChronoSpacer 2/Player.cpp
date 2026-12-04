@@ -39,7 +39,6 @@ void Player::SetPosition(sf::Vector2f pos)
 
 void Player::ChangeComportement(bool isOffensive)
 {
-	comportement->Begin();
 	if (isOffensive) {
 		comportement->End();
 		comportement = offense.get();
@@ -48,6 +47,7 @@ void Player::ChangeComportement(bool isOffensive)
 		comportement->End();
 		comportement = defense.get();
 	}
+	comportement->Begin();
 }
 
 void Player::Update(float dt)
@@ -65,6 +65,12 @@ void Player::Draw(sf::RenderWindow& window, bool drawHitbox)
 		window.draw(collision->GetHitBoxShape());
 	}
 	comportement->Draw(window);
+}
+
+std::shared_ptr<Collision> Player::GetShield()
+{
+
+	return std::shared_ptr<Collision>();
 }
 
 std::list<std::unique_ptr<Bullet>>& Player::GetAllBulletsRef()
