@@ -4,6 +4,7 @@
 #include "Bullet.h"
 #include <list>
 #include "EnemyComportementOffensive.h"
+#include "EnemyComportementDefensive.h"
 
 class Enemy
 {
@@ -49,7 +50,7 @@ class Enemy
 		sf::Vector2f GetDirection();
 		void SetDirectionX(float newX);
 		void SetDirectionY(float newY);
-		std::shared_ptr<Collision> GetPlayerCollion();
+		std::shared_ptr<Collision> GetPlayerCollision();
 
 };
 

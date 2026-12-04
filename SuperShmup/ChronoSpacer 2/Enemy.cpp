@@ -13,6 +13,7 @@ Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float max
 	isDead = false;
 	direction = { 1,1 };
 	currentComportement = std::make_unique<EnemyComportementOffensive>(this);
+	inactiveComportement = std::make_unique<EnemyComportementDefensive>(this);
 }
 
 void Enemy::TakeAHit(int damage)
@@ -136,7 +137,7 @@ void Enemy::SetDirectionY(float newY)
 	direction.y = newY;
 }
 
-std::shared_ptr<Collision> Enemy::GetPlayerCollion()
+std::shared_ptr<Collision> Enemy::GetPlayerCollision()
 {
 	return playerCollision;
 }
