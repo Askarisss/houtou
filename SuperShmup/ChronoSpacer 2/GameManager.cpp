@@ -134,6 +134,7 @@ void GameManager::DestroyBullets()
 	if (playerTouched) {
 		enemyBullets.get()->clear();
 		player.GetAllBulletsRef().clear();
+		playerTouched = false;
 	}
 	bulletsToDestroy.clear();
 }
