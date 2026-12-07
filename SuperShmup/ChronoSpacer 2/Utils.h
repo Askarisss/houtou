@@ -5,7 +5,7 @@ enum class State {
 	Defense,
 	Victory,
 	Defeat,
-	None
+	None,
 };
 
 const int windowX = 506;

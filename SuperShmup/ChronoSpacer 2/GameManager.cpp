@@ -1,4 +1,5 @@
 #include "GameManager.h"
+#include <memory>
 
 GameManager::GameManager(sf::RenderWindow& window) :
 	player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
@@ -120,7 +121,7 @@ void GameManager::Update(float deltaTime)
 {
 	switch ((int)screen) {
 	case 0: 
-		UpdateMenu();
+		UpdateMenu(menuButtons,2);
 		break;
 	case 1:
 		UpdateOffense(deltaTime);
@@ -129,22 +130,7 @@ void GameManager::Update(float deltaTime)
 		UpdateDefense(deltaTime);
 		break;
 	default :
-		UpdateFinish();
-	}
-}
-
-void GameManager::UpdateFinish()
-{
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
-	{
-		State buttonState = finishButtons[0].GetClick(*window);
-		if (buttonState != State::None) {
-			screen = buttonState;
-		}
-		buttonState = finishButtons[1].GetClick(*window);
-		if (buttonState != State::None) {
-			window->close();
-		}
+		UpdateMenu(finishButtons,2);
 	}
 }
 
@@ -179,21 +165,35 @@ void GameManager::DestroyBullets()
 	bulletsToDestroy.clear();
 }
 
-void GameManager::UpdateMenu()
+void GameManager::UpdateMenu(Button buttons[], int length)
 {
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
 	{
-		State buttonState = menuButtons[0].GetClick(*window);
-		if (buttonState != State::None) {
-			screen = buttonState;
-		}
-		buttonState = menuButtons[1].GetClick(*window);
-		if (buttonState != State::None) {
-			window->close();
+		for (int i = 0; i < length; i++) {
+			ButtonState buttonState = buttons[i].GetClick(*window);
+			switch ((int)buttonState) {
+			case 0:
+				screen = State::Offense;
+				return;
+				break;
+			case 1:
+				window->close();
+				break;
+			case 2:
+				Reset();
+				return;
+				break;
+			}
 		}
 	}
 }
 
 void GameManager::Reset()
 {
+	playerTouched = true;
+	player = { { windowX / 2 - playerSize , windowY / 2 - playerSize },200,50 };
+	enemy = std::move(Enemy{100, 100, 50, 0, windowX, 0, 70 });
+	Init();
+	DestroyBullets();
+	screen = State::Offense;
 }

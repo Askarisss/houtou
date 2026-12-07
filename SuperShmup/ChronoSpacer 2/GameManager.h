@@ -30,14 +30,13 @@ public:
 	void DrawFinish(std::string title);
 	void DrawBullets();
 	void Update(float deltaTime);
-	void UpdateFinish();
 	void UpdateDefense(float deltaTime);
 	void UpdateOffense(float deltaTime);
 	void DestroyBullets();
-	void UpdateMenu();
+	void UpdateMenu(Button buttons[], int length);
 	void Reset();
-	Button menuButtons[2] = { { { (windowX/2)-125,600 },State::Offense },{ { (windowX / 2) - 125,750 },State::Defense ,sf::Color::Red} };
-	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },State::Offense ,sf::Color::Yellow},{ { (windowX / 2) - 125,750 },State::Defense ,sf::Color::Red } };
+	Button menuButtons[2] = { { { (windowX/2)-125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red} };
+	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color::Yellow},{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
 
