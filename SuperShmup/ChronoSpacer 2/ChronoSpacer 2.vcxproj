@@ -162,6 +162,7 @@
     <ClCompile Include="Phase.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerComportement.cpp" />
+    <ClCompile Include="Save_File.cpp" />
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Utils.cpp" />
   </ItemGroup>
@@ -182,6 +183,7 @@
     <ClInclude Include="Phase.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerComportement.h" />
+    <ClInclude Include="Save_File.h" />
     <ClInclude Include="Shield.h" />
     <ClInclude Include="Utils.h" />
   </ItemGroup>
