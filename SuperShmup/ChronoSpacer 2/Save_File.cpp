@@ -20,12 +20,6 @@ void ManageSaveFile() {
         return; // Game can continue without crashing!
     }
 
-    else {
-
-        std::cout << "fichier ouvert avec succès" << std::endl;
-
-    }
-
 
     //ReadEachLine
     std::string line;
@@ -37,13 +31,10 @@ void ManageSaveFile() {
             if (key == "Player") 
             {
                 //numberOfPlayerDeath = std::stof(val);
-                std::cout << "mort du joueur : " << val << std::endl;
-
             }
             else if (key == "Enemy") 
             {
                 //numberOfEnemyDeath = std::stoi(val);
-                std::cout << "mort de l'enemi : " << val << std::endl;
             } 
         }
 
@@ -66,12 +57,6 @@ void PlayerDied() {
         return; // Game can continue without crashing!
     }
 
-    else {
-
-        std::cout << "fichier ouvert avec succès" << std::endl;
-
-    }
-
     std::vector<std::string> lines;
     std::string line;
 
@@ -91,7 +76,6 @@ void PlayerDied() {
             if (key == "Player")
             {
                 //numberOfPlayerDeath = std::stof(val);
-                std::cout << "mort du joueur : " << val << std::endl;
                 lineSelected = lineNumber;
                 lines.push_back(line);
                 lineNumber += 1;
@@ -103,7 +87,6 @@ void PlayerDied() {
             }
             else
             {
-                std::cout << "not player" << std::endl;
                 lines.push_back(line);
                 lineNumber += 1;
             }
@@ -125,10 +108,6 @@ void PlayerDied() {
 
     }
 
-    else {
-
-        std::cout << "c'est tout good on peut reecrir" << std::endl;
-    }
 
     for (int i = 0; i < lineNumber; i++) {
 
@@ -164,12 +143,6 @@ void EnemyDied() {
         return; // Game can continue without crashing!
     }
 
-    else {
-
-        std::cout << "fichier ouvert avec succès" << std::endl;
-
-    }
-
     std::vector<std::string> lines;
     std::string line;
 
@@ -189,7 +162,6 @@ void EnemyDied() {
         if (key == "Enemy")
         {
             //numberOfPlayerDeath = std::stof(val);
-            std::cout << "mort du joueur : " << val << std::endl;
             lineSelected = lineNumber;
             lines.push_back(line);
             lineNumber += 1;
@@ -201,7 +173,6 @@ void EnemyDied() {
         }
         else
         {
-            std::cout << "not player" << std::endl;
             lines.push_back(line);
             lineNumber += 1;
         }
@@ -223,10 +194,6 @@ void EnemyDied() {
 
     }
 
-    else {
-
-        std::cout << "c'est tout good on peut reecrir" << std::endl;
-    }
 
     for (int i = 0; i < lineNumber; i++) {
 
