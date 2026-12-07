@@ -1,4 +1,12 @@
 #pragma once
+enum class State {
+	Start,
+	Offense,
+	Defense,
+	Victory,
+	Defeat,
+	None
+};
 
 const int windowX = 506;
 

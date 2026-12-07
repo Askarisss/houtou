@@ -61,12 +61,17 @@ void GameManager::UpdateBullets(float deltaTime)
 void GameManager::Draw()
 {
 	switch ((int)screen) {
+	case 0 : 
+		DrawMenu();
+		break;
 	case 1:
 		DrawOffense();
 		break;
 	case 2:
 		DrawDefense();
 		break;
+	default : 
+		DrawFinish("Victory");
 	}
 
 }
@@ -86,6 +91,18 @@ void GameManager::DrawDefense()
 	player.comportement->Draw(*window);
 }
 
+void GameManager::DrawMenu()
+{
+	window->draw(menuButtons[0].GetShape());
+	window->draw(menuButtons[1].GetShape());
+}
+
+void GameManager::DrawFinish(std::string title)
+{
+	window->draw(finishButtons[0].GetShape());
+	window->draw(finishButtons[1].GetShape());
+}
+
 void GameManager::DrawBullets()
 {
 	std::list<std::unique_ptr<Bullet>>* bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef() };
@@ -102,12 +119,32 @@ void GameManager::DrawBullets()
 void GameManager::Update(float deltaTime)
 {
 	switch ((int)screen) {
+	case 0: 
+		UpdateMenu();
+		break;
 	case 1:
 		UpdateOffense(deltaTime);
 		break;
 	case 2: 
 		UpdateDefense(deltaTime);
 		break;
+	default :
+		UpdateFinish();
+	}
+}
+
+void GameManager::UpdateFinish()
+{
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+	{
+		State buttonState = finishButtons[0].GetClick(*window);
+		if (buttonState != State::None) {
+			screen = buttonState;
+		}
+		buttonState = finishButtons[1].GetClick(*window);
+		if (buttonState != State::None) {
+			window->close();
+		}
 	}
 }
 
@@ -140,4 +177,23 @@ void GameManager::DestroyBullets()
 		playerTouched = false;
 	}
 	bulletsToDestroy.clear();
+}
+
+void GameManager::UpdateMenu()
+{
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+	{
+		State buttonState = menuButtons[0].GetClick(*window);
+		if (buttonState != State::None) {
+			screen = buttonState;
+		}
+		buttonState = menuButtons[1].GetClick(*window);
+		if (buttonState != State::None) {
+			window->close();
+		}
+	}
+}
+
+void GameManager::Reset()
+{
 }
