@@ -65,7 +65,7 @@ void OffensiveComportementPlayer::Init()
 OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):
     player(player)
 {
-
+    ShootSound.setBuffer(player->GetShootSound());
     bulletCooldownTimer = bulletCooldown;
 }
 

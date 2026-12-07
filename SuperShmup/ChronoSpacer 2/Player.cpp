@@ -90,3 +90,13 @@ std::shared_ptr<Collision> Player::GetCollision() {
 	return collision;
 
 }
+
+void Player::SetShootSound(sf::SoundBuffer newShootSound)
+{
+	ShootSound = newShootSound;
+}
+
+sf::SoundBuffer Player::GetShootSound()
+{
+	return ShootSound;
+}

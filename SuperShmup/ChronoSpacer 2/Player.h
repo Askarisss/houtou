@@ -1,5 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "PlayerComportement.h"
 #include "OffensiveComportementPlayer.h"
 #include "DefensiveComportementPlayer.h"
@@ -14,6 +15,7 @@ private:
 	float walkSpeed;
 	std::shared_ptr<Collision> collision;
 	std::list<std::unique_ptr<Bullet>> bullets;
+	sf::SoundBuffer ShootSound;
 public:
 	std::shared_ptr<Collision> enemyCollision;
 	sf::CircleShape shape;
@@ -33,5 +35,7 @@ public:
 	PlayerComportement* comportement;
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
+	void SetShootSound(sf::SoundBuffer newShootSound);
+	sf::SoundBuffer GetShootSound();
 };
 

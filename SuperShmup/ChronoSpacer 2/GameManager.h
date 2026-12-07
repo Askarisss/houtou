@@ -4,6 +4,7 @@
 #include "Bullet.h"
 #include "Enemy.h"
 #include "DefensiveComportementPlayer.h"
+#include <SFML/Audio.hpp>
 
 enum class State {
 	Start,
@@ -16,6 +17,11 @@ enum class State {
 
 class GameManager
 {
+private:
+	sf::SoundBufferRecorder SoundRecorder;
+	sf::SoundBuffer ShootSound;
+	bool isRecording;
+
 public:
 	Player player;
 	Enemy enemy;
@@ -42,6 +48,8 @@ public:
 	void DestroyBullets();
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+	void StartShootSoundRecording();
+	void StopShootSoundRecording();
 
 };
 

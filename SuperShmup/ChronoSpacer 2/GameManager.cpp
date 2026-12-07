@@ -141,3 +141,15 @@ void GameManager::DestroyBullets()
 	}
 	bulletsToDestroy.clear();
 }
+
+void GameManager::StartShootSoundRecording()
+{
+	SoundRecorder.start();
+	isRecording = true;
+}
+
+void GameManager::StopShootSoundRecording()
+{
+	SoundRecorder.stop();
+	ShootSound = SoundRecorder.getBuffer();
+}
