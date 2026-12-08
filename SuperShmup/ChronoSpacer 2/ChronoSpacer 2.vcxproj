@@ -157,6 +157,7 @@
     <ClCompile Include="EnemyComportement.cpp" />
     <ClCompile Include="EnemyComportementDefensive.cpp" />
     <ClCompile Include="EnemyComportementOffensive.cpp" />
+    <ClCompile Include="FeedbackShakeValue.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="OffensiveComportementPlayer.cpp" />
     <ClCompile Include="Phase.cpp" />
@@ -180,6 +181,7 @@
     <ClInclude Include="EnemyComportement.h" />
     <ClInclude Include="EnemyComportementDefensive.h" />
     <ClInclude Include="EnemyComportementOffensive.h" />
+    <ClInclude Include="FeedbackShakeValue.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="OffensiveComportementPlayer.h" />
     <ClInclude Include="Phase.h" />

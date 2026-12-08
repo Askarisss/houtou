@@ -4,7 +4,8 @@
 GameManager::GameManager(sf::RenderWindow& window) :
 	player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
 	window(&window),
-	enemy(100, 100,50,0, windowX ,0,70)
+	enemy(100, 100,50,0, windowX ,0,70),
+	screenShake(2,0.2f,0.05F)
 {
 	char cExeFilePath[256];
 	GetModuleFileNameA(NULL, cExeFilePath, 256);
@@ -49,8 +50,9 @@ void GameManager::UpdateBullets(float deltaTime)
 						enemy.TakeAHit();
 					}
 					else {
+						ScreenFlash::flashStart(0.4f, sf::Color::Red);
+						screenShake.play();
 						if (screen == State::Offense) {
-							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							player.ChangeComportement(false);
 							enemy.SwitchComportement();
 							//player.Init();
@@ -60,7 +62,6 @@ void GameManager::UpdateBullets(float deltaTime)
 
 						}
 						else {
-							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							screen = State::Defeat;
 						}
 					}
@@ -142,6 +143,8 @@ void GameManager::Update(float deltaTime)
 {
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
+	screenShake.update(deltaTime);
+	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(),window->getPosition().y + screenShake.getDeltaValue()));
 	switch ((int)screen) {
 	case 0: 
 		UpdateMenu(menuButtons,2);
@@ -168,6 +171,7 @@ void GameManager::UpdateDefense(float deltaTime)
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();
+		ScreenFader::fadeIn(0.05f, sf::Color::Black);
 	}
 }
 
@@ -201,9 +205,11 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 				return;
 				break;
 			case 1:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				window->close();
 				break;
 			case 2:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				Reset();
 				return;
 				break;
