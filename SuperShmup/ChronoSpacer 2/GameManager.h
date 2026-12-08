@@ -6,6 +6,7 @@
 #include "DefensiveComportementPlayer.h"
 #include "Utils.h"
 #include "Button.h"
+#include "ScreenFlash.h"
 
 class GameManager
 {
@@ -14,6 +15,7 @@ public:
 	Enemy enemy;
 	State screen = State::Start;
 	sf::RenderWindow* window;
+	sf::Font font;
 	float defenseCooldown =20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;

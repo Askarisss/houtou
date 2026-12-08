@@ -1,11 +1,20 @@
 #include "GameManager.h"
 #include <memory>
-
+#include <Windows.h>
 GameManager::GameManager(sf::RenderWindow& window) :
 	player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
 	window(&window),
 	enemy(100, 100,50,0, windowX ,0,70)
 {
+	char cExeFilePath[256];
+	GetModuleFileNameA(NULL, cExeFilePath, 256);
+	std::string exeFilePath = cExeFilePath;
+	int exeNamePos = exeFilePath.find_last_of("\\/");
+	std::string appPath = exeFilePath.substr(0, exeNamePos + 1);
+
+	std::cout << appPath << std::endl;
+
+	font.loadFromFile(appPath + "MyFont.ttf");
 }
 
 void GameManager::Init()
@@ -14,6 +23,7 @@ void GameManager::Init()
 	player.Init();
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision(),player.GetShield());
+	ScreenFlash::init();
 }
 
 void GameManager::UpdateBullets(float deltaTime)
@@ -39,6 +49,7 @@ void GameManager::UpdateBullets(float deltaTime)
 					}
 					else {
 						if (screen == State::Offense) {
+							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							player.ChangeComportement(false);
 							enemy.SwitchComportement();
 							//player.Init();
@@ -48,6 +59,7 @@ void GameManager::UpdateBullets(float deltaTime)
 
 						}
 						else {
+							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							screen = State::Defeat;
 						}
 					}
@@ -61,6 +73,7 @@ void GameManager::UpdateBullets(float deltaTime)
 
 void GameManager::Draw()
 {
+	ScreenFlash::draw((*window));
 	switch ((int)screen) {
 	case 0 : 
 		DrawMenu();
@@ -94,6 +107,13 @@ void GameManager::DrawDefense()
 
 void GameManager::DrawMenu()
 {
+	sf::Text text;
+	text.setFont(font);
+	text.setString("HOUTOU");
+	text.setCharacterSize(104);
+	text.setFillColor(sf::Color::Red);
+	text.setStyle(sf::Text::Bold | sf::Text::Underlined);
+	window->draw(text);
 	window->draw(menuButtons[0].GetShape());
 	window->draw(menuButtons[1].GetShape());
 }
@@ -119,6 +139,7 @@ void GameManager::DrawBullets()
 
 void GameManager::Update(float deltaTime)
 {
+	ScreenFlash::update(deltaTime);
 	switch ((int)screen) {
 	case 0: 
 		UpdateMenu(menuButtons,2);
