@@ -24,6 +24,7 @@ void GameManager::Init()
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision(),player.GetShield());
 	ScreenFlash::init();
+	ScreenFader::init();
 }
 
 void GameManager::UpdateBullets(float deltaTime)
@@ -87,7 +88,7 @@ void GameManager::Draw()
 	default : 
 		DrawFinish("Victory");
 	}
-
+	ScreenFader::draw((*window));
 }
 
 void GameManager::DrawOffense()
@@ -140,6 +141,7 @@ void GameManager::DrawBullets()
 void GameManager::Update(float deltaTime)
 {
 	ScreenFlash::update(deltaTime);
+	ScreenFader::update(deltaTime);
 	switch ((int)screen) {
 	case 0: 
 		UpdateMenu(menuButtons,2);
@@ -194,6 +196,7 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			ButtonState buttonState = buttons[i].GetClick(*window);
 			switch ((int)buttonState) {
 			case 0:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
 				return;
 				break;

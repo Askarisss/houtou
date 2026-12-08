@@ -7,7 +7,7 @@
 #include "Utils.h"
 #include "Button.h"
 #include "ScreenFlash.h"
-
+#include "ScreenFader.h"
 class GameManager
 {
 public:
