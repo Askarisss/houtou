@@ -5,7 +5,8 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	player({ windowX/2 - playerSize , windowY/2 - playerSize },200,50 ),
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
-	enemy(100, 100,50,0, windowX ,0,70)
+	enemy(100, 100,50,0, windowX ,0,70),
+	screenShake(1,0.15f,0.05F)
 {
 	char cExeFilePath[256];
 	GetModuleFileNameA(NULL, cExeFilePath, 256);
@@ -25,6 +26,7 @@ void GameManager::Init()
 	player.SetEnemy(enemy.GetCollision());
 	enemy.SetPlayerCollision(player.GetCollision(),player.GetShield());
 	ScreenFlash::init();
+	ScreenFader::init();
 }
 
 void GameManager::UpdateBullets(float deltaTime)
@@ -49,8 +51,9 @@ void GameManager::UpdateBullets(float deltaTime)
 						enemy.TakeAHit();
 					}
 					else {
+						ScreenFlash::flashStart(0.4f, sf::Color::Red);
+						screenShake.play();
 						if (screen == State::Offense) {
-							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							player.ChangeComportement(false);
 							enemy.SwitchComportement();
 							//player.Init();
@@ -60,7 +63,6 @@ void GameManager::UpdateBullets(float deltaTime)
 
 						}
 						else {
-							ScreenFlash::flashStart(0.4f, sf::Color::Red);
 							screen = State::Defeat;
 						}
 					}
@@ -88,7 +90,7 @@ void GameManager::Draw()
 	default : 
 		DrawFinish("Victory");
 	}
-
+	ScreenFader::draw((*window));
 }
 
 void GameManager::DrawOffense()
@@ -110,19 +112,31 @@ void GameManager::DrawMenu()
 {
 	sf::Text text;
 	text.setFont(font);
-	text.setString("HOUTOU");
-	text.setCharacterSize(104);
+	text.setString("Houtou");
+	text.setCharacterSize(80);
 	text.setFillColor(sf::Color::Red);
 	text.setStyle(sf::Text::Bold | sf::Text::Underlined);
+	float center = text.getGlobalBounds().width / 2.f;
+	text.setOrigin({ center ,0});
+	text.setPosition(sf::Vector2f(windowX / 2 , 0.f));
 	window->draw(text);
 	window->draw(menuButtons[0].GetShape());
+	sf::Text playText = menuButtons[0].CreateButtonText(80, font, "Play",sf::Color::White);
+	window->draw(playText);
 	window->draw(menuButtons[1].GetShape());
+	sf::Text quitText = menuButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
+	//quitText.setPosition(menuButtons[1].GetShape().getPosition());
+	window->draw(quitText);
 }
 
 void GameManager::DrawFinish(std::string title)
 {
 	window->draw(finishButtons[0].GetShape());
+	sf::Text retryText = finishButtons[0].CreateButtonText(80, font, "Retry", sf::Color::White);
+	window->draw(retryText);
 	window->draw(finishButtons[1].GetShape());
+	sf::Text QuitText = finishButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
+	window->draw(QuitText);
 }
 
 void GameManager::DrawBullets()
@@ -141,6 +155,9 @@ void GameManager::DrawBullets()
 void GameManager::Update(float deltaTime)
 {
 	ScreenFlash::update(deltaTime);
+	ScreenFader::update(deltaTime);
+	screenShake.update(deltaTime);
+	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(),window->getPosition().y + screenShake.getDeltaValue()));
 	switch ((int)screen) {
 	case 0: 
 		UpdateMenu(menuButtons,2);
@@ -181,6 +198,7 @@ void GameManager::UpdateDefense(float deltaTime)
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();
+		ScreenFader::fadeIn(0.05f, sf::Color::Black);
 	}
 }
 
@@ -221,13 +239,16 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			ButtonState buttonState = buttons[i].GetClick(*window);
 			switch ((int)buttonState) {
 			case 0:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
 				return;
 				break;
 			case 1:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				window->close();
 				break;
 			case 2:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				Reset();
 				return;
 				break;

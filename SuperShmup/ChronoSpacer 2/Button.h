@@ -17,6 +17,7 @@ public :
 	ButtonState GetClick(sf::RenderWindow &window);
 	void SetPosition(sf::Vector2f pos);
 	sf::RectangleShape GetShape();
+	sf::Text CreateButtonText(int size, sf::Font& , std::string text,sf::Color);
 private :
 	sf::RectangleShape shape;
 	ButtonState state;

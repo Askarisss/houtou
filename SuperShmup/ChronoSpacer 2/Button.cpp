@@ -36,3 +36,17 @@ sf::RectangleShape Button::GetShape()
 {
     return shape;
 }
+
+sf::Text Button::CreateButtonText(int size, sf::Font& font, std::string text,sf::Color color)
+{
+    sf::Text quitText;
+    quitText.setFont(font);
+    quitText.setString(text);
+    quitText.setCharacterSize(size);
+    quitText.setFillColor(color);
+    sf::FloatRect bounds(quitText.getLocalBounds());
+    sf::Vector2f box(shape.getSize());
+    quitText.setOrigin((bounds.width - box.x) / 2 + bounds.left, (bounds.height - box.y) / 2 + bounds.top);
+    quitText.setPosition(shape.getPosition());
+    return quitText;
+}

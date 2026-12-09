@@ -8,7 +8,8 @@
 #include "Utils.h"
 #include "Button.h"
 #include "ScreenFlash.h"
-
+#include "ScreenFader.h"
+#include "FeedbackShakeValue.h"
 class GameManager
 {
 private:
@@ -17,6 +18,7 @@ private:
 public:
 	Player player;
 	Enemy enemy;
+	FeedbackShakeValue screenShake;
 	State screen = State::Start;
 	sf::RenderWindow* window;
 	sf::Font font;
