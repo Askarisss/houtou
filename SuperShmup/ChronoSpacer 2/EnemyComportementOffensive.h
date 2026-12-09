@@ -17,10 +17,13 @@ class EnemyComportementOffensive
 		float shootCooldown;
 		std::vector<EnemyPatern> patterns;
 		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;
+		std::vector<std::vector<std::unique_ptr<Bullet>>>::iterator it;
+		bool canShoot=false;
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
 		void BeginComportement() override;
 		void ShootForward();
+
 };
 

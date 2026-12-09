@@ -32,16 +32,16 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
 {
 	int rowCount = 10;
 	int offset = 0;
-	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern;
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
 	for (int j = 0;j < rowCount;j++) {
 		offset = (offset + 1) % 2;
-		std::vector<std::unique_ptr<Bullet>> smallPattern ;
-		for (int i = 0; i < windowX / 50;i++) {
+		for (int i = 0; i < windowX / 15;i++) {
 			if ((i + offset) % 2 == 0) {
-				smallPattern.push_back(std::make_unique<Bullet>(Bullet( playerCollision, {i*windowX/50,0}, sf::Vector2f{0,1}, 100, 0)));
+				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet( playerCollision, {i*windowX/15.f,0.f}, sf::Vector2f{0,1}, 100, 0))));
 			}
 		}
-		pattern.push_back(smallPattern);
+		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
 	}
 	return pattern;

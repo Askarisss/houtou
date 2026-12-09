@@ -160,6 +160,11 @@ std::shared_ptr<Collision> Enemy::GetShieldCollision()
 	return shieldCollision;
 }
 
+EnemyComportement* Enemy::GetCurrentComportement()
+{
+	return currentComportement.get();
+}
+
 void Enemy::Reset(float newHealthPoints, float newSpeed)
 {
 	ChangeComportement(true);

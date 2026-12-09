@@ -5,8 +5,7 @@ EnemyComportementOffensive::EnemyComportementOffensive(Enemy* enemy)
 {
 	bullets = enemy->GetAllBulletsPtr();
 	shootTimer = 0;
-	shootCooldown = 0.3f;
-	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPosition(), 100, 1));
+	shootCooldown = 1.f;
 }
 
 void EnemyComportementOffensive::Update(float dt)
@@ -35,24 +34,35 @@ void EnemyComportementOffensive::Update(float dt)
 
 	shootTimer += dt;
 
-	if (shootTimer >= shootCooldown) 
+	if (shootTimer >= shootCooldown && canShoot) 
 	{
-		if (bulletsToSpawn.empty()) {
+		if (it == bulletsToSpawn.end()) {
 			bulletsToSpawn = patterns[0].CreateWall();
+			it = bulletsToSpawn.begin();
 		}
 		shootTimer = 0;
 		ShootForward();
+		it++;
 	}
 }
 
 void EnemyComportementOffensive::BeginComportement()
 {
+	patterns.clear();
+	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPosition(), 100, 1));
+	it = bulletsToSpawn.begin();
 	enemy->SetDirectionX(1);
 	enemy->SetDirectionY(1);
+	canShoot = true;
 }
 
 void EnemyComportementOffensive::ShootForward()
 {
+	std::vector<std::unique_ptr<Bullet>>::iterator jt = it->begin();
+	while (jt != it->end()) {
+		bullets->push_front(std::move((*jt)));
+		jt++;
+	}
 	//std::vector<std::unique_ptr<Bullet>>  spawn = bulletsToSpawn.at(0);
 	
 	//bullets->push_front()

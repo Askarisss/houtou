@@ -27,6 +27,7 @@ void GameManager::Init()
 	enemy.SetPlayerCollision(player.GetCollision(),player.GetShield());
 	ScreenFlash::init();
 	ScreenFader::init();
+	enemy.GetCurrentComportement()->BeginComportement();
 }
 
 void GameManager::UpdateBullets(float deltaTime)

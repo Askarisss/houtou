@@ -43,7 +43,7 @@ class Enemy
 		void MoveTowards(sf::Vector2f target, float dt);
 		void ChangeComportement(bool isNewComportementOffense);
 		void SwitchComportement();
-
+		void Reset(float newHealthPoints, float newSpeed);
 
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 		std::shared_ptr<Collision> GetCollision();
@@ -58,7 +58,8 @@ class Enemy
 		void SetDirectionY(float newY);
 		std::shared_ptr<Collision> GetPlayerCollision();
 		std::shared_ptr<Collision> GetShieldCollision();
-		void Reset(float newHealthPoints, float newSpeed);
+		EnemyComportement* GetCurrentComportement();
+
 
 
 		void updateFlash(float dt);
