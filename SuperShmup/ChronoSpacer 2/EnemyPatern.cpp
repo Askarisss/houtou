@@ -18,14 +18,19 @@
 	}
 }*/
 
-EnemyPatern::EnemyPatern(PaternType paternType, std::shared_ptr<Collision> playerCollision, sf::Vector2f enemyPosition, float baseBulletSpeed, float difficulty):
-	paternType(paternType),playerCollision(playerCollision),enemyPosition(enemyPosition),baseBulletSpeed(baseBulletSpeed),difficulty(difficulty)
+EnemyPatern::EnemyPatern(PaternType paternType, std::shared_ptr<Collision> playerCollision, sf::Vector2f* enemyPosition, float baseBulletSpeed, float difficulty,float duration):
+	paternType(paternType),playerCollision(playerCollision),enemyPosition(enemyPosition),baseBulletSpeed(baseBulletSpeed),difficulty(difficulty),duration(duration)
 {
 }
 
-std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePattern()
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 {
-	return CreateWall();
+	switch (paternType) {
+	case PaternType::Wall :
+		return CreateWall();
+	case PaternType::Forward :
+		return CreateForward();
+	}
 }
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
@@ -45,4 +50,31 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
 		smallPattern.clear();
 	}
 	return pattern;
+}
+
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
+{
+	int rowCount = 20;
+	int offset = 0;
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
+	for (int j = 0;j < rowCount;j++) {
+		int randLine =1+( rand() % 3);
+		for (int i = 0; i < randLine;i++) {
+				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0,1 }, 100, 0))));
+		}
+		pattern.push_back(std::move(smallPattern));
+		smallPattern.clear();
+	}
+	return pattern;
+}
+
+PaternType EnemyPatern::GetType()
+{
+	return paternType;
+}
+
+float EnemyPatern::GetDuration()
+{
+	return duration;
 }

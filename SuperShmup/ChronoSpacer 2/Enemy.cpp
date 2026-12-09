@@ -130,6 +130,11 @@ sf::Vector2f Enemy::GetPosition()
 	return position;
 }
 
+sf::Vector2f* Enemy::GetPositionPtr()
+{
+	return &position;
+}
+
 float Enemy::GetSpeed()
 {
 	return speed;

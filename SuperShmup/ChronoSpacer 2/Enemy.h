@@ -53,6 +53,7 @@ class Enemy
 		float GetMaxPosY();
 		float GetMinPosY();
 		sf::Vector2f GetPosition();
+		sf::Vector2f* GetPositionPtr();
 		float GetSpeed();
 		sf::Vector2f GetDirection();
 		void SetDirectionX(float newX);

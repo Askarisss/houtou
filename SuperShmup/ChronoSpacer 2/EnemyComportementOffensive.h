@@ -16,6 +16,7 @@ class EnemyComportementOffensive
 		float shootTimer;
 		float shootCooldown;
 		int malus = 0;
+		int currentPaternIndex = 0;
 		float bulletSpeed;
 		std::vector<EnemyPatern> patterns;
 		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;

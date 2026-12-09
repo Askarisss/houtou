@@ -3,6 +3,7 @@
 #include "Bullet.h"
 #include "Save_File.h"
 #include <Windows.h>
+#include <time.h>
 
 static std::string GetAppPath() {
 	return "..\\x64\\Debug\\";
@@ -15,7 +16,7 @@ static std::string GetAssetPath() {
 
 int main()
 {
-
+	srand(time(0));
 	sf::RenderWindow window(sf::VideoMode(windowX, windowY), "ChronoSpacer");
 	// Initialise everything below
 	GameManager manager{window};

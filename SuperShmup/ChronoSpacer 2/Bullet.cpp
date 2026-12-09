@@ -73,3 +73,11 @@ BulletStatus Bullet::GetBulletStatus() {
 	return BulletStatus::None;
 
 }
+
+void Bullet::SetPosition(sf::Vector2f pos)
+{
+	collision->MoveCenter(pos);
+
+	shape.setPosition(pos);
+	position = pos;
+}

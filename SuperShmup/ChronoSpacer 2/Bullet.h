@@ -37,5 +37,7 @@ public :
 
 	BulletStatus GetBulletStatus();
 
+	void SetPosition(sf::Vector2f pos);
+
 };
 
