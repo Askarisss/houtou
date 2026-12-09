@@ -15,16 +15,28 @@ std::string GetAssetPath() {
 
 int main()
 {
-	ManageSaveFile();
 
-	EnemyDied();
+	std::cout << GetDeathSaveFile("Player") << std::endl;
+
+
+	IncrementDeathSaveNumber("Enemy");
+
+	IncrementDeathSaveNumber("Player");
+
+	IncrementDeathSaveNumber("Bob");
+
+	std::cout << GetDeathSaveFile("Player") << std::endl;
+
+
+
+
 	sf::RenderWindow window(sf::VideoMode(windowX, windowY), "ChronoSpacer");
 	// Initialise everything below
 	GameManager manager{window};
 	manager.Init();
 	sf::Clock clock;
 	
-
+	std::cout << std::endl << "PlayerDeath = " << GetDeathSaveFile("Player") << std::endl;
 
 	//std::unique_ptr<Bullet> bullet = std::make_unique<Bullet>(manager.player.GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0);
 
