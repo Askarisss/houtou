@@ -40,6 +40,7 @@ public:
 	void StartShootSoundRecording();
 	void StopShootSoundRecording();
 	sf::Sound* GetShootSound();
+	void Reset();
 	
 };
 

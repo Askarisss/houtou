@@ -113,4 +113,10 @@ sf::Sound* Player::GetShootSound()
 	return &shootSound;
 }
 
+void Player::Reset()
+{
+	SetPosition({ windowX / 2, 3 * windowY / 4 });
+	ChangeComportement(true);
+}
+
 

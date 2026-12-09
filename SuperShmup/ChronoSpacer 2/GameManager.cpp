@@ -2,8 +2,8 @@
 #include <memory>
 #include <Windows.h>
 GameManager::GameManager(sf::RenderWindow& window) :
-	//player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
-	player({ windowX/2, 3*windowY/4}, 200, 10),
+	player({ windowX/2 - playerSize , windowY/2 - playerSize },200,50 ),
+	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
 	enemy(100, 100,50,0, windowX ,0,70)
 {
@@ -93,7 +93,7 @@ void GameManager::Draw()
 
 void GameManager::DrawOffense()
 {
-	player.Draw(*window,true);
+	player.Draw(*window);
 	DrawBullets();
 	enemy.Draw(*window);
 }
@@ -239,8 +239,8 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 void GameManager::Reset()
 {
 	playerTouched = true;
-	player = { { windowX / 2 - playerSize , windowY / 2 - playerSize },200,50 };
-	enemy = std::move(Enemy{100, 100, 50, 0, windowX, 0, 70 });
+	player.Reset();
+	enemy.Reset(100, 100);
 	Init();
 	DestroyBullets();
 	screen = State::Offense;

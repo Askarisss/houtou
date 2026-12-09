@@ -16,7 +16,7 @@ Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float ma
 	inactiveComportement = std::make_unique<EnemyComportementDefensive>(this);
 }
 
-void Enemy::TakeAHit(int damage)
+void Enemy::TakeAHit(float damage)
 {
 	healthPoint -= damage;
 	if (healthPoint <= 0)
@@ -153,6 +153,15 @@ std::shared_ptr<Collision> Enemy::GetPlayerCollision()
 std::shared_ptr<Collision> Enemy::GetShieldCollision()
 {
 	return shieldCollision;
+}
+
+void Enemy::Reset(float newHealthPoints, float newSpeed)
+{
+	ChangeComportement(true);
+	MovePosition({ 0,0 });
+	isDead = false;
+	healthPoint = newHealthPoints;
+	speed = newSpeed;
 }
 
 
