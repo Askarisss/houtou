@@ -10,6 +10,7 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();
+	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
 }
 
 sf::Vector2f Player::GetPosition()
@@ -91,12 +92,25 @@ std::shared_ptr<Collision> Player::GetCollision() {
 
 }
 
-void Player::SetShootSound(sf::SoundBuffer newShootSound)
+void Player::StartShootSoundRecording()
 {
-	ShootSound = newShootSound;
+	shootBufferRecorder.start();
+	std::cout << "recording started" << std::endl;
 }
 
-sf::SoundBuffer Player::GetShootSound()
+void Player::StopShootSoundRecording()
 {
-	return ShootSound;
+	shootBufferRecorder.stop();
+	const sf::SoundBuffer& buffer = shootBufferRecorder.getBuffer();
+	shootSound.setBuffer(buffer);
+	shootSound.setVolume(100);
+	std::cout << "recording stopped" << std::endl;
+	shootSound.play();
 }
+
+sf::Sound* Player::GetShootSound()
+{
+	return &shootSound;
+}
+
+

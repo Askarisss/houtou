@@ -1,7 +1,8 @@
 #include "GameManager.h"
 
 GameManager::GameManager(sf::RenderWindow& window) :
-	player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
+	//player({ { windowX/2 - playerSize , windowY/2 - playerSize },200,50 }),
+	player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
 	enemy(100, 100,50,0, windowX ,0,70)
 {
@@ -109,6 +110,20 @@ void GameManager::Update(float deltaTime)
 		UpdateDefense(deltaTime);
 		break;
 	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::X)) 
+	{
+		switch (isRecording) 
+		{
+		case false:
+			StartShootSoundRecording();
+			break;
+		case true:
+			StopShootSoundRecording();
+			break;
+		}
+	}
+
 }
 
 void GameManager::UpdateDefense(float deltaTime)
@@ -144,12 +159,12 @@ void GameManager::DestroyBullets()
 
 void GameManager::StartShootSoundRecording()
 {
-	SoundRecorder.start();
 	isRecording = true;
+	player.StartShootSoundRecording();
 }
 
 void GameManager::StopShootSoundRecording()
 {
-	SoundRecorder.stop();
-	ShootSound = SoundRecorder.getBuffer();
+	isRecording = false;
+	player.StopShootSoundRecording();
 }

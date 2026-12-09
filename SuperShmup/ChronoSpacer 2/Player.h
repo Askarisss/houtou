@@ -15,7 +15,9 @@ private:
 	float walkSpeed;
 	std::shared_ptr<Collision> collision;
 	std::list<std::unique_ptr<Bullet>> bullets;
-	sf::SoundBuffer ShootSound;
+	sf::SoundBufferRecorder shootBufferRecorder;
+	sf::Sound shootSound;
+
 public:
 	std::shared_ptr<Collision> enemyCollision;
 	sf::CircleShape shape;
@@ -35,7 +37,9 @@ public:
 	PlayerComportement* comportement;
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
-	void SetShootSound(sf::SoundBuffer newShootSound);
-	sf::SoundBuffer GetShootSound();
+	void StartShootSoundRecording();
+	void StopShootSoundRecording();
+	sf::Sound* GetShootSound();
+	
 };
 

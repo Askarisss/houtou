@@ -24,7 +24,5 @@ private:
 
 	float bulletCooldownTimer;
 
-	sf::Sound ShootSound;
-	
 };
 

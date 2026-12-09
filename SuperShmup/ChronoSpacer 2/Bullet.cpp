@@ -55,21 +55,18 @@ bool Bullet::IsBulletOutsideOfTheGameWindow() {
 BulletStatus Bullet::GetBulletStatus() {
 
 	if (collision->IsThereACollision(*targetCollision)) {
-		std::cout << "Bullet a touch cible, destroy" << std::endl;
 		return BulletStatus::TouchEnemy;
 	}
 
 	else if (shieldCollision != nullptr) {
 
 		if (collision->IsThereACollision(*shieldCollision)) {
-			std::cout << "Bullet a touch shield, destroy" << std::endl;
 			return BulletStatus::TouchBordure;
 		}
 
 	}
 
 	else if(IsBulletOutsideOfTheGameWindow()){
-		std::cout << "Bullet touche bordure, destroy" << std::endl;
 		return BulletStatus::TouchBordure;
 	}
 

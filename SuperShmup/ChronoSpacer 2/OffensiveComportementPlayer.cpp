@@ -41,6 +41,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 
             player->GetAllBulletsRef().push_front(std::make_unique<Bullet>(player->enemyCollision, player->GetPosition(), sf::Vector2f(0, -1), 100, 0));
             bulletCooldownTimer = 0.f;
+            player->GetShootSound()->play();
         }
 
 
@@ -65,7 +66,6 @@ void OffensiveComportementPlayer::Init()
 OffensiveComportementPlayer::OffensiveComportementPlayer(Player* player):
     player(player)
 {
-    ShootSound.setBuffer(player->GetShootSound());
     bulletCooldownTimer = bulletCooldown;
 }
 

@@ -18,8 +18,6 @@ enum class State {
 class GameManager
 {
 private:
-	sf::SoundBufferRecorder SoundRecorder;
-	sf::SoundBuffer ShootSound;
 	bool isRecording;
 
 public:
