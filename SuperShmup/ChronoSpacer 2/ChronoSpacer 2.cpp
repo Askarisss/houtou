@@ -4,11 +4,11 @@
 #include "Save_File.h"
 #include <Windows.h>
 
-std::string GetAppPath() {
+static std::string GetAppPath() {
 	return "..\\x64\\Debug\\";
 }
 
-std::string GetAssetPath() {
+static std::string GetAssetPath() {
 	return GetAppPath() + "Assets\\";
 }
 

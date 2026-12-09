@@ -3,6 +3,7 @@
 #include "EnemyComportement.h"
 #include <list>
 #include <iostream>
+#include "Save_File.h"
 class Enemy;
 
 
@@ -18,6 +19,8 @@ class EnemyComportementDefensive
 		sf::Vector2f bulletSpawnerWest;
 		sf::Vector2f bulletSpawnerNorth;
 		sf::Vector2f bulletSpawnerSouth;
+		int malus = 0;
+		float bulletSpeed = 150;
 
 	public:
 		EnemyComportementDefensive(Enemy* enemy);

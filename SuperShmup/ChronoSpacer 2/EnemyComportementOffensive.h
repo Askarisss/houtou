@@ -14,6 +14,8 @@ class EnemyComportementOffensive
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		float shootTimer;
 		float shootCooldown;
+		int malus = 0;
+		float bulletSpeed;
 		
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
