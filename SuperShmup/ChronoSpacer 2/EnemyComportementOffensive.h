@@ -3,6 +3,7 @@
 #include "Enemy.h"
 #include <iostream>
 #include <list>
+#include "EnemyPatern.h"
 
 class Enemy;
 
@@ -14,7 +15,8 @@ class EnemyComportementOffensive
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		float shootTimer;
 		float shootCooldown;
-		
+		std::vector<EnemyPatern> patterns;
+		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
