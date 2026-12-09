@@ -15,11 +15,13 @@ Shield::Shield() {
 
 void Shield::shieldBegin(sf::Vector2f playerPos) {
 
-	position = sf::Vector2f(playerPos.x , playerPos.y - distanceShieldPlayer);
 
 	playerPosition = playerPos;
 
 	shape.setOrigin(shape.getLocalBounds().width / 2, shape.getLocalBounds().height / 2);
+	position = sf::Vector2f(playerPos.x, playerPos.y - distanceShieldPlayer);
+	collision->MoveCenter(position);
+	shape.setPosition(position);
 }
 
 void Shield::GoUp() {
