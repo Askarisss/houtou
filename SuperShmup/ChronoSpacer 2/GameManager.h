@@ -14,40 +14,51 @@
 class GameManager
 {
 private:
-	bool isRecording;
-
-public:
+	//Gameplay loop (Petit rangement pour toi fabien <3 )
 	Player player;
 	Enemy enemy;
-	FeedbackShakeValue screenShake;
 	State screen = State::Start;
-	sf::RenderWindow* window;
-	sf::Font font;
-	float defenseCooldown =20.0f;
+	float defenseCooldown = 20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
+	bool isRecording;
+
+	//UI 
+	sf::RenderWindow* window;
+	sf::Font font;
+	Button menuButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
+	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color::Yellow },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
+	FeedbackShakeValue screenShake;
+	
+	//List
+	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
+	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+
+public:
 	GameManager(sf::RenderWindow& window);
 	void Init();
 	void Begin();
 	void End();
 	void GameOver();
+	void DestroyBullets();
+	void Reset();
+
+	//Update
+	void Update(float deltaTime);
+	void UpdateDefense(float deltaTime);
+	void UpdateOffense(float deltaTime);
+	void UpdateMenu(Button buttons[], int length);
 	void UpdateBullets(float deltaTime);
+
+	//Draw
 	void Draw();
 	void DrawOffense();
 	void DrawDefense();
 	void DrawMenu();
 	void DrawFinish(std::string title);
 	void DrawBullets();
-	void Update(float deltaTime);
-	void UpdateDefense(float deltaTime);
-	void UpdateOffense(float deltaTime);
-	void DestroyBullets();
-	void UpdateMenu(Button buttons[], int length);
-	void Reset();
-	Button menuButtons[2] = { { { (windowX/2)-125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red} };
-	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color::Yellow},{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
-	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
-	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+
+	//sound
 	void StartShootSoundRecording();
 	void StopShootSoundRecording();
 

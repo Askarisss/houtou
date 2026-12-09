@@ -30,9 +30,66 @@ void GameManager::Init()
 	enemy.GetCurrentComportement()->BeginComportement();
 }
 
+
+void GameManager::DestroyBullets()
+{
+	if (playerTouched) {
+		enemyBullets.get()->clear();
+		player.GetAllBulletsRef().clear();
+		playerTouched = false;
+	}
+	bulletsToDestroy.clear();
+}
+
+
+void GameManager::Reset()
+{
+	playerTouched = true;
+	player.Reset();
+	enemy.Reset(100, 100);
+	Init();
+	DestroyBullets();
+	screen = State::Offense;
+}
+//Update
+void GameManager::Update(float deltaTime)
+{
+	ScreenFlash::update(deltaTime);
+	ScreenFader::update(deltaTime);
+	screenShake.update(deltaTime);
+	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(), window->getPosition().y + screenShake.getDeltaValue()));
+	switch ((int)screen) {
+	case 0:
+		UpdateMenu(menuButtons, 2);
+		break;
+	case 1:
+		UpdateOffense(deltaTime);
+		break;
+	case 2:
+		UpdateDefense(deltaTime);
+		break;
+	default:
+		UpdateMenu(finishButtons, 2);
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::X))
+	{
+		switch (isRecording)
+		{
+		case false:
+			StartShootSoundRecording();
+			break;
+		case true:
+			StopShootSoundRecording();
+			break;
+		}
+	}
+
+}
+
 void GameManager::UpdateBullets(float deltaTime)
 {
-	std::list<std::unique_ptr<Bullet>> *bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef()};
+	std::list<std::unique_ptr<Bullet>>* bullets[2] = { enemyBullets.get(), &player.GetAllBulletsRef() };
 	for (int i = 0; i < 2;i++) {
 
 		std::list<std::unique_ptr<Bullet>>::iterator it = bullets[i]->begin();
@@ -80,11 +137,61 @@ void GameManager::UpdateBullets(float deltaTime)
 	}
 }
 
+void GameManager::UpdateDefense(float deltaTime)
+{
+	player.Update(deltaTime);
+	UpdateBullets(deltaTime);
+	enemy.Update(deltaTime);
+	cooldownTimer += deltaTime;
+	if (cooldownTimer > defenseCooldown) {
+		screen = State::Offense;
+		enemyBullets->clear();
+		player.ChangeComportement(true);
+		enemy.SwitchComportement();
+		ScreenFader::fadeIn(0.05f, sf::Color::Black);
+	}
+}
+
+void GameManager::UpdateOffense(float deltaTime)
+{
+	player.Update(deltaTime);
+	UpdateBullets(deltaTime);
+	enemy.Update(deltaTime);
+}
+
+void GameManager::UpdateMenu(Button buttons[], int length)
+{
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+	{
+		for (int i = 0; i < length; i++) {
+			ButtonState buttonState = buttons[i].GetClick(*window);
+			switch ((int)buttonState) {
+			case 0:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
+				screen = State::Offense;
+				return;
+				break;
+			case 1:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
+				window->close();
+				break;
+			case 2:
+				ScreenFader::fadeIn(0.05f, sf::Color::Black);
+				Reset();
+				return;
+				break;
+			}
+		}
+	}
+}
+
+
+//Draw 
 void GameManager::Draw()
 {
 	ScreenFlash::draw((*window));
 	switch ((int)screen) {
-	case 0 : 
+	case 0:
 		DrawMenu();
 		break;
 	case 1:
@@ -93,7 +200,7 @@ void GameManager::Draw()
 	case 2:
 		DrawDefense();
 		break;
-	default : 
+	default:
 		DrawFinish("Victory");
 	}
 	ScreenFader::draw((*window));
@@ -123,11 +230,11 @@ void GameManager::DrawMenu()
 	text.setFillColor(sf::Color::Red);
 	text.setStyle(sf::Text::Bold | sf::Text::Underlined);
 	float center = text.getGlobalBounds().width / 2.f;
-	text.setOrigin({ center ,0});
-	text.setPosition(sf::Vector2f(windowX / 2 , 0.f));
+	text.setOrigin({ center ,0 });
+	text.setPosition(sf::Vector2f(windowX / 2, 0.f));
 	window->draw(text);
 	window->draw(menuButtons[0].GetShape());
-	sf::Text playText = menuButtons[0].CreateButtonText(80, font, "Play",sf::Color::White);
+	sf::Text playText = menuButtons[0].CreateButtonText(80, font, "Play", sf::Color::White);
 	window->draw(playText);
 	window->draw(menuButtons[1].GetShape());
 	sf::Text quitText = menuButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
@@ -158,73 +265,8 @@ void GameManager::DrawBullets()
 	}
 }
 
-void GameManager::Update(float deltaTime)
-{
-	ScreenFlash::update(deltaTime);
-	ScreenFader::update(deltaTime);
-	screenShake.update(deltaTime);
-	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(),window->getPosition().y + screenShake.getDeltaValue()));
-	switch ((int)screen) {
-	case 0: 
-		UpdateMenu(menuButtons,2);
-		break;
-	case 1:
-		UpdateOffense(deltaTime);
-		break;
-	case 2: 
-		UpdateDefense(deltaTime);
-		break;
-	default :
-		UpdateMenu(finishButtons,2);
-	}
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::X)) 
-	{
-		switch (isRecording) 
-		{
-		case false:
-			StartShootSoundRecording();
-			break;
-		case true:
-			StopShootSoundRecording();
-			break;
-		}
-	}
-
-}
-
-void GameManager::UpdateDefense(float deltaTime)
-{
-	player.Update(deltaTime);
-	UpdateBullets(deltaTime);
-	enemy.Update(deltaTime);
-	cooldownTimer += deltaTime;
-	if (cooldownTimer > defenseCooldown) {
-		screen = State::Offense;
-		enemyBullets->clear();
-		player.ChangeComportement(true);
-		enemy.SwitchComportement();
-		ScreenFader::fadeIn(0.05f, sf::Color::Black);
-	}
-}
-
-void GameManager::UpdateOffense(float deltaTime)
-{
-	player.Update(deltaTime);
-	UpdateBullets(deltaTime);
-	enemy.Update(deltaTime);
-}
-
-void GameManager::DestroyBullets()
-{
-	if (playerTouched) {
-		enemyBullets.get()->clear();
-		player.GetAllBulletsRef().clear();
-		playerTouched = false;
-	}
-	bulletsToDestroy.clear();
-}
-
+//audio
 void GameManager::StartShootSoundRecording()
 {
 	isRecording = true;
@@ -235,40 +277,4 @@ void GameManager::StopShootSoundRecording()
 {
 	isRecording = false;
 	player.StopShootSoundRecording();
-}
-
-void GameManager::UpdateMenu(Button buttons[], int length)
-{
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
-	{
-		for (int i = 0; i < length; i++) {
-			ButtonState buttonState = buttons[i].GetClick(*window);
-			switch ((int)buttonState) {
-			case 0:
-				ScreenFader::fadeIn(0.05f, sf::Color::Black);
-				screen = State::Offense;
-				return;
-				break;
-			case 1:
-				ScreenFader::fadeIn(0.05f, sf::Color::Black);
-				window->close();
-				break;
-			case 2:
-				ScreenFader::fadeIn(0.05f, sf::Color::Black);
-				Reset();
-				return;
-				break;
-			}
-		}
-	}
-}
-
-void GameManager::Reset()
-{
-	playerTouched = true;
-	player.Reset();
-	enemy.Reset(100, 100);
-	Init();
-	DestroyBullets();
-	screen = State::Offense;
 }

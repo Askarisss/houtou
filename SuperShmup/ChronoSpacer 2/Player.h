@@ -20,10 +20,13 @@ private:
 	sf::SoundBufferRecorder shootBufferRecorder;
 	sf::Sound shootSound;
 	int malus = 0;
+	std::unique_ptr<PlayerComportement> offense;
+	std::unique_ptr<PlayerComportement> defense;
 
 public:
 	std::shared_ptr<Collision> enemyCollision;
 	sf::CircleShape shape;
+	PlayerComportement* comportement;
 	Player(sf::Vector2f pos, float runSpeed, float WalkSpeed);
 	sf::Vector2f GetPosition();
 	float GetRunSpeed();
@@ -37,9 +40,6 @@ public:
 	std::list<std::unique_ptr<Bullet>>& GetAllBulletsRef();
 	void Init();
 	std::shared_ptr<Collision> GetCollision();
-	PlayerComportement* comportement;
-	std::unique_ptr<PlayerComportement> offense;
-	std::unique_ptr<PlayerComportement> defense;
 	void StartShootSoundRecording();
 	void StopShootSoundRecording();
 	sf::Sound* GetShootSound();
