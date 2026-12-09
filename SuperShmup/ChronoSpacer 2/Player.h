@@ -7,6 +7,8 @@
 #include "Collision.h"
 #include <list>
 #include "Bullet.h"
+#include "Save_File.h"
+
 class Player
 {
 private:
@@ -17,6 +19,7 @@ private:
 	std::list<std::unique_ptr<Bullet>> bullets;
 	sf::SoundBufferRecorder shootBufferRecorder;
 	sf::Sound shootSound;
+	int malus = 0;
 
 public:
 	std::shared_ptr<Collision> enemyCollision;

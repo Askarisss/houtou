@@ -16,20 +16,6 @@ std::string GetAssetPath() {
 int main()
 {
 
-	std::cout << GetDeathSaveFile("Player") << std::endl;
-
-
-	IncrementDeathSaveNumber("Enemy");
-
-	IncrementDeathSaveNumber("Player");
-
-	IncrementDeathSaveNumber("Bob");
-
-	std::cout << GetDeathSaveFile("Player") << std::endl;
-
-
-
-
 	sf::RenderWindow window(sf::VideoMode(windowX, windowY), "ChronoSpacer");
 	// Initialise everything below
 	GameManager manager{window};
