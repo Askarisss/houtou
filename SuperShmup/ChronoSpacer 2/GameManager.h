@@ -5,15 +5,9 @@
 #include "Enemy.h"
 #include "DefensiveComportementPlayer.h"
 #include <SFML/Audio.hpp>
-
-enum class State {
-	Start,
-	Offense,
-	Defense,
-	Victory,
-	Defeat
-};
-
+#include "Utils.h"
+#include "Button.h"
+#include "ScreenFlash.h"
 
 class GameManager
 {
@@ -23,13 +17,12 @@ private:
 public:
 	Player player;
 	Enemy enemy;
-	State screen = State::Offense;
+	State screen = State::Start;
 	sf::RenderWindow* window;
+	sf::Font font;
 	float defenseCooldown =20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
-	//std::shared_ptr<DefensiveComportementPlayer> defensivePlayer;
-	//std::shared_ptr<OffensiveComportementPlayer> offensivePlayer;
 	GameManager(sf::RenderWindow& window);
 	void Init();
 	void Begin();
@@ -39,11 +32,17 @@ public:
 	void Draw();
 	void DrawOffense();
 	void DrawDefense();
+	void DrawMenu();
+	void DrawFinish(std::string title);
 	void DrawBullets();
 	void Update(float deltaTime);
 	void UpdateDefense(float deltaTime);
 	void UpdateOffense(float deltaTime);
 	void DestroyBullets();
+	void UpdateMenu(Button buttons[], int length);
+	void Reset();
+	Button menuButtons[2] = { { { (windowX/2)-125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red} };
+	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color::Yellow},{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
 	void StartShootSoundRecording();

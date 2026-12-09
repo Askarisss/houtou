@@ -12,7 +12,7 @@ class Enemy
 		float healthPoint;
 		float speed;
 		sf::CircleShape shape;
-		sf::Vector2f position;
+		sf::Vector2f position = { 0,0 };
 		std::shared_ptr<Collision> collision;
 		float minPosX;
 		float maxPosX;

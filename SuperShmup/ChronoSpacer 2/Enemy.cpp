@@ -1,6 +1,6 @@
 #include "Enemy.h"
 
-Enemy::Enemy(float heathPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY)
+Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY)
 	:healthPoint(healthPoint), speed(speed), minPosX(minPosX), maxPosX(maxPosX), minPosY(minPosY), maxPosY(maxPosY)
 {
 	shape = sf::CircleShape();
