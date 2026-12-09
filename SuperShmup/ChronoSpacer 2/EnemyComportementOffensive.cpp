@@ -5,7 +5,7 @@ EnemyComportementOffensive::EnemyComportementOffensive(Enemy* enemy)
 {
 	bullets = enemy->GetAllBulletsPtr();
 	shootTimer = 0;
-	shootCooldown = 0.3	f;
+	shootCooldown = 0.3f;
 	malus = GetDeathSaveFile("Player");
 	bulletSpeed = 100 * (1 + (0.05 * malus));
 }
