@@ -10,6 +10,7 @@ class Enemy
 {
 	private:
 		float healthPoint;
+		float maxHealthPoint;
 		float speed;
 		sf::CircleShape shape;
 		sf::Vector2f position = { 0,0 };
@@ -25,6 +26,10 @@ class Enemy
 		std::unique_ptr<EnemyComportement> inactiveComportement;
 		std::shared_ptr<Collision> playerCollision;
 		std::shared_ptr<Collision> shieldCollision;
+
+		float flashDuration;
+		float flashTimer;
+		sf::Color flashcolor;
 
 
 	public:
@@ -54,6 +59,10 @@ class Enemy
 		std::shared_ptr<Collision> GetPlayerCollision();
 		std::shared_ptr<Collision> GetShieldCollision();
 		void Reset(float newHealthPoints, float newSpeed);
+
+
+		void updateFlash(float dt);
+		void flashStart(float duration);
 
 };
 

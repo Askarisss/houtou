@@ -3,6 +3,7 @@
 Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY)
 	:healthPoint(healthPoint), speed(speed), minPosX(minPosX), maxPosX(maxPosX), minPosY(minPosY), maxPosY(maxPosY)
 {
+	maxHealthPoint = healthPoint;
 	shape = sf::CircleShape();
 	shape.setRadius(size);
 	shape.setOrigin(shape.getLocalBounds().height / 2, shape.getLocalBounds().width / 2);
@@ -14,6 +15,9 @@ Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float ma
 	direction = { 1,1 };
 	currentComportement = std::make_unique<EnemyComportementOffensive>(this);
 	inactiveComportement = std::make_unique<EnemyComportementDefensive>(this);
+	flashcolor.a = 0;
+	flashDuration = 0;
+	flashTimer = 0;
 }
 
 void Enemy::TakeAHit(float damage)
@@ -21,6 +25,7 @@ void Enemy::TakeAHit(float damage)
 	healthPoint -= damage;
 	if (healthPoint <= 0)
 		isDead = true;
+	flashStart(0.2f);
 }
 
  
@@ -164,11 +169,40 @@ void Enemy::Reset(float newHealthPoints, float newSpeed)
 	speed = newSpeed;
 }
 
+void Enemy::updateFlash(float dt)
+{
+	if (flashDuration > 0.f) {
+		flashTimer -= dt;
+		float percent = flashTimer / flashDuration;
+		percent = std::clamp(percent, 0.f, 1.f);
+		flashcolor.a = static_cast<sf::Uint8>((255.f * 0.7f)+ percent * 255.f*0.3f);
+		if (flashTimer < 0) {
+			flashDuration = 0;
+		}
+	}
+	else {
+		float t = healthPoint/maxHealthPoint;
+		float lerpResult = 0 + t * (255 - 0);
+		flashcolor = sf::Color(std::clamp(165+lerpResult,0.f,255.f),0, lerpResult);
+		flashDuration = 0;
+		flashcolor.a = 255.f;
+	}
+	shape.setFillColor(flashcolor);
+}
+
+void Enemy::flashStart(float duration)
+{
+	flashDuration = duration;
+	flashTimer = duration;
+	flashcolor = shape.getFillColor();
+}
+
 
 
 
 void Enemy::Update(float dt)
 {
 	currentComportement->Update(dt);
+	updateFlash(dt);
 }
 
