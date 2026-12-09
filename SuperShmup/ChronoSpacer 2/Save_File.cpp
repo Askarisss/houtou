@@ -5,11 +5,10 @@
 #include <vector>
 #include <Windows.h>
 
-void ManageSaveFile() {
+int GetDeathSaveFile(std::string variableNameSearched) {
 
 
     std::string path = GetPath();
-
 
 
     std::ifstream file(path); //Get File
@@ -17,7 +16,7 @@ void ManageSaveFile() {
 
     if (!file.is_open()) {
         std::cout << "[WARNING] Config is missing, loading default values.\n";
-        return; // Game can continue without crashing!
+        return -1; // Game can continue without crashing!
     }
 
 
@@ -28,24 +27,27 @@ void ManageSaveFile() {
         if (sep != std::string::npos) {
             std::string key = line.substr(0, sep);
             std::string val = line.substr(sep + 1);
-            if (key == "Player") 
+            if (key == "Player" && key == variableNameSearched) 
             {
-                //numberOfPlayerDeath = std::stof(val);
+                return std::stoi(val);
             }
-            else if (key == "Enemy") 
+            else if (key == "Enemy" && key == variableNameSearched) 
             {
-                //numberOfEnemyDeath = std::stoi(val);
+                return std::stoi(val);
             } 
         }
 
-    }  
+    } 
 
+    
+    std::cout << "Variable name not fond in save file" << std::endl;
+    return -1;
     
 }
 
 
 
-void PlayerDied() {
+void IncrementDeathSaveNumber(std::string variableToIncrement) {
 
     std::string path = GetPath();
 
@@ -62,10 +64,13 @@ void PlayerDied() {
 
     int lineNumber = 0;
 
-    int lineSelected;
+    int lineSelected = -1;
     std::string strLineSelected;
 
     std::string playerNumbDea;
+
+
+    bool hasFoundVariable = false;
 
 
     while (std::getline(file, line)) {
@@ -73,7 +78,7 @@ void PlayerDied() {
 
             std::string key = line.substr(0, sep);
             std::string val = line.substr(sep + 1);
-            if (key == "Player")
+            if (key == variableToIncrement)
             {
                 //numberOfPlayerDeath = std::stof(val);
                 lineSelected = lineNumber;
@@ -82,6 +87,8 @@ void PlayerDied() {
 
                 strLineSelected = key + "=";
                 playerNumbDea = val;
+
+                hasFoundVariable = true;
 
 
             }
@@ -127,92 +134,11 @@ void PlayerDied() {
 
     write_file.close();
 
+    if (!hasFoundVariable) {
 
-}
-
-
-void EnemyDied() {
-
-    std::string path = GetPath();
-
-    std::ifstream file(path); //Get File
-
-
-    if (!file.is_open()) {
-        std::cout << "[WARNING] Config is missing, loading default values.\n";
-        return; // Game can continue without crashing!
-    }
-
-    std::vector<std::string> lines;
-    std::string line;
-
-    int lineNumber = 0;
-
-    int lineSelected;
-    std::string strLineSelected;
-
-    std::string playerNumbDea;
-
-
-    while (std::getline(file, line)) {
-        size_t sep = line.find('=');
-
-        std::string key = line.substr(0, sep);
-        std::string val = line.substr(sep + 1);
-        if (key == "Enemy")
-        {
-            //numberOfPlayerDeath = std::stof(val);
-            lineSelected = lineNumber;
-            lines.push_back(line);
-            lineNumber += 1;
-
-            strLineSelected = key + "=";
-            playerNumbDea = val;
-
-
-        }
-        else
-        {
-            lines.push_back(line);
-            lineNumber += 1;
-        }
-
+        std::cout << "Warning : Variable to increment for death has not been found" << std::endl;
 
     }
-
-    file.close();
-
-
-    std::ofstream write_file;
-
-    write_file.open(path);
-
-    if (write_file.fail()) {
-
-        std::cout << "erreur, impossible de réécrir le fichier" << std::endl;
-        return;
-
-    }
-
-
-    for (int i = 0; i < lineNumber; i++) {
-
-        if (i == lineSelected) {
-
-            write_file << strLineSelected + std::to_string(std::stoi(playerNumbDea) + 1) << std::endl;
-
-        }
-
-        else {
-
-            write_file << lines[i] << std::endl;
-
-        }
-
-    }
-
-    write_file.close();
-
 }
 
 
@@ -231,8 +157,6 @@ std::string GetPath() {
     std::string path(pathBuf.begin(), pathBuf.end());
 
     path += "\\DeathFile.cfg";
-
-    std::cout << path;
 
     return path;
 

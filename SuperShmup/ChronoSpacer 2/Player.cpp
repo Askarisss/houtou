@@ -11,6 +11,7 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();
 	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
+	malus = GetDeathSaveFile("Enemy");
 }
 
 sf::Vector2f Player::GetPosition()
@@ -20,12 +21,12 @@ sf::Vector2f Player::GetPosition()
 
 float Player::GetRunSpeed()
 {
-	return runSpeed;
+	return runSpeed * (1 + (0.1f * malus));
 }
 
 float Player::GetWalkSpeed()
 {
-	return walkSpeed;
+	return walkSpeed * (1 + (0.1f * malus));
 }
 
 void Player::SetEnemy(std::shared_ptr<Collision> newEnemyCollision)

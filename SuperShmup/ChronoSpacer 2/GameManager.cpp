@@ -50,6 +50,10 @@ void GameManager::UpdateBullets(float deltaTime)
 					it = bullets[i]->erase(it);
 					if (i == 1) {
 						enemy.TakeAHit();
+						if (enemy.IsDead()) {
+							screen = State::Victory;
+							IncrementDeathSaveNumber("Enemy");
+						}
 					}
 					else {
 						ScreenFlash::flashStart(0.4f, sf::Color::Red);
@@ -65,6 +69,7 @@ void GameManager::UpdateBullets(float deltaTime)
 						}
 						else {
 							screen = State::Defeat;
+							IncrementDeathSaveNumber("Player");
 						}
 					}
 					continue;

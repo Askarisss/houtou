@@ -15,6 +15,8 @@ class EnemyComportementOffensive
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> bullets;
 		float shootTimer;
 		float shootCooldown;
+		int malus = 0;
+		float bulletSpeed;
 		std::vector<EnemyPatern> patterns;
 		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;
 		std::vector<std::vector<std::unique_ptr<Bullet>>>::iterator it;

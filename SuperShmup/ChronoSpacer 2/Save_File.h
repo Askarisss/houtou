@@ -1,11 +1,10 @@
 #pragma once
 #include <fstream>
+#include <SFML/Graphics.hpp>
 #include "Utils.h"
 
-void ManageSaveFile();
+int GetDeathSaveFile(std::string variableNameSearched);
 
-void PlayerDied();
-
-void EnemyDied();
+void IncrementDeathSaveNumber(std::string variableToIncrement);
 
 std::string GetPath();
