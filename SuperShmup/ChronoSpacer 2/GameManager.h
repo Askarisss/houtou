@@ -10,6 +10,7 @@
 #include "ScreenFlash.h"
 #include "ScreenFader.h"
 #include "FeedbackShakeValue.h"
+#include "Save_File.h"
 class GameManager
 {
 private:
