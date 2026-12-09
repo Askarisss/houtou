@@ -6,7 +6,8 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
 	enemy(100, 100,50,0, windowX ,0,70),
-	screenShake(1,0.15f,0.05F)
+	screenShake(1,0.15f,0.05F),
+	star(100, { 200, 200 })
 {
 	char cExeFilePath[256];
 	GetModuleFileNameA(NULL, cExeFilePath, 256);
@@ -81,6 +82,8 @@ void GameManager::UpdateBullets(float deltaTime)
 
 void GameManager::Draw()
 {
+
+
 	ScreenFlash::draw((*window));
 	switch ((int)screen) {
 	case 0 : 
@@ -132,6 +135,8 @@ void GameManager::DrawMenu()
 	sf::Text quitText = menuButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
 	//quitText.setPosition(menuButtons[1].GetShape().getPosition());
 	window->draw(quitText);
+
+	star.Draw(*window);
 }
 
 void GameManager::DrawFinish(std::string title)

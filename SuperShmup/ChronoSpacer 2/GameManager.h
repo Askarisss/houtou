@@ -11,10 +11,12 @@
 #include "ScreenFader.h"
 #include "FeedbackShakeValue.h"
 #include "Save_File.h"
+#include "Star.h"
 class GameManager
 {
 private:
 	bool isRecording;
+	Star star;
 
 public:
 	Player player;
