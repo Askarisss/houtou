@@ -67,6 +67,7 @@ void GameManager::Update(float deltaTime)
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
 	screenShake.update(deltaTime);
+	UpdateRecording(deltaTime);
 	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(), window->getPosition().y + screenShake.getDeltaValue()));
 	switch ((int)screen) {
 	case 0:
@@ -143,6 +144,17 @@ void GameManager::UpdateBullets(float deltaTime)
 				}
 			}
 			it++;
+		}
+	}
+}
+
+void GameManager::UpdateRecording(float deltaTime)
+{
+	if (isRecording) {
+		recordingTimer += deltaTime;
+		if (recordingTimer > recordingCooldown) {
+			recordingTimer = 0.f;
+			StopShootSoundRecording();
 		}
 	}
 }

@@ -24,6 +24,8 @@ private:
 	float cooldownTimer;
 	bool playerTouched = false;
 	bool isRecording;
+	float recordingTimer = 0.f;
+	float recordingCooldown = 1.5f;
 	
 	//UI 
 	std::vector<Star> stars;
@@ -52,6 +54,7 @@ public:
 	void UpdateOffense(float deltaTime);
 	void UpdateMenu(Button buttons[], int length);
 	void UpdateBullets(float deltaTime);
+	void UpdateRecording(float deltaTime);
 
 	//Draw
 	void Draw();

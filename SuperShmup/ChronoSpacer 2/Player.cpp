@@ -10,6 +10,7 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();
+	shootBufferRecorder.setChannelCount(1);
 	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
 	malus = GetDeathSaveFile("Enemy");
 }
@@ -111,6 +112,10 @@ void Player::StopShootSoundRecording()
 
 sf::Sound* Player::GetShootSound()
 {
+	float intRand = (rand() % 3) +10; 
+	float newPitch = intRand / 10;
+	std::cout << newPitch << std::endl;
+	shootSound.setPitch(newPitch);
 	return &shootSound;
 }
 
