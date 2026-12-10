@@ -39,7 +39,7 @@ void EnemyComportementOffensive::Update(float dt)
 	if (shootTimer >= shootCooldown && canShoot) 
 	{
 		if (it == bulletsToSpawn.end()) {
-			currentPaternIndex = rand() % patterns.size();
+			currentPaternIndex = 2;/*rand() % patterns.size();*/
 			bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 			it = bulletsToSpawn.begin();
 		}
@@ -55,6 +55,7 @@ void EnemyComportementOffensive::BeginComportement()
 	patterns.clear();
 	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,1.f));
 	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f));
+	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f));
 	currentPaternIndex = rand() % patterns.size();
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 	shootCooldown = patterns[currentPaternIndex].GetDuration();
@@ -71,8 +72,12 @@ void EnemyComportementOffensive::ShootForward()
 		if (patterns[currentPaternIndex].GetType() == PaternType::Forward) {
 			(*jt)->SetPosition(enemy->GetPosition());
 		}
+		else if (patterns[currentPaternIndex].GetType() == PaternType::AK47) {
+			(*jt)->SetPosition(enemy->GetPosition());
+		}
 		bullets->push_front(std::move((*jt)));
 		jt++;
+		
 	}
 	//std::vector<std::unique_ptr<Bullet>>  spawn = bulletsToSpawn.at(0);
 	
