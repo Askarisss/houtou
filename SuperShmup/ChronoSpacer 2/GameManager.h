@@ -16,14 +16,13 @@ class GameManager
 {
 private:
 
-//Gameplay loop (Petit rangement pour toi fabien <3 )
+	//Gameplay loop (Petit rangement pour toi fabien <3 )
 	Player player;
 	Enemy enemy;
 	State screen = State::Start;
 	float defenseCooldown = 20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
-	bool isRecording;
 	
 	//UI 
 	std::vector<Star> stars;
@@ -36,6 +35,11 @@ private:
 	//List
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+
+	//recording
+	bool isRecording;
+	sf::Music music;
+
 
 public:
 	GameManager(sf::RenderWindow& window);
