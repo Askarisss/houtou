@@ -23,6 +23,9 @@ private:
 	float defenseCooldown = 20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
+	bool isRecording;
+	float recordingTimer = 0.f;
+	float recordingCooldown = 1.5f;
 	
 	//UI 
 	std::vector<Star> stars;
@@ -35,6 +38,12 @@ private:
 	//List
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+	std::list < std::unique_ptr<sf::Sound>> soundsToDestroy;
+
+	//recording
+	bool isRecording;
+	sf::Music music;
+
 
 	//recording
 	bool isRecording;
@@ -48,6 +57,7 @@ public:
 	void End();
 	void GameOver();
 	void DestroyBullets();
+	void DestroySound();
 	void Reset();
 
 	//Update
@@ -56,7 +66,8 @@ public:
 	void UpdateOffense(float deltaTime);
 	void UpdateMenu(Button buttons[], int length);
 	void UpdateBullets(float deltaTime);
-
+	void UpdateRecording(float deltaTime);
+	void UpdateSounds();
 	//Draw
 	void Draw();
 	void DrawOffense();
