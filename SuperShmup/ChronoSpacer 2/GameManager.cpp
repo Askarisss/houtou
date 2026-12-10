@@ -17,6 +17,9 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	std::cout << appPath << std::endl;
 
 	font.loadFromFile(appPath + "MyFont.ttf");
+	music.openFromFile("MenuTheme.ogg");
+	music.setLoop(true);
+	music.play();
 
 	for (int i = 0; i < 10; i++) 
 	{
@@ -55,6 +58,9 @@ void GameManager::Reset()
 	Init();
 	DestroyBullets();
 	screen = State::Offense;
+	music.openFromFile("BossTheme.ogg");
+	music.play();
+
 }
 //Update
 void GameManager::Update(float deltaTime)
@@ -130,6 +136,8 @@ void GameManager::UpdateBullets(float deltaTime)
 							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
+							music.openFromFile("ChurchUndyne.ogg");
+							music.play();
 							cooldownTimer = 0;
 							playerTouched = true;
 
@@ -155,6 +163,8 @@ void GameManager::UpdateDefense(float deltaTime)
 	cooldownTimer += deltaTime;
 	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
+		music.openFromFile("BossTheme.ogg");
+		music.play();
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();
@@ -179,6 +189,8 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			case 0:
 				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
+				music.openFromFile("BossTheme.ogg");
+				music.play();
 				return;
 				break;
 			case 1:
