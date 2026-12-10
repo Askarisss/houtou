@@ -32,6 +32,8 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 		return CreateForward();
 	case PaternType::AK47:
 		return CreateAK47();
+	case PaternType::Chinesse:
+		return CreateOmertaChinoise();
 	}
 	
 }
@@ -94,6 +96,44 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 		float speed = baseBulletSpeed-30 + (rand() % 131);
 
 		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, normalized(sf::Vector2f{ 0 + finalAngle,1 + angleChange }), speed, 0))));
+
+		pattern.push_back(std::move(smallPattern));
+		smallPattern.clear();
+
+
+	}
+
+	return pattern;
+
+}
+
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChinoise() {
+
+	int rowCount = 100;
+	int offset = 0;
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
+	for (int j = 0; j < rowCount; j++) {
+
+		int negativ = rand() % 2;
+
+		float speed = baseBulletSpeed - 30 + (rand() % 131);
+
+		int position = rand() % windowY;
+
+		if (negativ == 0) {
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, position), sf::Vector2f(1,0), speed, 0))));
+
+		}
+
+		else {
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX-0.1f, position), sf::Vector2f(-1, 0), speed, 0))));
+
+		}
+
+		
 
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();

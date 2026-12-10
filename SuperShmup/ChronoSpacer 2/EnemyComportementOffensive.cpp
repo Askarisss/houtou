@@ -56,6 +56,8 @@ void EnemyComportementOffensive::BeginComportement()
 	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,1.f));
 	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f));
 	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f));
+	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f));
+
 	currentPaternIndex = rand() % patterns.size();
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 	shootCooldown = patterns[currentPaternIndex].GetDuration();
