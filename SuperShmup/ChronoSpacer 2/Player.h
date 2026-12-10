@@ -22,6 +22,7 @@ private:
 	int malus = 0;
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
+	std::list<std::unique_ptr<sf::Sound>> sounds;
 
 public:
 	std::shared_ptr<Collision> enemyCollision;
@@ -42,8 +43,10 @@ public:
 	std::shared_ptr<Collision> GetCollision();
 	void StartShootSoundRecording();
 	void StopShootSoundRecording();
-	sf::Sound* GetShootSound();
+	void GetShootSound();
 	void Reset();
+
+	std::list<std::unique_ptr<sf::Sound>>& GetAllSoundsRef();
 	
 };
 

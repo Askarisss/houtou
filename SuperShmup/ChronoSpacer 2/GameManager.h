@@ -38,6 +38,7 @@ private:
 	//List
 	std::shared_ptr<std::list<std::unique_ptr<Bullet>>> enemyBullets;
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
+	std::list < std::unique_ptr<sf::Sound>> soundsToDestroy;
 
 public:
 	GameManager(sf::RenderWindow& window);
@@ -46,6 +47,7 @@ public:
 	void End();
 	void GameOver();
 	void DestroyBullets();
+	void DestroySound();
 	void Reset();
 
 	//Update
@@ -55,7 +57,7 @@ public:
 	void UpdateMenu(Button buttons[], int length);
 	void UpdateBullets(float deltaTime);
 	void UpdateRecording(float deltaTime);
-
+	void UpdateSounds();
 	//Draw
 	void Draw();
 	void DrawOffense();

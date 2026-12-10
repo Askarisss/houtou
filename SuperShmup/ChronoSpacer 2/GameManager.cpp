@@ -46,6 +46,11 @@ void GameManager::DestroyBullets()
 	bulletsToDestroy.clear();
 }
 
+void GameManager::DestroySound()
+{
+	soundsToDestroy.clear();
+}
+
 
 void GameManager::Reset()
 {
@@ -63,7 +68,6 @@ void GameManager::Update(float deltaTime)
 	{
 		stars.at(i).Update(deltaTime);
 	}
-
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
 	screenShake.update(deltaTime);
@@ -159,6 +163,20 @@ void GameManager::UpdateRecording(float deltaTime)
 	}
 }
 
+void GameManager::UpdateSounds()
+{
+	std::list<std::unique_ptr<sf::Sound>>::iterator it = (&player.GetAllSoundsRef())->begin();
+	while (it != (&player.GetAllSoundsRef())->begin()) {
+		sf::SoundSource::Status status = (*it)->getStatus();
+		if (status == sf::SoundSource::Status::Stopped) {
+			soundsToDestroy.push_front(std::move((*it)));
+			it = (&player.GetAllSoundsRef())->erase(it);
+			continue;
+		}
+		it++;
+	}
+}
+
 void GameManager::UpdateDefense(float deltaTime)
 {
 	player.Update(deltaTime);
@@ -179,6 +197,7 @@ void GameManager::UpdateOffense(float deltaTime)
 	player.Update(deltaTime);
 	UpdateBullets(deltaTime);
 	enemy.Update(deltaTime);
+	UpdateSounds();
 }
 
 void GameManager::UpdateMenu(Button buttons[], int length)

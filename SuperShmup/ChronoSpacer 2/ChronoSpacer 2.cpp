@@ -68,5 +68,6 @@ int main()
 
 		window.display();
 		manager.DestroyBullets();
+		manager.DestroySound();
 	}
 }
