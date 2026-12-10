@@ -39,7 +39,7 @@ void EnemyComportementOffensive::Update(float dt)
 	if (shootTimer >= shootCooldown && canShoot) 
 	{
 		if (it == bulletsToSpawn.end()) {
-			currentPaternIndex = 2;/*rand() % patterns.size();*/
+			currentPaternIndex = rand() % patterns.size();
 			bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 			it = bulletsToSpawn.begin();
 		}
