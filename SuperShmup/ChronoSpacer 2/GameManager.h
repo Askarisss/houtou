@@ -16,7 +16,7 @@ class GameManager
 {
 private:
 	bool isRecording;
-	Star star;
+	std::vector<Star> stars;
 
 public:
 	Player player;

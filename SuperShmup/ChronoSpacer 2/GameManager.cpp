@@ -6,8 +6,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
 	enemy(100, 100,50,0, windowX ,0,70),
-	screenShake(1,0.15f,0.05F),
-	star(100, { 200, 200 })
+	screenShake(1,0.15f,0.05F)
 {
 	char cExeFilePath[256];
 	GetModuleFileNameA(NULL, cExeFilePath, 256);
@@ -18,6 +17,11 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	std::cout << appPath << std::endl;
 
 	font.loadFromFile(appPath + "MyFont.ttf");
+
+	for (int i = 0; i < 10; i++) 
+	{
+		stars.push_back(Star(5 + rand() % 6, { (float)(rand() % windowX), (float)(rand() % windowY) }, 150 + rand() % 101, 4 + rand() % 7));
+	}
 }
 
 void GameManager::Init()
@@ -82,7 +86,10 @@ void GameManager::UpdateBullets(float deltaTime)
 
 void GameManager::Draw()
 {
-
+	for (int i = 0; i < stars.size(); i++)
+	{
+		stars.at(i).Draw(*window);
+	}
 
 	ScreenFlash::draw((*window));
 	switch ((int)screen) {
@@ -118,6 +125,7 @@ void GameManager::DrawDefense()
 
 void GameManager::DrawMenu()
 {
+
 	sf::Text text;
 	text.setFont(font);
 	text.setString("Houtou");
@@ -136,7 +144,7 @@ void GameManager::DrawMenu()
 	//quitText.setPosition(menuButtons[1].GetShape().getPosition());
 	window->draw(quitText);
 
-	star.Draw(*window);
+	
 }
 
 void GameManager::DrawFinish(std::string title)
@@ -164,6 +172,10 @@ void GameManager::DrawBullets()
 
 void GameManager::Update(float deltaTime)
 {
+	for (int i = 0; i < stars.size(); i++)
+	{
+		stars.at(i).Update(deltaTime);
+	}
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
 	screenShake.update(deltaTime);
