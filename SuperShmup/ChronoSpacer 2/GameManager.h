@@ -11,10 +11,12 @@
 #include "ScreenFader.h"
 #include "FeedbackShakeValue.h"
 #include "Save_File.h"
+#include "Star.h"
 class GameManager
 {
 private:
-	//Gameplay loop (Petit rangement pour toi fabien <3 )
+
+//Gameplay loop (Petit rangement pour toi fabien <3 )
 	Player player;
 	Enemy enemy;
 	State screen = State::Start;
@@ -22,8 +24,9 @@ private:
 	float cooldownTimer;
 	bool playerTouched = false;
 	bool isRecording;
-
+	
 	//UI 
+	std::vector<Star> stars;
 	sf::RenderWindow* window;
 	sf::Font font;
 	Button menuButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };

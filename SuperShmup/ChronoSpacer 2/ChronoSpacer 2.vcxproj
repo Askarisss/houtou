@@ -168,6 +168,7 @@
     <ClCompile Include="ScreenFader.cpp" />
     <ClCompile Include="ScreenFlash.cpp" />
     <ClCompile Include="Shield.cpp" />
+    <ClCompile Include="Star.cpp" />
     <ClCompile Include="Utils.cpp" />
     <ClCompile Include="VFXExplosion.cpp" />
   </ItemGroup>
@@ -194,6 +195,7 @@
     <ClInclude Include="ScreenFader.h" />
     <ClInclude Include="ScreenFlash.h" />
     <ClInclude Include="Shield.h" />
+    <ClInclude Include="Star.h" />
     <ClInclude Include="Utils.h" />
     <ClInclude Include="VFXExplosion.h" />
   </ItemGroup>

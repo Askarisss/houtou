@@ -17,6 +17,11 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	std::cout << appPath << std::endl;
 
 	font.loadFromFile(appPath + "MyFont.ttf");
+
+	for (int i = 0; i < 10; i++) 
+	{
+		stars.push_back(Star(5 + rand() % 6, { (float)(rand() % windowX), (float)(rand() % windowY) }, 150 + rand() % 101, 4 + rand() % 7));
+	}
 }
 
 void GameManager::Init()
@@ -54,6 +59,11 @@ void GameManager::Reset()
 //Update
 void GameManager::Update(float deltaTime)
 {
+	for (int i = 0; i < stars.size(); i++)
+	{
+		stars.at(i).Update(deltaTime);
+	}
+
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
 	screenShake.update(deltaTime);
@@ -189,6 +199,11 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 //Draw 
 void GameManager::Draw()
 {
+	for (int i = 0; i < stars.size(); i++)
+	{
+		stars.at(i).Draw(*window);
+	}
+
 	ScreenFlash::draw((*window));
 	switch ((int)screen) {
 	case 0:
@@ -226,6 +241,7 @@ void GameManager::DrawDefense()
 
 void GameManager::DrawMenu()
 {
+
 	sf::Text text;
 	text.setFont(font);
 	text.setString("Houtou");
@@ -242,6 +258,8 @@ void GameManager::DrawMenu()
 	window->draw(menuButtons[1].GetShape());
 	sf::Text quitText = menuButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
 	window->draw(quitText);
+
+	
 }
 
 void GameManager::DrawFinish(std::string title)
@@ -277,8 +295,6 @@ void GameManager::DrawBullets()
 	}
 }
 
-
-//audio
 void GameManager::StartShootSoundRecording()
 {
 	isRecording = true;
