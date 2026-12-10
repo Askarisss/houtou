@@ -1,4 +1,5 @@
 #pragma once
+#include <SFML/Graphics.hpp>
 enum class State {
 	Start,
 	Offense,
@@ -7,6 +8,8 @@ enum class State {
 	Defeat,
 	None,
 };
+
+sf::Vector2f normalized(sf::Vector2f vector);
 
 const int windowX = 506;
 

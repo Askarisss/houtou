@@ -179,6 +179,11 @@ void Enemy::Reset(float newHealthPoints, float newSpeed)
 	speed = newSpeed;
 }
 
+bool Enemy::IsHealthy()
+{
+	return healthPoint == maxHealthPoint;
+}
+
 void Enemy::updateFlash(float dt)
 {
 	if (flashDuration > 0.f) {

@@ -20,6 +20,13 @@ void EnemyComportementDefensive::Update(float dt)
 
 void EnemyComportementDefensive::BeginComportement()
 {
+	if (enemy->IsHealthy() ){
+		shootCooldown = 5.5F;
+	}
+	shootCooldown =shootCooldown- 0.05;
+	if (shootCooldown < 0.1) {
+		shootCooldown = 0.1;
+	}
 }
 
 void EnemyComportementDefensive::ShootFromRandomSpawner()
@@ -51,7 +58,7 @@ void EnemyComportementDefensive::ShootFromRandomSpawner()
 EnemyComportementDefensive::EnemyComportementDefensive(Enemy* enemy)
 	: enemy(enemy)
 {
-	shootCooldown = 0.3f;
+	shootCooldown = 0.55f;
 	shootTimer = 0;
 
 	bullets = enemy->GetAllBulletsPtr();

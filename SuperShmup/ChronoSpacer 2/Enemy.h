@@ -45,6 +45,7 @@ class Enemy
 		void ChangeComportement(bool isNewComportementOffense);
 		void SwitchComportement();
 		void Reset(float newHealthPoints, float newSpeed);
+		bool IsHealthy();
 
 		std::shared_ptr<std::list<std::unique_ptr<Bullet>>> GetAllBulletsPtr();
 		std::shared_ptr<Collision> GetCollision();
