@@ -200,8 +200,11 @@ void GameManager::Draw()
 	case 2:
 		DrawDefense();
 		break;
-	default:
+	case 3: 
 		DrawFinish("Victory");
+		break;
+	default:
+		DrawFinish("Defeat");
 	}
 	ScreenFader::draw((*window));
 }
@@ -238,12 +241,21 @@ void GameManager::DrawMenu()
 	window->draw(playText);
 	window->draw(menuButtons[1].GetShape());
 	sf::Text quitText = menuButtons[1].CreateButtonText(80, font, "Quit", sf::Color::White);
-	//quitText.setPosition(menuButtons[1].GetShape().getPosition());
 	window->draw(quitText);
 }
 
 void GameManager::DrawFinish(std::string title)
 {
+	sf::Text text;
+	text.setFont(font);
+	text.setString(title);
+	text.setCharacterSize(80);
+	text.setFillColor(sf::Color::Red);
+	text.setStyle(sf::Text::Bold | sf::Text::Underlined);
+	float center = text.getGlobalBounds().width / 2.f;
+	text.setOrigin({ center ,0 });
+	text.setPosition(sf::Vector2f(windowX / 2, 0.f));
+	window->draw(text);
 	window->draw(finishButtons[0].GetShape());
 	sf::Text retryText = finishButtons[0].CreateButtonText(80, font, "Retry", sf::Color::White);
 	window->draw(retryText);
