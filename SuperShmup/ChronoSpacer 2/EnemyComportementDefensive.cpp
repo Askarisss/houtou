@@ -21,7 +21,7 @@ void EnemyComportementDefensive::Update(float dt)
 void EnemyComportementDefensive::BeginComportement()
 {
 	if (enemy->IsHealthy() ){
-		shootCooldown = 5.5F;
+		shootCooldown = 0.55F;
 	}
 	shootCooldown =shootCooldown- 0.05;
 	if (shootCooldown < 0.1) {
