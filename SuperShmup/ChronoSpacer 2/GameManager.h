@@ -23,7 +23,6 @@ private:
 	float defenseCooldown = 20.0f;
 	float cooldownTimer;
 	bool playerTouched = false;
-	bool isRecording;
 	float recordingTimer = 0.f;
 	float recordingCooldown = 1.5f;
 	
@@ -44,10 +43,6 @@ private:
 	bool isRecording;
 	sf::Music music;
 
-
-	//recording
-	bool isRecording;
-	sf::Music music;
 
 
 public:
