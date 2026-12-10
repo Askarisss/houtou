@@ -4,6 +4,7 @@
 #include <list>
 #include "Collision.h"
 #include <SFML/Graphics.hpp>
+#include "Utils.h"
 
 enum PaternType{
 	Wall,

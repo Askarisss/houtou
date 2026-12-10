@@ -93,7 +93,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 
 		float speed = baseBulletSpeed-30 + (rand() % 131);
 
-		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0 + finalAngle,1 + angleChange }, speed, 0))));
+		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, normalized(sf::Vector2f{ 0 + finalAngle,1 + angleChange }), speed, 0))));
 
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
