@@ -26,11 +26,14 @@ EnemyPatern::EnemyPatern(PaternType paternType, std::shared_ptr<Collision> playe
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 {
 	switch (paternType) {
-	case PaternType::Wall :
+	case PaternType::Wall:
 		return CreateWall();
-	case PaternType::Forward :
+	case PaternType::Forward:
 		return CreateForward();
+	case PaternType::AK47:
+		return CreateAK47();
 	}
+	
 }
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
@@ -69,12 +72,45 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 	return pattern;
 }
 
-PaternType EnemyPatern::GetType()
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
+
+	int rowCount = 100;
+	int offset = 0;
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
+	for (int j = 0; j < rowCount; j++) {
+
+		float angleChange = rand() % 10;
+		int negativ = rand() % 2;
+
+		float finalAngle;
+		if (negativ == 0) {
+			finalAngle = angleChange;
+		}
+		else {
+			finalAngle = -angleChange;
+		}
+
+		float speed = baseBulletSpeed-30 + (rand() % 131);
+
+		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0 + finalAngle,1 + angleChange }, speed, 0))));
+
+		pattern.push_back(std::move(smallPattern));
+		smallPattern.clear();
+
+
+	}
+
+	return pattern;
+
+}
+
+const PaternType EnemyPatern::GetType()
 {
 	return paternType;
 }
 
-float EnemyPatern::GetDuration()
+const float EnemyPatern::GetDuration()
 {
 	return duration;
 }

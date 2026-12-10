@@ -8,7 +8,8 @@
 enum PaternType{
 	Wall,
 	Sprinkler,
-	Forward
+	Forward,
+	AK47
 
 };
 
@@ -27,7 +28,8 @@ class EnemyPatern
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreatePatern();
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateWall();
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateForward();
-		PaternType GetType();
-		float GetDuration();
+		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateAK47();
+		const PaternType GetType();
+		const float GetDuration();
 };
 
