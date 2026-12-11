@@ -32,24 +32,28 @@ void EnemyComportementDefensive::BeginComportement()
 
 void EnemyComportementDefensive::ShootFromRandomSpawner()
 {
-	float speed = std::fmin(200, std::fmax(bulletSpeed / 2, (bulletSpeed * std::log2f(2 * differentielPlayerEnemyDeath))));
+	float speed = std::fmin(500, std::fmax(bulletSpeed / 2, (bulletSpeed * std::log2f(2 * differentielPlayerEnemyDeath))));
 
 	switch (rand() % 5)
 	{
 		case 1:
 			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerEast, sf::Vector2f{ -1,0 }, speed, 0, enemy->GetShieldCollision()));
+			enemy->ChangeEyeColor(sf::Color::Blue);
 			break;
 			
 		case 2:
 			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerWest, sf::Vector2f{ 1,0 }, speed, 0, enemy->GetShieldCollision()));
+			enemy->ChangeEyeColor(sf::Color::Red);
 			break;
 
 		case 3:
 			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerNorth, sf::Vector2f{ 0,-1 }, speed, 0, enemy->GetShieldCollision()));
+			enemy->ChangeEyeColor(sf::Color::Yellow);
 			break;
 
 		case 4:
 			bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), bulletSpawnerSouth, sf::Vector2f{ 0,1 }, speed, 0, enemy->GetShieldCollision()));
+			enemy->ChangeEyeColor(sf::Color::Green);
 			break;
 
 		default:

@@ -19,6 +19,17 @@ Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float ma
 	flashcolor.a = 0;
 	flashDuration = 0;
 	flashTimer = 0;
+
+
+	eyeIrisShape.setRadius(20.F);
+	eyeIrisShape.setOrigin(20.F, 20.F);
+	eyeIrisShape.setFillColor((sf::Color(255, 153, 153)));
+	eyeIrisShape.setOutlineColor(sf::Color::Black);
+	eyeIrisShape.setOutlineThickness(1.f);
+
+	eyePupilShape.setRadius(10);
+	eyePupilShape.setOrigin(10, 10);
+	eyePupilShape.setFillColor(sf::Color::Black);
 }
 
 void Enemy::TakeAHit(float damage)
@@ -40,6 +51,8 @@ void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox)
 	{
 		window.draw(collision->GetHitBoxShape());
 	}
+	window.draw(eyeIrisShape);
+	window.draw(eyePupilShape);
 }
 
 void Enemy::MovePosition(sf::Vector2f newPosition)
@@ -91,6 +104,7 @@ void Enemy::ChangeComportement(bool isNewComportementOffense)
 			SwitchComportement();
 		}
 	}
+	eyePupilShape.setFillColor(sf::Color::Black);
 }
 
 void Enemy::SwitchComportement()
@@ -102,6 +116,7 @@ void Enemy::SwitchComportement()
 	inactiveComportement = std::move(transitionComportement);
 
 	currentComportement->BeginComportement();
+	eyePupilShape.setFillColor(sf::Color::Black);
 }
 
 std::shared_ptr<Collision> Enemy::GetCollision()
@@ -222,6 +237,7 @@ void Enemy::flashStart(float duration)
 void Enemy::Update(float dt)
 {
 	currentComportement->Update(dt);
+	UpdateEye();
 	updateFlash(dt);
 	if (healthPoint < maxHealthPoint / 2) {
 		UpdateResidual(dt);
@@ -270,5 +286,35 @@ void Enemy::DrawResidual(sf::RenderWindow& window)
 		window.draw(*(*it));
 		it++;
 	}
+}
+
+void Enemy::UpdateEye()
+{
+	sf::Vector2f centre = (*collision->GetCenterPosition());
+	eyeIrisShape.setPosition(centre);
+	float dx = playerCollision->GetCenterPosition()->x - centre.x;
+	float dy = playerCollision->GetCenterPosition()->y - centre.y;
+	float dist = sqrt(dx * dx + dy * dy);
+	if (dist != 0.f)
+	{
+		dx = dx / dist;
+		dy = dy / dist;
+	}
+	else
+	{
+		dx = 0.f;
+		dy = 0.f;
+	}
+
+	float moveOffset = eyeIrisShape.getRadius() - eyePupilShape.getRadius();
+	eyePupilShape.setPosition(
+		centre.x + dx * moveOffset,
+		centre.y + dy * moveOffset
+	);
+}
+
+void Enemy::ChangeEyeColor(sf::Color color)
+{
+	eyePupilShape.setFillColor(color);
 }
 

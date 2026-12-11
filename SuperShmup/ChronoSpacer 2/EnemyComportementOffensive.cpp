@@ -8,7 +8,7 @@ EnemyComportementOffensive::EnemyComportementOffensive(Enemy* enemy)
 	shootTimer = 0;
 	shootCooldown = 0.3f;
 	malus = GetDeathSaveFile("Player");
-	bulletSpeed = 100 * (1 + (0.05 * malus));
+	bulletSpeed = 100 * (1 + (0.05f * malus));
 }
 
 void EnemyComportementOffensive::Update(float dt)
@@ -36,33 +36,48 @@ void EnemyComportementOffensive::Update(float dt)
 
 
 	shootTimer += dt;
+	switchPaternTimer += dt;
+	if (switchPaternTimer > switchPaternCooldown && switchPaternCooldown>0) {
+		canShoot = true;
+		switchPaternTimer = 0;
+		switchPaternCooldown = 0;
+		while (currentPaternIndex == paternDone) {
+			currentPaternIndex = rand() % patterns.size();
+		}
+		std::cout << currentPaternIndex << std::endl;
+		bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
+		it = bulletsToSpawn.begin();
+		paternDone = currentPaternIndex;
+	}
 
 	if (shootTimer >= shootCooldown && canShoot) 
 	{
 		if (it == bulletsToSpawn.end()) {
-			currentPaternIndex = rand() % patterns.size();
-			std::cout << currentPaternIndex << std::endl;
-			bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
-			it = bulletsToSpawn.begin();
+			canShoot = false;
+			switchPaternCooldown = std::fmin(1.f, std::fmax(6.f, (3.f * std::log2(1 + differentielPlayerEnemyDeath))));
+			switchPaternTimer = 0;
 		}
-		shootTimer = 0;
-		shootCooldown = patterns[currentPaternIndex].GetDuration();
-		ShootForward();
-		it++;
+		else {
+			shootTimer = 0;
+			shootCooldown = patterns[currentPaternIndex].GetDuration();
+			ShootForward();
+			it++;
+		}
 	}
 }
 
 void EnemyComportementOffensive::BeginComportement()
 {
 	patterns.clear();
-	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100/2, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 1.f));
-	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100/2, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1,0.4f));
-	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/2 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.02f));
-	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/2 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.05f));
-	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100/2, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.3f));
-	patterns.push_back(EnemyPatern(PaternType::WallKingWall, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100/2, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 1.5f));
+	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(60/1.5f, (60 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 2.f));
+	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100/1.5f, (100 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f,0.4f));
+	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/1.5f * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 0.02f));
+	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/1.5f * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 0.05f));
+	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100 / 1.5f, (100 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 0.3f));
+	patterns.push_back(EnemyPatern(PaternType::WallKingWall, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100/1.5f, (100 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 3.f));
 
 	currentPaternIndex = rand() % patterns.size();
+	paternDone = currentPaternIndex;
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 	shootCooldown = patterns[currentPaternIndex].GetDuration();
 	it = bulletsToSpawn.begin();
