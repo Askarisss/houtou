@@ -26,7 +26,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	sfxManager.PlayMusic(Music::Menu);
 	shieldBlockingsoundBuffer.loadFromFile("ShieldBlock.wav");
 	shieldBlockingSound.setBuffer(shieldBlockingsoundBuffer);
-	shieldBlockingSound.setVolume(70);
+	shieldBlockingSound.setVolume(40);
 	playerHitSoundBuffer.loadFromFile("Boom.wav");
 	playerHitSound.setBuffer(playerHitSoundBuffer);
 }
@@ -157,6 +157,7 @@ void GameManager::UpdateBullets(float deltaTime)
 							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
+							sfxManager.MuffleSound();
 							cooldownTimer = 0;
 							playerTouched = true;
 
@@ -208,6 +209,7 @@ void GameManager::UpdateDefense(float deltaTime)
 	cooldownTimer += deltaTime;
 	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
+		sfxManager.UnMuffleSound();
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();

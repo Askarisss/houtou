@@ -3,14 +3,20 @@
 
 SfxManager::SfxManager()
 {
-	menuTheme.openFromFile("MenuTheme.ogg");
-	battleTheme.openFromFile("BossTheme.ogg");
-	hiddenBattleTheme.openFromFile("ChurchUndyne.ogg");
-	victoryTheme.openFromFile("Victory.ogg");
+	menuThemeBuffer.loadFromFile("MenuTheme.ogg");
+	menuTheme.load(menuThemeBuffer);
+	battleThemeBuffer.loadFromFile("BossTheme.ogg");
+	battleTheme.load(battleThemeBuffer);
+	hiddenBattleThemeBuffer.loadFromFile("ChurchUndyne.ogg");
+	hiddenBattleTheme.load(hiddenBattleThemeBuffer);
+	victorythemeBuffer.loadFromFile("Victory.ogg");
+	victoryTheme.load(victorythemeBuffer);
 }
 
 void SfxManager::ChangeActiveMusic(Music music)
 {
+	if (activeMusic != nullptr)
+		activeMusic->SetMuffle(false);
 	switch (music)
 	{
 	case Music::Menu:
@@ -77,4 +83,14 @@ void SfxManager::Update(float dt)
 		}
 	}
 
+}
+
+void SfxManager::MuffleSound()
+{
+	activeMusic->SetMuffle(true);
+}
+
+void SfxManager::UnMuffleSound()
+{
+	activeMusic->SetMuffle(false);
 }
