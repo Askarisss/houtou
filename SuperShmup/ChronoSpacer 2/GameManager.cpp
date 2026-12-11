@@ -225,10 +225,13 @@ void GameManager::UpdateOffense(float deltaTime)
 
 void GameManager::UpdateMenu(Button buttons[], int length)
 {
-	if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Left) || sf::Joystick::isButtonPressed(0, 1))
 	{
 		for (int i = 0; i < length; i++) {
-			ButtonState buttonState = buttons[i].GetClick(*window);
+			ButtonState buttonState = (screen == State::Start) ? ButtonState::Offense : ButtonState::Retry;
+			if (sf::Mouse::isButtonPressed(sf::Mouse::Left)) {
+				buttonState = buttons[i].GetClick(*window);
+			}
 			switch ((int)buttonState) {
 			case 0:
 				ScreenFader::fadeIn(0.05f, sf::Color::Black);
@@ -252,19 +255,6 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 		}
 	}
 
-	else if (sf::Joystick::isButtonPressed(0, 1)) {
-
-		std::cout << "oui";
-
-		ScreenFader::fadeIn(0.05f, sf::Color::Black);
-		screen = State::Offense;
-		if (rand() % 21 < 19)
-			sfxManager.SmoothChangeMusic(Music::Battle);
-		else
-			sfxManager.PlayMusic(Music::HiddenBattle);
-		return;
-
-	}
 }
 
 

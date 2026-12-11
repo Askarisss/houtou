@@ -42,19 +42,6 @@ int main()
 		}
 
 
-		for (int i = 0; i < sf::Joystick::ButtonCount; i++) {
-
-			if (sf::Joystick::isButtonPressed(0, i)) {
-
-				std::cout << i << std::endl;
-			}
-		}
-
-
-
-
-
-
 		manager.Update(deltaTime);
 		//bullet->UpdateBullet(deltaTime);
 
