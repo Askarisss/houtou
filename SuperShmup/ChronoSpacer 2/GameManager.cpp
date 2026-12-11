@@ -353,7 +353,7 @@ void GameManager::DrawPlayerStat()
 	enemyDeath.setString("Enemy Death : " + std::to_string(death));
 	enemyDeath.setCharacterSize(20);
 	enemyDeath.setFillColor(sf::Color::White);
-	enemyDeath.setPosition({ windowX*5/8,windowY-40 });
+	enemyDeath.setPosition({ windowX*5/9,windowY-40 });
 	enemyDeath.setStyle(sf::Text::Bold );
 	window->draw(enemyDeath);
 }
