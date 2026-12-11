@@ -138,7 +138,6 @@ void GameManager::UpdateBullets(float deltaTime)
 			}
 			else {
 				if (status == BulletStatus::TouchEnemy) {
-					playerHitSound.play();
 					bulletsToDestroy.push_front(std::move((*it)));
 					it = bullets[i]->erase(it);
 					if (i == 1) {
@@ -150,6 +149,7 @@ void GameManager::UpdateBullets(float deltaTime)
 						}
 					}
 					else {
+						playerHitSound.play();
 						ScreenFlash::flashStart(0.4f, sf::Color::Red);
 						screenShake.play();
 						if (screen == State::Offense) {
