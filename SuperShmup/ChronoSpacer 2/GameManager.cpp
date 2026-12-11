@@ -19,6 +19,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	font.loadFromFile(appPath + "MyFont.ttf");
 	music.openFromFile("MenuTheme.ogg");
 	music.setLoop(true);
+	music.setVolume(40);
 	music.play();
 
 	for (int i = 0; i < 10; i++) 
@@ -49,6 +50,11 @@ void GameManager::DestroyBullets()
 	bulletsToDestroy.clear();
 }
 
+void GameManager::DestroySound()
+{
+	soundsToDestroy.clear();
+}
+
 
 void GameManager::Reset()
 {
@@ -69,10 +75,10 @@ void GameManager::Update(float deltaTime)
 	{
 		stars.at(i).Update(deltaTime);
 	}
-
 	ScreenFlash::update(deltaTime);
 	ScreenFader::update(deltaTime);
 	screenShake.update(deltaTime);
+	UpdateRecording(deltaTime);
 	window->setPosition(sf::Vector2i(window->getPosition().x + screenShake.getDeltaValue(), window->getPosition().y + screenShake.getDeltaValue()));
 	switch ((int)screen) {
 	case 0:
@@ -155,6 +161,31 @@ void GameManager::UpdateBullets(float deltaTime)
 	}
 }
 
+void GameManager::UpdateRecording(float deltaTime)
+{
+	if (isRecording) {
+		recordingTimer += deltaTime;
+		if (recordingTimer > recordingCooldown) {
+			recordingTimer = 0.f;
+			StopShootSoundRecording();
+		}
+	}
+}
+
+void GameManager::UpdateSounds()
+{
+	std::list<std::unique_ptr<sf::Sound>>::iterator it = (&player.GetAllSoundsRef())->begin();
+	while (it != (&player.GetAllSoundsRef())->begin()) {
+		sf::SoundSource::Status status = (*it)->getStatus();
+		if (status == sf::SoundSource::Status::Stopped) {
+			soundsToDestroy.push_front(std::move((*it)));
+			it = (&player.GetAllSoundsRef())->erase(it);
+			continue;
+		}
+		it++;
+	}
+}
+
 void GameManager::UpdateDefense(float deltaTime)
 {
 	player.Update(deltaTime);
@@ -177,6 +208,7 @@ void GameManager::UpdateOffense(float deltaTime)
 	player.Update(deltaTime);
 	UpdateBullets(deltaTime);
 	enemy.Update(deltaTime);
+	UpdateSounds();
 }
 
 void GameManager::UpdateMenu(Button buttons[], int length)

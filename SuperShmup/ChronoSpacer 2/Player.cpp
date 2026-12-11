@@ -10,6 +10,11 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();
+	if (!shootSoundBuffer.loadFromFile("BaseShoot.ogg"))
+		std::cout << "failed to load the sound" << std::endl;
+	shootSound.setBuffer(shootSoundBuffer);
+	shootSound.setVolume(100);
+	shootBufferRecorder.setChannelCount(1);
 	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
 	malus = GetDeathSaveFile("Enemy");
 }
@@ -104,20 +109,33 @@ void Player::StopShootSoundRecording()
 	shootBufferRecorder.stop();
 	const sf::SoundBuffer& buffer = shootBufferRecorder.getBuffer();
 	shootSound.setBuffer(buffer);
-	shootSound.setVolume(100);
 	std::cout << "recording stopped" << std::endl;
-	shootSound.play();
 }
 
-sf::Sound* Player::GetShootSound()
+void Player::GetShootSound()
 {
-	return &shootSound;
+	if (shootSound.getBuffer() != nullptr) {
+		std::unique_ptr<sf::Sound> sound = std::make_unique<sf::Sound>();
+		sound->setBuffer((*shootSound.getBuffer()));
+		sound->setVolume(100);
+		//int intRand = (rand() % 20) ; si vous voulez etre chaotique
+		int intRand = (rand() % 120) + 50;
+		float newPitch = intRand / 100.f;
+		sound->setPitch(newPitch);
+		sound->play();
+		sounds.push_front(std::move(sound));
+	}
 }
 
 void Player::Reset()
 {
 	SetPosition({ windowX / 2, 3 * windowY / 4 });
 	ChangeComportement(true);
+}
+
+std::list<std::unique_ptr<sf::Sound>>& Player::GetAllSoundsRef()
+{
+	return sounds;
 }
 
 
