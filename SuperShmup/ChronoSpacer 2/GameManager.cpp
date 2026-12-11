@@ -5,7 +5,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	player({ windowX/2 - playerSize , windowY/2 - playerSize },200,50 ),
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
-	enemy(10, 100,50,0, windowX ,0,70),
+	enemy(100, 100,50,0, windowX ,0,70),
 	screenShake(1,0.15f,0.05F)
 {
 	char cExeFilePath[256];
@@ -68,7 +68,7 @@ void GameManager::Reset()
 	if (rand() % 21 < 19)
 		sfxManager.SmoothChangeMusic(Music::Battle);
 	else
-		sfxManager.ChangeActiveMusic(Music::HiddenBattle);
+		sfxManager.PlayMusic(Music::HiddenBattle);
 	
 }
 //Update
@@ -233,7 +233,7 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 				if (rand() % 21 < 19)
 					sfxManager.SmoothChangeMusic(Music::Battle);
 				else
-					sfxManager.ChangeActiveMusic(Music::HiddenBattle);
+					sfxManager.PlayMusic(Music::HiddenBattle);
 				return;
 				break;
 			case 1:
