@@ -160,8 +160,8 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChino
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCenter() {
 
-	int rowCount = 20 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(20, rowCount);
+	int rowCount = 30 * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(50, rowCount);
 
 	int offset = 0;
 
@@ -170,31 +170,73 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 
 	for (int j = 0; j < rowCount; j++) {
 
-		float dirX = ((rand() % 100));
+		int side = rand() % 4;
 
-		int negX = rand() % 2;
+		if (side == 0) {
+			//Left
 
-		if (negX == 1) {
-			dirX = -dirX;
+			float angle = ((rand() % 200));
+
+			angle = (angle - 100) / 100;
+
+			sf::Vector2f normalizedAngle = normalized(sf::Vector2f(1, angle));
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1f,static_cast<float>(rand() % windowY)), normalizedAngle, baseBulletSpeed, 0))));
 		}
 
-		float dirY = ((rand() % 100));
+		else if (side == 1) {
+			//Right
 
-		int negY = rand() % 2;
+			float angle = ((rand() % 200));
 
-		if (negY == 1) {
-			dirY = -dirY;
+			angle = (angle - 100) / 100;
+
+			sf::Vector2f normalizedAngle = normalized(sf::Vector2f(-1, angle));
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX-0.1f, static_cast<float>(rand() % windowY)), normalizedAngle, baseBulletSpeed, 0))));
 		}
 
-		sf::Vector2f finalDirection = normalized(sf::Vector2f(dirX, dirY));
+		else if (side == 2) {
+			//Up
 
+			float angle = ((rand() % 200));
 
-		sf::Vector2f position = normalized(sf::Vector2f((*enemyPosition).x + (-dirX), (*enemyPosition).y + (-dirY)));
+			angle = (angle - 100) / 100;
 
-		position = sf::Vector2f(position.x * 1000, position.y * 1000);
+			sf::Vector2f normalizedAngle = normalized(sf::Vector2f(angle, 1));
 
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(static_cast<float>(rand() % windowX) , 0.1f), normalizedAngle, baseBulletSpeed, 0))));
+		}
 
-		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, finalDirection, 0, std::fmax(30, 30 * std::log2f(1 * differentielPlayerEnemyDeath))))));
+		else if (side == 3) {
+			//Down
+
+			float angle = ((rand() % 200));
+
+			angle = (angle - 100) / 100;
+
+			sf::Vector2f normalizedAngle = normalized(sf::Vector2f(angle, -1));
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(static_cast<float>(rand() % windowX), windowY -0.1f), normalizedAngle, baseBulletSpeed, 0))));
+		}
+
+		int isThereExplosion = rand() % 4;
+
+		if (isThereExplosion == 0) {
+
+			int posX = rand() % windowX;
+
+			int posY = rand() % windowY;
+
+			sf::Vector2f position = sf::Vector2f(posX, posY);
+
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, normalized(sf::Vector2f(0,-1)), baseBulletSpeed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, normalized(sf::Vector2f(1, -0.5f)), baseBulletSpeed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, normalized(sf::Vector2f(-1, -0.5f)), baseBulletSpeed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, normalized(sf::Vector2f(0.5f, 1)), baseBulletSpeed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, normalized(sf::Vector2f(-0.5f, 1)), baseBulletSpeed, 0))));
+
+		}
 
 
 		pattern.push_back(std::move(smallPattern));
@@ -233,7 +275,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
 
-						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, 20*i), sf::Vector2f(1, 0), baseBulletSpeed, 0))));
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, 20*i), sf::Vector2f(1, 0), baseBulletSpeed/3, 0))));
 
 					}
 
@@ -248,7 +290,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
 
-						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX - 0.1f, 20 * i), sf::Vector2f(-1, 0), baseBulletSpeed, 0))));
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX - 0.1f, 20 * i), sf::Vector2f(-1, 0), baseBulletSpeed/3, 0))));
 
 					}
 
@@ -271,7 +313,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
 
-						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, 0.1f), sf::Vector2f(0, 1), baseBulletSpeed, 0))));
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, 0.1f), sf::Vector2f(0, 1), baseBulletSpeed/3, 0))));
 
 					}
 
@@ -286,7 +328,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
 
-						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, windowY-0.1f), sf::Vector2f(0, -1), baseBulletSpeed, 0))));
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, windowY-0.1f), sf::Vector2f(0, -1), baseBulletSpeed/3, 0))));
 
 					}
 
