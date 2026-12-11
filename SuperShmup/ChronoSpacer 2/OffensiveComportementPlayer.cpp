@@ -12,6 +12,21 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 
     bulletCooldownTimer += dt;
 
+    if (sf::Joystick::isConnected) {
+
+        if (std::abs(sf::Joystick::getAxisPosition(0, sf::Joystick::X)) > 20.f) {
+            dir.x = sf::Joystick::getAxisPosition(0, sf::Joystick::X);
+        }
+
+        if (std::abs(sf::Joystick::getAxisPosition(0, sf::Joystick::Y)) > 20.f) {
+            dir.y = sf::Joystick::getAxisPosition(0, sf::Joystick::Y);
+        }
+
+        dir = normalized(dir);
+
+    }
+
+
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Z) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
     {
         dir.y -= 1;
@@ -28,7 +43,8 @@ void OffensiveComportementPlayer::DetectInput(float dt)
     {
         dir.x+=1;
     }
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space) || sf::Joystick::isButtonPressed(0, 7) || sf::Joystick::isButtonPressed(0, 1) || sf::Joystick::isButtonPressed(0, 2) || sf::Joystick::isButtonPressed(0, 3) || sf::Joystick::isButtonPressed(0, 5))
     {
 
         if (bulletCooldownTimer >= bulletCooldown) {
@@ -46,7 +62,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 
     dir = normalized(dir);
     sf::Vector2f newPos;
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift)) {
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift) || sf::Joystick::isButtonPressed(0,6) || sf::Joystick::isButtonPressed(0, 4) || sf::Joystick::isButtonPressed(0, 0)) {
         newPos = { pos.x + (dir.x * player->GetWalkSpeed() * dt),pos.y + (dir.y * player->GetWalkSpeed() * dt) };
     }
     else {

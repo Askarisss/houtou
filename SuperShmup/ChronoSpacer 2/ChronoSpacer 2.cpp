@@ -41,6 +41,7 @@ int main()
 			}
 		}
 
+
 		manager.Update(deltaTime);
 		//bullet->UpdateBullet(deltaTime);
 
