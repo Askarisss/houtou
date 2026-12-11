@@ -32,6 +32,13 @@ class Enemy
 		float flashTimer;
 		sf::Color flashcolor;
 
+		std::list<std::unique_ptr<sf::CircleShape>> residual;
+		float residualTimer=0.f;
+		float residualDuration=2.5f;
+		float fadeTimer = 0.f;
+		int indexRainbow = 0;
+		sf::Color rainbow[7] = { sf::Color(150, 0, 24),sf::Color(240, 74, 0),sf::Color(255, 215, 0),sf::Color(86, 130, 3),sf::Color(127, 255, 212),sf::Color(0, 112, 187),sf::Color(153, 102, 204)};
+
 
 	public:
 		Enemy(float heathPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY);
@@ -68,5 +75,7 @@ class Enemy
 		void updateFlash(float dt);
 		void flashStart(float duration);
 
+		void UpdateResidual(float dt);
+		void DrawResidual(sf::RenderWindow& window);
 };
 
