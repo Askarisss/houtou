@@ -36,23 +36,33 @@ void EnemyComportementOffensive::Update(float dt)
 
 
 	shootTimer += dt;
+	switchPaternTimer += dt;
+	if (switchPaternTimer > switchPaternCooldown && switchPaternCooldown>0) {
+		canShoot = true;
+		switchPaternTimer = 0;
+		switchPaternCooldown = 0;
+		while (currentPaternIndex == paternDone) {
+			currentPaternIndex = rand() % patterns.size();
+		}
+		std::cout << currentPaternIndex << std::endl;
+		bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
+		it = bulletsToSpawn.begin();
+		paternDone = currentPaternIndex;
+	}
 
 	if (shootTimer >= shootCooldown && canShoot) 
 	{
 		if (it == bulletsToSpawn.end()) {
-
-			while (currentPaternIndex == paternDone) {
-				currentPaternIndex = rand() % patterns.size();
-			}
-			std::cout << currentPaternIndex << std::endl;
-			bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
-			it = bulletsToSpawn.begin();
-			paternDone = currentPaternIndex;
+			canShoot = false;
+			switchPaternCooldown = 4.f;
+			switchPaternTimer = 0;
 		}
-		shootTimer = 0;
-		shootCooldown = patterns[currentPaternIndex].GetDuration();
-		ShootForward();
-		it++;
+		else {
+			shootTimer = 0;
+			shootCooldown = patterns[currentPaternIndex].GetDuration();
+			ShootForward();
+			it++;
+		}
 	}
 }
 

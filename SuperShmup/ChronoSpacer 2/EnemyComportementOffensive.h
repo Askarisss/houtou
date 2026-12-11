@@ -25,6 +25,8 @@ class EnemyComportementOffensive
 		bool canShoot=false;
 		int differentielPlayerEnemyDeath =  GetDeathSaveFile("Enemy") - GetDeathSaveFile("Player");
 		int paternDone = -1;
+		float switchPaternTimer = 0.f;
+		float switchPaternCooldown =0.f;
 
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
