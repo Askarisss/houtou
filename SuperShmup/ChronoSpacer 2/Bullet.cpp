@@ -61,7 +61,7 @@ BulletStatus Bullet::GetBulletStatus() {
 	else if (shieldCollision != nullptr) {
 
 		if (collision->IsThereACollision(*shieldCollision)) {
-			return BulletStatus::TouchBordure;
+			return BulletStatus::TouchShield;
 		}
 
 	}

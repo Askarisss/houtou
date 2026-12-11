@@ -24,6 +24,9 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	}
 
 	sfxManager.PlayMusic(Music::Menu);
+	shieldBlockingsoundBuffer.loadFromFile("ShieldBlock.wav");
+	shieldBlockingSound.setBuffer(shieldBlockingsoundBuffer);
+	shieldBlockingSound.setVolume(70);
 }
 
 void GameManager::Init()
@@ -116,7 +119,13 @@ void GameManager::UpdateBullets(float deltaTime)
 		while (it != bullets[i]->end()) {
 			(*it)->UpdateBullet(deltaTime);
 			BulletStatus status = (*it)->GetBulletStatus();
-			if (status == BulletStatus::TouchBordure || playerTouched) {
+			if (status == BulletStatus::TouchBordure || playerTouched || status == BulletStatus::TouchShield) {
+				if (status == BulletStatus::TouchShield)
+				{
+					float pitch = 0.85f + static_cast<float>(std::rand()) / (static_cast<float>(RAND_MAX / (1.05f - 0.9f)));
+					shieldBlockingSound.setPitch(pitch);
+					shieldBlockingSound.play();
+				}
 				bulletsToDestroy.push_front(std::move((*it)));
 				it = bullets[i]->erase(it);
 				continue;

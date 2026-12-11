@@ -43,6 +43,8 @@ private:
 	//sound
 	bool isRecording;
 	SfxManager sfxManager;
+	sf::SoundBuffer shieldBlockingsoundBuffer;
+	sf::Sound shieldBlockingSound;
 
 
 
