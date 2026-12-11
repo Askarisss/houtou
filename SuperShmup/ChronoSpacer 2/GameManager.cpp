@@ -299,7 +299,7 @@ void GameManager::DrawDefense()
 
 void GameManager::DrawMenu()
 {
-
+	DrawPlayerStat();
 	sf::Text text;
 	text.setFont(font);
 	text.setString("Houtou");
@@ -318,6 +318,29 @@ void GameManager::DrawMenu()
 	window->draw(quitText);
 
 	
+}
+
+void GameManager::DrawPlayerStat()
+{
+	sf::Text playerDeath;
+	playerDeath.setFont(font);
+	int death = GetDeathSaveFile("Player");
+	playerDeath.setString("Player Death : "+ std::to_string(death));
+	playerDeath.setCharacterSize(20);
+	playerDeath.setFillColor(sf::Color::White);
+	playerDeath.setPosition({ 10,windowY-40 });
+	playerDeath.setStyle(sf::Text::Bold );
+	window->draw(playerDeath);
+
+	sf::Text enemyDeath;
+	enemyDeath.setFont(font);
+	death = GetDeathSaveFile("Enemy");
+	enemyDeath.setString("Enemy Death : " + std::to_string(death));
+	enemyDeath.setCharacterSize(20);
+	enemyDeath.setFillColor(sf::Color::White);
+	enemyDeath.setPosition({ windowX*5/8,windowY-40 });
+	enemyDeath.setStyle(sf::Text::Bold );
+	window->draw(enemyDeath);
 }
 
 void GameManager::DrawFinish(std::string title)
