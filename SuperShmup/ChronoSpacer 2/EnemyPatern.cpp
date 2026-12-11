@@ -310,14 +310,14 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 		else {
 			//Vertical
 
-			int ballNotSpawn = rand() % 20;
+			int ballNotSpawn = rand() % 21;
 
 			int upOrDown = rand() % 2;
 
 			if (upOrDown == 0) {
 				//Up
 
-				for (int i = 0; i < 20; i++) {
+				for (int i = 0; i < 21; i++) {
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 
@@ -332,7 +332,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 			else {
 				//Down
 
-				for (int i = 0; i < 20; i++) {
+				for (int i = 0; i < 21; i++) {
 
 					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 

@@ -32,7 +32,7 @@ void EnemyComportementDefensive::BeginComportement()
 
 void EnemyComportementDefensive::ShootFromRandomSpawner()
 {
-	float speed = std::fmin(200, std::fmax(bulletSpeed / 2, (bulletSpeed * std::log2f(2 * differentielPlayerEnemyDeath))));
+	float speed = std::fmin(500, std::fmax(bulletSpeed / 2, (bulletSpeed * std::log2f(2 * differentielPlayerEnemyDeath))));
 
 	switch (rand() % 5)
 	{
