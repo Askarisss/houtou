@@ -39,5 +39,9 @@ public :
 
 	void SetPosition(sf::Vector2f pos);
 
+	sf::Vector2f GetPosition();
+
+	sf::Vector2f GetDirection();
+
 };
 

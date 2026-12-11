@@ -33,3 +33,9 @@ sf::CircleShape Collision::GetHitBoxShape()
 
 	return shape;
 }
+
+sf::Vector2f* Collision::GetCenterPosition() {
+
+	return &center;
+
+}

@@ -40,6 +40,7 @@ void EnemyComportementOffensive::Update(float dt)
 	{
 		if (it == bulletsToSpawn.end()) {
 			currentPaternIndex = rand() % patterns.size();
+			std::cout << currentPaternIndex << std::endl;
 			bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 			it = bulletsToSpawn.begin();
 		}
@@ -57,8 +58,10 @@ void EnemyComportementOffensive::BeginComportement()
 	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f));
 	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f));
 	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.05f));
+	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), 100, 1, 0.3f));
 
-	currentPaternIndex = rand() % patterns.size();
+
+	currentPaternIndex = 4/*rand() % patterns.size()*/;
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 	shootCooldown = patterns[currentPaternIndex].GetDuration();
 	it = bulletsToSpawn.begin();

@@ -81,3 +81,15 @@ void Bullet::SetPosition(sf::Vector2f pos)
 	shape.setPosition(pos);
 	position = pos;
 }
+
+sf::Vector2f Bullet::GetPosition()
+{
+	return position;
+}
+
+sf::Vector2f Bullet::GetDirection()
+{
+	return direction;
+}
+
+

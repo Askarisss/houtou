@@ -15,5 +15,6 @@ class Collision
 		void MoveCenter(sf::Vector2f newPosition);
 		bool IsThereACollision(Collision other);
 		sf::CircleShape GetHitBoxShape();
+		sf::Vector2f* GetCenterPosition();
 };
 

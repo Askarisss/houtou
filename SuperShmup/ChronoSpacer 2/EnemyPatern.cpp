@@ -34,6 +34,8 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 		return CreateAK47();
 	case PaternType::Chinesse:
 		return CreateOmertaChinoise();
+	case PaternType::RoundToCenter:
+		return CreateRoundToCenter();
 	}
 	
 }
@@ -117,7 +119,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChino
 
 		int negativ = rand() % 2;
 
-		float speed = baseBulletSpeed - 30 + (rand() % 131);
+		float speed = baseBulletSpeed/2 - 30 + (rand() % 131);
 
 		int position = rand() % windowY;
 
@@ -134,6 +136,53 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChino
 		}
 
 		
+
+		pattern.push_back(std::move(smallPattern));
+		smallPattern.clear();
+
+
+	}
+
+	return pattern;
+
+}
+
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCenter() {
+
+	int rowCount = 20;
+	int offset = 0;
+
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
+
+	for (int j = 0; j < rowCount; j++) {
+
+		float dirX = ((rand() % 100));
+
+		int negX = rand() % 2;
+
+		if (negX == 1) {
+			dirX = -dirX;
+		}
+
+		float dirY = ((rand() % 100));
+
+		int negY = rand() % 2;
+
+		if (negY == 1) {
+			dirY = -dirY;
+		}
+
+		sf::Vector2f finalDirection = normalized(sf::Vector2f(dirX, dirY));
+
+
+		sf::Vector2f position = normalized(sf::Vector2f((*enemyPosition).x + (-dirX), (*enemyPosition).y + (-dirY)));
+
+		position = sf::Vector2f(position.x * 500, position.y * 500);
+
+
+		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, finalDirection, 0, 50))));
+
 
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
