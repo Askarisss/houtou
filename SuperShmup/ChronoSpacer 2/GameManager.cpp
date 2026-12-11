@@ -17,15 +17,13 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	std::cout << appPath << std::endl;
 
 	font.loadFromFile(appPath + "MyFont.ttf");
-	music.openFromFile("MenuTheme.ogg");
-	music.setLoop(true);
-	music.setVolume(40);
-	music.play();
 
 	for (int i = 0; i < 10; i++) 
 	{
 		stars.push_back(Star(5 + rand() % 6, { (float)(rand() % windowX), (float)(rand() % windowY) }, 150 + rand() % 101, 4 + rand() % 7));
 	}
+
+	sfxManager.PlayMusic(Music::Menu);
 }
 
 void GameManager::Init()
@@ -64,13 +62,13 @@ void GameManager::Reset()
 	Init();
 	DestroyBullets();
 	screen = State::Offense;
-	music.openFromFile("BossTheme.ogg");
-	music.play();
-
+	
 }
 //Update
 void GameManager::Update(float deltaTime)
 {
+	sfxManager.Update(deltaTime);
+
 	for (int i = 0; i < stars.size(); i++)
 	{
 		stars.at(i).Update(deltaTime);
@@ -142,14 +140,13 @@ void GameManager::UpdateBullets(float deltaTime)
 							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
-							music.openFromFile("ChurchUndyne.ogg");
-							music.play();
 							cooldownTimer = 0;
 							playerTouched = true;
 
 						}
 						else {
 							screen = State::Defeat;
+							sfxManager.SmoothChangeMusic(Music::GameOver);
 							IncrementDeathSaveNumber("Player");
 						}
 					}
@@ -194,8 +191,6 @@ void GameManager::UpdateDefense(float deltaTime)
 	cooldownTimer += deltaTime;
 	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
-		music.openFromFile("BossTheme.ogg");
-		music.play();
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();
@@ -221,8 +216,7 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			case 0:
 				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
-				music.openFromFile("BossTheme.ogg");
-				music.play();
+				sfxManager.SmoothChangeMusic(Music::Battle);
 				return;
 				break;
 			case 1:
