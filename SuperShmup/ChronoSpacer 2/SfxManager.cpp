@@ -1,4 +1,5 @@
 #include "SfxManager.h"
+#include <algorithm>
 
 SfxManager::SfxManager()
 {
@@ -64,7 +65,7 @@ void SfxManager::Update(float dt)
 	{
 		if (activeMusic->getPitch() < 1)
 		{
-			oldMusic->setPitch(oldMusic->getPitch() - dt);
+			oldMusic->setPitch(std::clamp(oldMusic->getPitch() - dt, 0.0f, 2.0f));
 			activeMusic->setPitch(activeMusic->getPitch() + dt);
 		}
 		else
