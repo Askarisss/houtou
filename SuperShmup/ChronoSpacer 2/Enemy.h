@@ -40,6 +40,9 @@ class Enemy
 		sf::Color rainbow[7] = { sf::Color(150, 0, 24),sf::Color(240, 74, 0),sf::Color(255, 215, 0),sf::Color(86, 130, 3),sf::Color(127, 255, 212),sf::Color(0, 112, 187),sf::Color(153, 102, 204)};
 
 
+		sf::CircleShape eyeIrisShape;
+		sf::CircleShape eyePupilShape;
+
 	public:
 		Enemy(float heathPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY);
 		void TakeAHit(float damage = 1);
@@ -77,5 +80,8 @@ class Enemy
 
 		void UpdateResidual(float dt);
 		void DrawResidual(sf::RenderWindow& window);
+
+		void UpdateEye();
+		void ChangeEyeColor(sf::Color color);
 };
 

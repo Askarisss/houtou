@@ -45,6 +45,8 @@ private:
 	SfxManager sfxManager;
 	sf::SoundBuffer shieldBlockingsoundBuffer;
 	sf::Sound shieldBlockingSound;
+	sf::SoundBuffer playerHitSoundBuffer;
+	sf::Sound playerHitSound;
 
 
 
