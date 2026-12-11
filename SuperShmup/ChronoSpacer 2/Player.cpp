@@ -119,8 +119,8 @@ void Player::GetShootSound()
 		sound->setBuffer((*shootSound.getBuffer()));
 		sound->setVolume(100);
 		//int intRand = (rand() % 20) ; si vous voulez etre chaotique
-		int intRand = (rand() % 3) + 10;
-		float newPitch = intRand / 10.f;
+		int intRand = (rand() % 120) + 50;
+		float newPitch = intRand / 100.f;
 		std::cout << newPitch << std::endl;
 		sound->setPitch(newPitch);
 		sound->play();
