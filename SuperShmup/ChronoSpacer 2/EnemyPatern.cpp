@@ -53,7 +53,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
 		offset = (offset + 1) % 2;
 		for (int i = 0; i < windowX / 15;i++) {
 			if ((i + offset) % 2 == 0) {
-				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet( playerCollision, {i*windowX/15.f,0.f}, sf::Vector2f{0,1}, 100, 0))));
+				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet( playerCollision, {i*windowX/15.f,0.f}, sf::Vector2f{0,1}, baseBulletSpeed, 0))));
 			}
 		}
 		pattern.push_back(std::move(smallPattern));
@@ -73,7 +73,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 	for (int j = 0;j < rowCount;j++) {
 		int randLine =1+( rand() % 3);
 		for (int i = 0; i < randLine;i++) {
-				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0,1 }, 100, 0))));
+				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0,1 }, baseBulletSpeed, 0))));
 		}
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
@@ -192,7 +192,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 		position = sf::Vector2f(position.x * 500, position.y * 500);
 
 
-		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, finalDirection, 0, 50))));
+		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, finalDirection, 0, std::fmax(30, 30 * std::log2f(1 * differentielPlayerEnemyDeath))))));
 
 
 		pattern.push_back(std::move(smallPattern));

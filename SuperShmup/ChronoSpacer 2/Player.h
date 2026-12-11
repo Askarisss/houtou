@@ -24,6 +24,7 @@ private:
 	std::unique_ptr<PlayerComportement> offense;
 	std::unique_ptr<PlayerComportement> defense;
 	std::list<std::unique_ptr<sf::Sound>> sounds;
+	int differentielPlayerEnemyDeath = GetDeathSaveFile("Enemy") - GetDeathSaveFile("Player");
 
 public:
 	std::shared_ptr<Collision> enemyCollision;

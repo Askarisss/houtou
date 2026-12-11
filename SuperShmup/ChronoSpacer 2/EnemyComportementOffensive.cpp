@@ -1,4 +1,5 @@
 #include "EnemyComportementOffensive.h"
+#include <algorithm>
 
 EnemyComportementOffensive::EnemyComportementOffensive(Enemy* enemy)
 	: enemy(enemy)
@@ -54,11 +55,11 @@ void EnemyComportementOffensive::Update(float dt)
 void EnemyComportementOffensive::BeginComportement()
 {
 	patterns.clear();
-	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,1.f / std::log2(1 + differentielPlayerEnemyDeath)));
-	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f / std::log2(1 + differentielPlayerEnemyDeath)));
-	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f / std::log2(1 + differentielPlayerEnemyDeath)));
-	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.05f / std::log2(1 + differentielPlayerEnemyDeath)));
-	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), 100, 1, 0.3f / std::log2(1 + differentielPlayerEnemyDeath)));
+	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 1.f));
+	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1,0.4f));
+	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.02f));
+	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.05f));
+	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.3f));
 
 
 	currentPaternIndex = rand() % patterns.size();
