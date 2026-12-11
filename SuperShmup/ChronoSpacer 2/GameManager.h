@@ -30,8 +30,8 @@ private:
 	std::vector<Star> stars;
 	sf::RenderWindow* window;
 	sf::Font font;
-	Button menuButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Offense },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
-	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color::Yellow },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color::Red } };
+	Button menuButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Offense,sf::Color(3, 192, 60)},{{(windowX / 2) - 125,750},ButtonState::Quit ,sf::Color(230, 0, 38)}};
+	Button finishButtons[2] = { { { (windowX / 2) - 125,600 },ButtonState::Retry ,sf::Color(239, 155, 15) },{ { (windowX / 2) - 125,750 },ButtonState::Quit ,sf::Color(230, 0, 38) } };
 	FeedbackShakeValue screenShake;
 	
 	//List
