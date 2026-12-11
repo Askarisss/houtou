@@ -33,7 +33,7 @@ void OffensiveComportementPlayer::DetectInput(float dt)
 
         if (bulletCooldownTimer >= bulletCooldown) {
 
-            float speed = 500 + (1 + std::clamp(0,10000,(50 * (GetDeathSaveFile("Player") - GetDeathSaveFile("Enemy")))));
+            float speed = 500 + (1 + std::clamp((50 * (GetDeathSaveFile("Player") - GetDeathSaveFile("Enemy"))),0,10000));
             player->GetAllBulletsRef().push_front(std::make_unique<Bullet>(player->enemyCollision, player->GetPosition(), sf::Vector2f(0, -1), speed, 0,nullptr,sf::Color::Yellow));
             bulletCooldownTimer = 0.f;
             player->GetShootSound();
