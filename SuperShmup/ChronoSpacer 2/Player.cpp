@@ -1,7 +1,7 @@
 #include "Player.h"
 #include <algorithm>
 
-Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos), runSpeed(runSpeed), walkSpeed(walkSpeed)
+Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos), runSpeed(runSpeed* (1 + (0.1f * malus))), walkSpeed(walkSpeed* (1 + (0.1f * malus)))
 {
 	shape = sf::CircleShape (playerSize, 3);
 	shape.setOrigin((shape.getPoint(0).x+ shape.getPoint(1).x+ shape.getPoint(2).x)/3, (shape.getPoint(0).y + shape.getPoint(1).y + shape.getPoint(2).y) / 3);
@@ -17,7 +17,7 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	shootSound.setVolume(100);
 	shootBufferRecorder.setChannelCount(1);
 	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
-	malus = std::fmax(0, std::log2f(1 + differentielPlayerEnemyDeath));
+	malus = std::fmax(0, std::log2f(1 * differentielPlayerEnemyDeath));
 }
 
 sf::Vector2f Player::GetPosition()
@@ -27,12 +27,12 @@ sf::Vector2f Player::GetPosition()
 
 float Player::GetRunSpeed()
 {
-	return runSpeed * (1 + (0.1f * malus));
+	return runSpeed;
 }
 
 float Player::GetWalkSpeed()
 {
-	return walkSpeed * (1 + (0.1f * malus));
+	return walkSpeed;
 }
 
 void Player::SetEnemy(std::shared_ptr<Collision> newEnemyCollision)

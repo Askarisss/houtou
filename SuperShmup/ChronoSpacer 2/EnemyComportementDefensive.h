@@ -21,7 +21,7 @@ class EnemyComportementDefensive
 		sf::Vector2f bulletSpawnerSouth;
 		int malus = 0;
 		float bulletSpeed = 150;
-		int differentielPlayerEnemyDeath = GetDeathSaveFile("Enemy") - GetDeathSaveFile("Player");
+		int differentielPlayerEnemyDeath =  GetDeathSaveFile("Enemy") - GetDeathSaveFile("Player");
 
 	public:
 		EnemyComportementDefensive(Enemy* enemy);

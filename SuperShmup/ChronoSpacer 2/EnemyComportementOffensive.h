@@ -23,7 +23,7 @@ class EnemyComportementOffensive
 		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;
 		std::vector<std::vector<std::unique_ptr<Bullet>>>::iterator it;
 		bool canShoot=false;
-		int differentielPlayerEnemyDeath = GetDeathSaveFile("Player") - GetDeathSaveFile("Enemy");
+		int differentielPlayerEnemyDeath =  GetDeathSaveFile("Enemy") - GetDeathSaveFile("Player");
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
