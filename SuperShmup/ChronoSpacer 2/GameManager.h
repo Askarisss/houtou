@@ -73,6 +73,7 @@ public:
 	void DrawOffense();
 	void DrawDefense();
 	void DrawMenu();
+	void DrawPlayerStat();
 	void DrawFinish(std::string title);
 	void DrawBullets();
 
