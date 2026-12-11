@@ -251,6 +251,20 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			}
 		}
 	}
+
+	else if (sf::Joystick::isButtonPressed(0, 1)) {
+
+		std::cout << "oui";
+
+		ScreenFader::fadeIn(0.05f, sf::Color::Black);
+		screen = State::Offense;
+		if (rand() % 21 < 19)
+			sfxManager.SmoothChangeMusic(Music::Battle);
+		else
+			sfxManager.PlayMusic(Music::HiddenBattle);
+		return;
+
+	}
 }
 
 
