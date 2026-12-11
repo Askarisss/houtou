@@ -54,7 +54,7 @@ void EnemyComportementOffensive::Update(float dt)
 	{
 		if (it == bulletsToSpawn.end()) {
 			canShoot = false;
-			switchPaternCooldown = 4.f;
+			switchPaternCooldown = std::fmin(1.f, std::fmax(6.f, (3.f * std::log2(1 + differentielPlayerEnemyDeath))));
 			switchPaternTimer = 0;
 		}
 		else {
