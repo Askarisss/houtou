@@ -121,7 +121,6 @@ void Player::GetShootSound()
 		//int intRand = (rand() % 20) ; si vous voulez etre chaotique
 		int intRand = (rand() % 120) + 50;
 		float newPitch = intRand / 100.f;
-		std::cout << newPitch << std::endl;
 		sound->setPitch(newPitch);
 		sound->play();
 		sounds.push_front(std::move(sound));

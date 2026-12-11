@@ -1,5 +1,6 @@
 #include "OffensiveComportementPlayer.h"
 #include <math.h>
+#include <algorithm>
 
 
 
@@ -44,12 +45,15 @@ void OffensiveComportementPlayer::DetectInput(float dt)
         
 
     dir = normalized(dir);
+    sf::Vector2f newPos;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::LShift)) {
-        player->SetPosition({ pos.x + (dir.x * player->GetWalkSpeed() * dt),pos.y + (dir.y * player->GetWalkSpeed() * dt) });
+        newPos = { pos.x + (dir.x * player->GetWalkSpeed() * dt),pos.y + (dir.y * player->GetWalkSpeed() * dt) };
     }
     else {
-        player->SetPosition({ pos.x + (dir.x * player->GetRunSpeed() * dt),pos.y + (dir.y * player->GetRunSpeed() * dt) });
+        newPos = { pos.x + (dir.x * player->GetRunSpeed() * dt),pos.y + (dir.y * player->GetRunSpeed() * dt) };
     }
+    newPos = { std::clamp(newPos.x,0 + playerSize,windowX - playerSize),std::clamp(newPos.y,0 + playerSize,windowY - playerSize) };
+    player->SetPosition(newPos);
 }
 
 void OffensiveComportementPlayer::Init()
