@@ -45,8 +45,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
 {
-	int rowCount = 10 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(10, rowCount);
+	int baseRowCount = 5;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
@@ -66,8 +67,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWall()
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 {
-	int rowCount = 20 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(20, rowCount);
+	int baseRowCount = 20;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
@@ -87,8 +89,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 
-	int rowCount = 200 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(500, rowCount);
+	int baseRowCount = 200;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
@@ -122,8 +125,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChinoise() {
 
-	int rowCount = 50 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(100, rowCount);
+	int baseRowCount = 50;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
@@ -162,8 +166,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChino
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCenter() {
 
-	int rowCount = 30 * std::log2(1 + differentielPlayerEnemyDeath);
-	rowCount = std::max(50, rowCount);
+	int baseRowCount = 30;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 
@@ -253,8 +258,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWall()
 {
-	int rowCount = 2 * std::log2(1 + std::abs(differentielPlayerEnemyDeath));
-	rowCount = std::max(5, rowCount);
+	int baseRowCount = 2;
+	int rowCount = baseRowCount * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(baseRowCount, rowCount);
 
 	int offset = 0;
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
