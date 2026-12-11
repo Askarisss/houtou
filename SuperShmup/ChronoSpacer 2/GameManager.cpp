@@ -27,6 +27,8 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	shieldBlockingsoundBuffer.loadFromFile("ShieldBlock.wav");
 	shieldBlockingSound.setBuffer(shieldBlockingsoundBuffer);
 	shieldBlockingSound.setVolume(70);
+	playerHitSoundBuffer.loadFromFile("Boom.wav");
+	playerHitSound.setBuffer(playerHitSoundBuffer);
 }
 
 void GameManager::Init()
@@ -136,6 +138,7 @@ void GameManager::UpdateBullets(float deltaTime)
 			}
 			else {
 				if (status == BulletStatus::TouchEnemy) {
+					playerHitSound.play();
 					bulletsToDestroy.push_front(std::move((*it)));
 					it = bullets[i]->erase(it);
 					if (i == 1) {
