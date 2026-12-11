@@ -300,16 +300,16 @@ void GameManager::DrawDefense()
 void GameManager::DrawMenu()
 {
 	DrawPlayerStat();
-	sf::Text text;
-	text.setFont(font);
-	text.setString("Houtou");
-	text.setCharacterSize(80);
-	text.setFillColor(sf::Color::Red);
-	text.setStyle(sf::Text::Bold | sf::Text::Underlined);
-	float center = text.getGlobalBounds().width / 2.f;
-	text.setOrigin({ center ,0 });
-	text.setPosition(sf::Vector2f(windowX / 2, 0.f));
-	window->draw(text);
+	DrawTextMenu("The Binding", 0);
+	DrawTextMenu("Of Super", 1);
+	DrawTextMenu("HOUTOU Island", 2);
+	DrawTextMenu("Party Premium", 3);
+	DrawTextMenu("Remasterd Deluxe", 4);
+	DrawTextMenu("Enhanced Royal Pro", 5);
+	DrawTextMenu("Ultimate Edition XIV 2", 6);
+	DrawTextMenu("Director's Cut, Game Of The Year Edition", 7);
+
+
 	window->draw(menuButtons[0].GetShape());
 	sf::Text playText = menuButtons[0].CreateButtonText(80, font, "Play", sf::Color::White);
 	window->draw(playText);
@@ -318,6 +318,21 @@ void GameManager::DrawMenu()
 	window->draw(quitText);
 
 	
+}
+
+void GameManager::DrawTextMenu(std::string text, int line)
+{
+	sf::Text text1;
+	text1.setFont(font);
+	text1.setString(text);
+	float height = 80 - (line+1) * 8;
+	text1.setCharacterSize(height);
+	text1.setFillColor(sf::Color::Red);
+	text1.setStyle(sf::Text::Bold | sf::Text::Underlined);
+	float center = text1.getGlobalBounds().width / 2.f;
+	text1.setOrigin({ center ,0 });
+	text1.setPosition(sf::Vector2f(windowX / 2, ((line)+80*line)));
+	window->draw(text1);
 }
 
 void GameManager::DrawPlayerStat()
