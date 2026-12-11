@@ -5,7 +5,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	player({ windowX/2 - playerSize , windowY/2 - playerSize },200,50 ),
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
-	enemy(100, 100,50,0, windowX ,0,70),
+	enemy(10, 100,50,0, windowX ,0,70),
 	screenShake(1,0.15f,0.05F)
 {
 	char cExeFilePath[256];
@@ -17,15 +17,16 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	std::cout << appPath << std::endl;
 
 	font.loadFromFile(appPath + "MyFont.ttf");
-	music.openFromFile("MenuTheme.ogg");
-	music.setLoop(true);
-	music.setVolume(40);
-	music.play();
 
 	for (int i = 0; i < 10; i++) 
 	{
 		stars.push_back(Star(5 + rand() % 6, { (float)(rand() % windowX), (float)(rand() % windowY) }, 150 + rand() % 101, 4 + rand() % 7));
 	}
+
+	sfxManager.PlayMusic(Music::Menu);
+	shieldBlockingsoundBuffer.loadFromFile("ShieldBlock.wav");
+	shieldBlockingSound.setBuffer(shieldBlockingsoundBuffer);
+	shieldBlockingSound.setVolume(70);
 }
 
 void GameManager::Init()
@@ -64,13 +65,17 @@ void GameManager::Reset()
 	Init();
 	DestroyBullets();
 	screen = State::Offense;
-	music.openFromFile("BossTheme.ogg");
-	music.play();
-
+	if (rand() % 21 < 19)
+		sfxManager.SmoothChangeMusic(Music::Battle);
+	else
+		sfxManager.ChangeActiveMusic(Music::HiddenBattle);
+	
 }
 //Update
 void GameManager::Update(float deltaTime)
 {
+	sfxManager.Update(deltaTime);
+
 	for (int i = 0; i < stars.size(); i++)
 	{
 		stars.at(i).Update(deltaTime);
@@ -118,7 +123,13 @@ void GameManager::UpdateBullets(float deltaTime)
 		while (it != bullets[i]->end()) {
 			(*it)->UpdateBullet(deltaTime);
 			BulletStatus status = (*it)->GetBulletStatus();
-			if (status == BulletStatus::TouchBordure || playerTouched) {
+			if (status == BulletStatus::TouchBordure || playerTouched || status == BulletStatus::TouchShield) {
+				if (status == BulletStatus::TouchShield)
+				{
+					float pitch = 0.85f + static_cast<float>(std::rand()) / (static_cast<float>(RAND_MAX / (1.05f - 0.9f)));
+					shieldBlockingSound.setPitch(pitch);
+					shieldBlockingSound.play();
+				}
 				bulletsToDestroy.push_front(std::move((*it)));
 				it = bullets[i]->erase(it);
 				continue;
@@ -131,6 +142,7 @@ void GameManager::UpdateBullets(float deltaTime)
 						enemy.TakeAHit();
 						if (enemy.IsDead()) {
 							screen = State::Victory;
+							sfxManager.PlayMusic(Music::Victory);
 							IncrementDeathSaveNumber("Enemy");
 						}
 					}
@@ -142,14 +154,13 @@ void GameManager::UpdateBullets(float deltaTime)
 							enemy.SwitchComportement();
 							//player.Init();
 							screen = State::Defense;
-							music.openFromFile("ChurchUndyne.ogg");
-							music.play();
 							cooldownTimer = 0;
 							playerTouched = true;
 
 						}
 						else {
 							screen = State::Defeat;
+							sfxManager.SmoothChangeMusic(Music::GameOver);
 							IncrementDeathSaveNumber("Player");
 						}
 					}
@@ -194,8 +205,6 @@ void GameManager::UpdateDefense(float deltaTime)
 	cooldownTimer += deltaTime;
 	if (cooldownTimer > defenseCooldown) {
 		screen = State::Offense;
-		music.openFromFile("BossTheme.ogg");
-		music.play();
 		enemyBullets->clear();
 		player.ChangeComportement(true);
 		enemy.SwitchComportement();
@@ -221,8 +230,10 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			case 0:
 				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
-				music.openFromFile("BossTheme.ogg");
-				music.play();
+				if (rand() % 21 < 19)
+					sfxManager.SmoothChangeMusic(Music::Battle);
+				else
+					sfxManager.ChangeActiveMusic(Music::HiddenBattle);
 				return;
 				break;
 			case 1:

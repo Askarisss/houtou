@@ -3,5 +3,6 @@
 enum class BulletStatus {
 	None,
 	TouchEnemy,
-	TouchBordure
+	TouchBordure,
+	TouchShield
 };

@@ -12,6 +12,7 @@
 #include "FeedbackShakeValue.h"
 #include "Save_File.h"
 #include "Star.h"
+#include "SfxManager.h"
 class GameManager
 {
 private:
@@ -39,9 +40,11 @@ private:
 	std::list < std::unique_ptr<Bullet>> bulletsToDestroy;
 	std::list < std::unique_ptr<sf::Sound>> soundsToDestroy;
 
-	//recording
+	//sound
 	bool isRecording;
-	sf::Music music;
+	SfxManager sfxManager;
+	sf::SoundBuffer shieldBlockingsoundBuffer;
+	sf::Sound shieldBlockingSound;
 
 
 
