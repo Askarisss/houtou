@@ -10,6 +10,10 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
 	comportement = offense.get();
+	if (!shootSoundBuffer.loadFromFile("BaseShoot.ogg"))
+		std::cout << "failed to load the sound" << std::endl;
+	shootSound.setBuffer(shootSoundBuffer);
+	shootSound.setVolume(100);
 	shootBufferRecorder.setChannelCount(1);
 	//shootSound.setBuffer(shootBufferRecorder.getBuffer());
 	malus = GetDeathSaveFile("Enemy");
@@ -105,9 +109,7 @@ void Player::StopShootSoundRecording()
 	shootBufferRecorder.stop();
 	const sf::SoundBuffer& buffer = shootBufferRecorder.getBuffer();
 	shootSound.setBuffer(buffer);
-	shootSound.setVolume(100);
 	std::cout << "recording stopped" << std::endl;
-	shootSound.play();
 }
 
 void Player::GetShootSound()

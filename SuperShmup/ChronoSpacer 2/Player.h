@@ -18,6 +18,7 @@ private:
 	std::shared_ptr<Collision> collision;
 	std::list<std::unique_ptr<Bullet>> bullets;
 	sf::SoundBufferRecorder shootBufferRecorder;
+	sf::SoundBuffer shootSoundBuffer;
 	sf::Sound shootSound;
 	int malus = 0;
 	std::unique_ptr<PlayerComportement> offense;

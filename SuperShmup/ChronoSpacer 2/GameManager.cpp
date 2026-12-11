@@ -19,6 +19,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	font.loadFromFile(appPath + "MyFont.ttf");
 	music.openFromFile("MenuTheme.ogg");
 	music.setLoop(true);
+	music.setVolume(40);
 	music.play();
 
 	for (int i = 0; i < 10; i++) 
