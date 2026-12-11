@@ -12,7 +12,8 @@ enum PaternType{
 	Forward,
 	AK47,
 	Chinesse,
-	RoundToCenter
+	RoundToCenter,
+	WallKingWall
 
 };
 
@@ -35,6 +36,7 @@ class EnemyPatern
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateAK47();
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateOmertaChinoise();
 		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateRoundToCenter();
+		std::vector<std::vector<std::unique_ptr<Bullet>>> CreateWallKingWall();
 		const PaternType GetType();
 		const float GetDuration();
 };

@@ -37,6 +37,8 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreatePatern()
 		return CreateOmertaChinoise();
 	case PaternType::RoundToCenter:
 		return CreateRoundToCenter();
+	case PaternType::WallKingWall:
+		return CreateWallKingWall();
 	}
 	
 }
@@ -189,7 +191,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 
 		sf::Vector2f position = normalized(sf::Vector2f((*enemyPosition).x + (-dirX), (*enemyPosition).y + (-dirY)));
 
-		position = sf::Vector2f(position.x * 500, position.y * 500);
+		position = sf::Vector2f(position.x * 1000, position.y * 1000);
 
 
 		smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, position, finalDirection, 0, std::fmax(30, 30 * std::log2f(1 * differentielPlayerEnemyDeath))))));
@@ -204,6 +206,105 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 	return pattern;
 
 }
+
+std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWall()
+{
+	int rowCount = 5 * std::log2(1 + differentielPlayerEnemyDeath);
+	rowCount = std::max(5, rowCount);
+
+	int offset = 0;
+	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
+	std::vector<std::unique_ptr<Bullet>> smallPattern;
+	for (int j = 0; j < rowCount; j++) {
+		
+		int horiOrVerti = rand() % 2;
+
+		if (horiOrVerti == 0) {
+			//Hori
+
+			int ballNotSpawn = rand() % 45;
+
+			int leftOrRight = rand() % 2; 
+
+			if (leftOrRight == 0) {
+				//Left
+
+				for (int i = 0; i < 45; i++) {
+
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, 20*i), sf::Vector2f(1, 0), baseBulletSpeed, 0))));
+
+					}
+
+				}
+
+			}
+
+			else {
+				//right
+
+				for (int i = 0; i < 45; i++) {
+
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX - 0.1f, 20 * i), sf::Vector2f(-1, 0), baseBulletSpeed, 0))));
+
+					}
+
+				}
+			}
+
+		}
+
+		else {
+			//Vertical
+
+			int ballNotSpawn = rand() % 25;
+
+			int upOrDown = rand() % 2;
+
+			if (upOrDown == 0) {
+				//Up
+
+				for (int i = 0; i < 25; i++) {
+
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, 0.1f), sf::Vector2f(0, 1), baseBulletSpeed, 0))));
+
+					}
+
+				}
+
+			}
+
+			else {
+				//Down
+
+				for (int i = 0; i < 25; i++) {
+
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+
+						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, windowY-0.1f), sf::Vector2f(0, -1), baseBulletSpeed, 0))));
+
+					}
+
+				}
+
+
+			}
+
+		}
+
+		
+		pattern.push_back(std::move(smallPattern));
+		smallPattern.clear();
+	}
+	return pattern;
+}
+
+
 
 const PaternType EnemyPatern::GetType()
 {

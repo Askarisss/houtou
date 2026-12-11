@@ -60,7 +60,7 @@ void EnemyComportementOffensive::BeginComportement()
 	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.02f));
 	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.05f));
 	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 0.3f));
-
+	patterns.push_back(EnemyPatern(PaternType::WallKingWall, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), std::fmax(100, (100 * std::log2f(2 * differentielPlayerEnemyDeath))), 1, 1.5f));
 
 	currentPaternIndex = rand() % patterns.size();
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
