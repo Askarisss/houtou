@@ -73,9 +73,11 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 	std::vector<std::vector<std::unique_ptr<Bullet>>> pattern = std::vector<std::vector<std::unique_ptr<Bullet>>>();
 	std::vector<std::unique_ptr<Bullet>> smallPattern;
 	for (int j = 0;j < rowCount;j++) {
-		int randLine =1+( rand() % 3);
+		int randLine = 3;
+		randLine += 1;
+
 		for (int i = 0; i < randLine;i++) {
-				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, *enemyPosition, sf::Vector2f{ 0,1 }, baseBulletSpeed, 0))));
+				smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f((*enemyPosition).x - (i * windowX/25), (*enemyPosition).y), sf::Vector2f{0,1}, baseBulletSpeed, 0))));
 		}
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
@@ -85,7 +87,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateForward()
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 
-	int rowCount = 500 * std::log2(1 + differentielPlayerEnemyDeath);
+	int rowCount = 200 * std::log2(1 + differentielPlayerEnemyDeath);
 	rowCount = std::max(500, rowCount);
 
 	int offset = 0;
@@ -120,7 +122,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateAK47() {
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateOmertaChinoise() {
 
-	int rowCount = 100 * std::log2(1 + differentielPlayerEnemyDeath);
+	int rowCount = 50 * std::log2(1 + differentielPlayerEnemyDeath);
 	rowCount = std::max(100, rowCount);
 
 	int offset = 0;
@@ -251,7 +253,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateRoundToCent
 
 std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWall()
 {
-	int rowCount = 5 * std::log2(1 + differentielPlayerEnemyDeath);
+	int rowCount = 2 * std::log2(1 + std::abs(differentielPlayerEnemyDeath));
 	rowCount = std::max(5, rowCount);
 
 	int offset = 0;
