@@ -25,6 +25,7 @@ class EnemyPatern
 		float difficulty;
 		float baseBulletSpeed;
 		float duration;
+		int differentielPlayerEnemyDeath = GetDeathSaveFile("Player") - GetDeathSaveFile("Enemy");
 
 	public:
 		EnemyPatern(PaternType paternType, std::shared_ptr<Collision> playerCollision, sf::Vector2f* enemyPosition,float baseBulletSpeed, float difficulty,float duration);

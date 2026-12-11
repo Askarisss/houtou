@@ -54,14 +54,14 @@ void EnemyComportementOffensive::Update(float dt)
 void EnemyComportementOffensive::BeginComportement()
 {
 	patterns.clear();
-	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,1.f));
-	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f));
-	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f));
-	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.05f));
-	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), 100, 1, 0.3f));
+	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,1.f * std::log2(1 + differentielPlayerEnemyDeath)));
+	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1,0.4f * std::log2(1 + differentielPlayerEnemyDeath)));
+	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.02f * std::log2(1 + differentielPlayerEnemyDeath)));
+	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), 100, 1, 0.05f * std::log2(1 + differentielPlayerEnemyDeath)));
+	patterns.push_back(EnemyPatern(PaternType::RoundToCenter, enemy->GetPlayerCollision(), enemy->GetPlayerCollision()->GetCenterPosition(), 100, 1, 0.3f * std::log2(1 + differentielPlayerEnemyDeath)));
 
 
-	currentPaternIndex = 4/*rand() % patterns.size()*/;
+	currentPaternIndex = rand() % patterns.size();
 	bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 	shootCooldown = patterns[currentPaternIndex].GetDuration();
 	it = bulletsToSpawn.begin();

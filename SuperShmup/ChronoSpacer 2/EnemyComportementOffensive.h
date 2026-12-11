@@ -4,6 +4,7 @@
 #include <iostream>
 #include <list>
 #include "EnemyPatern.h"
+#include "Save_File.h"
 
 class Enemy;
 
@@ -22,6 +23,7 @@ class EnemyComportementOffensive
 		std::vector<std::vector<std::unique_ptr<Bullet>>> bulletsToSpawn;
 		std::vector<std::vector<std::unique_ptr<Bullet>>>::iterator it;
 		bool canShoot=false;
+		int differentielPlayerEnemyDeath = GetDeathSaveFile("Player") - GetDeathSaveFile("Enemy");
 	public:
 		EnemyComportementOffensive(Enemy* enemy);
 		void Update(float dt) override;
