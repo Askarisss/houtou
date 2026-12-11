@@ -5,6 +5,7 @@ SfxManager::SfxManager()
 	menuTheme.openFromFile("MenuTheme.ogg");
 	battleTheme.openFromFile("BossTheme.ogg");
 	hiddenBattleTheme.openFromFile("ChurchUndyne.ogg");
+	victoryTheme.openFromFile("Victory.ogg");
 }
 
 void SfxManager::ChangeActiveMusic(Music music)

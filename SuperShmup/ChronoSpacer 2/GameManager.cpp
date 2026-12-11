@@ -5,7 +5,7 @@ GameManager::GameManager(sf::RenderWindow& window) :
 	player({ windowX/2 - playerSize , windowY/2 - playerSize },200,50 ),
 	//player({ windowX/2, 3*windowY/4}, 200, 10),
 	window(&window),
-	enemy(100, 100,50,0, windowX ,0,70),
+	enemy(10, 100,50,0, windowX ,0,70),
 	screenShake(1,0.15f,0.05F)
 {
 	char cExeFilePath[256];
@@ -65,6 +65,10 @@ void GameManager::Reset()
 	Init();
 	DestroyBullets();
 	screen = State::Offense;
+	if (rand() % 21 < 19)
+		sfxManager.SmoothChangeMusic(Music::Battle);
+	else
+		sfxManager.ChangeActiveMusic(Music::HiddenBattle);
 	
 }
 //Update
@@ -138,6 +142,7 @@ void GameManager::UpdateBullets(float deltaTime)
 						enemy.TakeAHit();
 						if (enemy.IsDead()) {
 							screen = State::Victory;
+							sfxManager.PlayMusic(Music::Victory);
 							IncrementDeathSaveNumber("Enemy");
 						}
 					}
@@ -225,7 +230,10 @@ void GameManager::UpdateMenu(Button buttons[], int length)
 			case 0:
 				ScreenFader::fadeIn(0.05f, sf::Color::Black);
 				screen = State::Offense;
-				sfxManager.SmoothChangeMusic(Music::Battle);
+				if (rand() % 21 < 19)
+					sfxManager.SmoothChangeMusic(Music::Battle);
+				else
+					sfxManager.ChangeActiveMusic(Music::HiddenBattle);
 				return;
 				break;
 			case 1:
