@@ -1,7 +1,8 @@
 #include "Enemy.h"
 
 Enemy::Enemy(float healthPoint, float speed, float size, float minPosX, float maxPosX, float minPosY, float maxPosY)
-	:healthPoint(healthPoint), speed(speed), minPosX(minPosX), maxPosX(maxPosX), minPosY(minPosY), maxPosY(maxPosY)
+	:healthPoint(healthPoint), speed(speed), minPosX(minPosX), maxPosX(maxPosX), minPosY(minPosY), maxPosY(maxPosY),
+	residual()
 {
 	maxHealthPoint = healthPoint;
 	shape = sf::CircleShape();
@@ -31,6 +32,9 @@ void Enemy::TakeAHit(float damage)
  
 void Enemy::Draw(sf::RenderWindow& window, bool drawHitbox)
 {
+	if (healthPoint < maxHealthPoint / 2) {
+		DrawResidual(window);
+	}
 	window.draw(shape);
 	if (drawHitbox) 
 	{
@@ -219,5 +223,52 @@ void Enemy::Update(float dt)
 {
 	currentComportement->Update(dt);
 	updateFlash(dt);
+	if (healthPoint < maxHealthPoint / 2) {
+		UpdateResidual(dt);
+	}
+}
+
+void Enemy::UpdateResidual(float dt)
+{
+	float t = healthPoint / maxHealthPoint;
+	residualDuration = 0.015f + t * (1.f - 0.015f);
+	residualTimer += dt;
+	if (residualTimer > residualDuration) {
+		std::unique_ptr<sf::CircleShape> remain = std::make_unique<sf::CircleShape>();
+		remain->setRadius(shape.getRadius());
+		remain->setOrigin(shape.getLocalBounds().height / 2, shape.getLocalBounds().width / 2);
+		remain->setFillColor(rainbow[indexRainbow]);
+		indexRainbow++;
+		if (indexRainbow > 6) {
+			indexRainbow = 0;
+		}
+		remain->setPosition({ position.x ,position.y});
+		residual.push_back(std::move(remain));
+		residualTimer = 0;
+	}
+	fadeTimer += dt;
+	if (fadeTimer > 0.02f) {
+		fadeTimer = 0;
+		std::list<std::unique_ptr<sf::CircleShape>>::iterator it = residual.begin();
+		while (it != residual.end()) {
+			sf::Color color = (*it)->getFillColor();
+			color.a -= 5;
+			if (static_cast<int>(color.a) <= 0) {
+				it = residual.erase(it);
+				continue;
+			}
+			(*it)->setFillColor(color);
+			it++;
+		}
+	}
+}
+
+void Enemy::DrawResidual(sf::RenderWindow& window)
+{
+	std::list<std::unique_ptr<sf::CircleShape>>::iterator it = residual.begin();
+	while (it != residual.end()) {
+		window.draw(*(*it));
+		it++;
+	}
 }
 
