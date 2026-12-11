@@ -275,7 +275,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 				for (int i = 0; i < 45; i++) {
 
-					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 
 						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, 20*i), sf::Vector2f(1, 0), baseBulletSpeed/3, 0))));
 
@@ -290,7 +290,7 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 
 				for (int i = 0; i < 45; i++) {
 
-					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 
 						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX - 0.1f, 20 * i), sf::Vector2f(-1, 0), baseBulletSpeed/3, 0))));
 
@@ -304,16 +304,16 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 		else {
 			//Vertical
 
-			int ballNotSpawn = rand() % 25;
+			int ballNotSpawn = rand() % 20;
 
 			int upOrDown = rand() % 2;
 
 			if (upOrDown == 0) {
 				//Up
 
-				for (int i = 0; i < 25; i++) {
+				for (int i = 0; i < 20; i++) {
 
-					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 
 						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, 0.1f), sf::Vector2f(0, 1), baseBulletSpeed/3, 0))));
 
@@ -326,9 +326,9 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateWallKingWal
 			else {
 				//Down
 
-				for (int i = 0; i < 25; i++) {
+				for (int i = 0; i < 20; i++) {
 
-					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1) {
+					if (i != ballNotSpawn && i != ballNotSpawn - 1 && i != ballNotSpawn + 1 && i != ballNotSpawn + 2) {
 
 						smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(i * 25, windowY-0.1f), sf::Vector2f(0, -1), baseBulletSpeed/3, 0))));
 
