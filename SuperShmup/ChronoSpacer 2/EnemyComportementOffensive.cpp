@@ -29,11 +29,7 @@ void EnemyComportementOffensive::Update(float dt)
 	{
 		enemy->SetDirectionY(1);
 	}
-
 	enemy->MovePosition(enemy->GetPosition() + (enemy->GetDirection() * enemy->GetSpeed() * dt));
-
-
-
 
 	shootTimer += dt;
 	switchPaternTimer += dt;
@@ -54,13 +50,14 @@ void EnemyComportementOffensive::Update(float dt)
 	{
 		if (it == bulletsToSpawn.end()) {
 			canShoot = false;
-			switchPaternCooldown = std::fmin(1.f, std::fmax(6.f, (3.f * std::log2(1 + differentielPlayerEnemyDeath))));
+			float value = (3.f * std::log2(1 + differentielPlayerEnemyDeath));
+			switchPaternCooldown = std::clamp(6.f-value,1.f,6.f);
 			switchPaternTimer = 0;
 		}
 		else {
 			shootTimer = 0;
 			shootCooldown = patterns[currentPaternIndex].GetDuration();
-			ShootForward();
+			Shoot();
 			it++;
 		}
 	}
@@ -69,7 +66,7 @@ void EnemyComportementOffensive::Update(float dt)
 void EnemyComportementOffensive::BeginComportement()
 {
 	patterns.clear();
-	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(60/1.5f, (60 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 2.f));
+	patterns.push_back(EnemyPatern(PaternType::Wall, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(60/1.5f, (60 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 2.2f));
 	patterns.push_back(EnemyPatern(PaternType::Forward, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100/1.5f, (100 * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f,0.4f));
 	patterns.push_back(EnemyPatern(PaternType::AK47, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/1.5f * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 0.02f));
 	patterns.push_back(EnemyPatern(PaternType::Chinesse, enemy->GetPlayerCollision(), enemy->GetPositionPtr(), std::fmax(100, (100/1.5f * std::log2f(1.f * differentielPlayerEnemyDeath))), 1.f, 0.05f));
@@ -86,7 +83,7 @@ void EnemyComportementOffensive::BeginComportement()
 	canShoot = true;
 }
 
-void EnemyComportementOffensive::ShootForward()
+void EnemyComportementOffensive::Shoot()
 {
 	std::vector<std::unique_ptr<Bullet>>::iterator jt = it->begin();
 	while (jt != it->end()) {
@@ -100,9 +97,5 @@ void EnemyComportementOffensive::ShootForward()
 		jt++;
 		
 	}
-	//std::vector<std::unique_ptr<Bullet>>  spawn = bulletsToSpawn.at(0);
-	
-	//bullets->push_front()
-	//bullets->push_front(std::make_unique<Bullet>(enemy->GetPlayerCollision(), enemy->GetPosition(), sf::Vector2f{0,1}, 100, 0));
 }
 

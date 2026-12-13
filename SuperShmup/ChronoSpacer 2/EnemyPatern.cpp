@@ -121,10 +121,10 @@ std::vector<std::vector<std::unique_ptr<Bullet>>> EnemyPatern::CreateBulletFromS
 		float speed = baseBulletSpeed/2 - 30 + (rand() % 131);
 		int position = rand() % windowY;
 		if (negativ == 0) {
-			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, position), sf::Vector2f(1,0), speed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(0.1, position), sf::Vector2f(1,0), speed/1.2, 0))));
 		}
 		else {
-			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX-0.1f, position), sf::Vector2f(-1, 0), speed, 0))));
+			smallPattern.push_back(std::move(std::make_unique<Bullet>(Bullet(playerCollision, sf::Vector2f(windowX-0.1f, position), sf::Vector2f(-1, 0), speed/1.2, 0))));
 		}
 		pattern.push_back(std::move(smallPattern));
 		smallPattern.clear();
