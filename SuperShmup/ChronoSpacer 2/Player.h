@@ -45,7 +45,7 @@ public:
 	std::shared_ptr<Collision> GetCollision();
 	void StartShootSoundRecording();
 	void StopShootSoundRecording();
-	void GetShootSound();
+	sf::Sound& GetShootSound();
 	void Reset();
 
 	std::list<std::unique_ptr<sf::Sound>>& GetAllSoundsRef();
