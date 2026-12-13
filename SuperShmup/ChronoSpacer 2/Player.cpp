@@ -6,7 +6,7 @@ Player::Player(sf::Vector2f pos, float runSpeed, float walkSpeed):position(pos),
 	shape = sf::CircleShape (playerSize, 3);
 	shape.setOrigin((shape.getPoint(0).x+ shape.getPoint(1).x+ shape.getPoint(2).x)/3, (shape.getPoint(0).y + shape.getPoint(1).y + shape.getPoint(2).y) / 3);
 	shape.setFillColor(sf::Color(100, 250, 50));
-	collision = std::make_unique<Collision>(position,playerSize/2);
+	collision = std::make_unique<Collision>(position,playerSize/3);
 	collision->MoveCenter(position);
 	offense = std::make_unique<OffensiveComportementPlayer>(this);
 	defense = std::make_unique<DefensiveComportementPlayer>(this);
