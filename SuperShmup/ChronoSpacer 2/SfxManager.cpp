@@ -5,12 +5,16 @@ SfxManager::SfxManager()
 {
 	menuThemeBuffer.loadFromFile("MenuTheme.ogg");
 	menuTheme.load(menuThemeBuffer);
+	menuTheme.setLoop(true);
 	battleThemeBuffer.loadFromFile("BossTheme.ogg");
 	battleTheme.load(battleThemeBuffer);
+	battleTheme.setLoop(true);
 	hiddenBattleThemeBuffer.loadFromFile("ChurchUndyne.ogg");
 	hiddenBattleTheme.load(hiddenBattleThemeBuffer);
+	hiddenBattleTheme.setLoop(true);
 	victorythemeBuffer.loadFromFile("Victory.ogg");
 	victoryTheme.load(victorythemeBuffer);
+	victoryTheme.setLoop(true);
 }
 
 void SfxManager::ChangeActiveMusic(Music music)
@@ -52,7 +56,6 @@ void SfxManager::PlayMusic(Music music)
 	ChangeActiveMusic(music);
 
 	activeMusic->play();
-	activeMusic->setLoop(true);
 }
 
 void SfxManager::SmoothChangeMusic(Music music)
