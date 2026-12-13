@@ -149,10 +149,8 @@
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="ChronoSpacer 2.cpp" />
     <ClCompile Include="Collision.cpp" />
-    <ClCompile Include="Collisionnable.cpp" />
     <ClCompile Include="CustomStream.cpp" />
     <ClCompile Include="DefensiveComportementPlayer.cpp" />
-    <ClCompile Include="DefensivePhaseGM.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyComportement.cpp" />
     <ClCompile Include="EnemyComportementDefensive.cpp" />
@@ -161,7 +159,6 @@
     <ClCompile Include="FeedbackShakeValue.cpp" />
     <ClCompile Include="GameManager.cpp" />
     <ClCompile Include="OffensiveComportementPlayer.cpp" />
-    <ClCompile Include="Phase.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerComportement.cpp" />
     <ClCompile Include="Save_File.cpp" />
@@ -171,17 +168,14 @@
     <ClCompile Include="Shield.cpp" />
     <ClCompile Include="Star.cpp" />
     <ClCompile Include="Utils.cpp" />
-    <ClCompile Include="VFXExplosion.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BulletStatus.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="Collision.h" />
-    <ClInclude Include="Collisionnable.h" />
     <ClInclude Include="CustomStream.h" />
     <ClInclude Include="DefensiveComportementPlayer.h" />
-    <ClInclude Include="DefensivePhaseGM.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyComportement.h" />
     <ClInclude Include="EnemyComportementDefensive.h" />
@@ -190,7 +184,6 @@
     <ClInclude Include="FeedbackShakeValue.h" />
     <ClInclude Include="GameManager.h" />
     <ClInclude Include="OffensiveComportementPlayer.h" />
-    <ClInclude Include="Phase.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerComportement.h" />
     <ClInclude Include="Save_File.h" />
@@ -200,7 +193,6 @@
     <ClInclude Include="Shield.h" />
     <ClInclude Include="Star.h" />
     <ClInclude Include="Utils.h" />
-    <ClInclude Include="VFXExplosion.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
