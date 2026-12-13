@@ -40,7 +40,6 @@ void EnemyComportementOffensive::Update(float dt)
 		while (currentPaternIndex == paternDone) {
 			currentPaternIndex = rand() % patterns.size();
 		}
-		std::cout << currentPaternIndex << std::endl;
 		bulletsToSpawn = patterns[currentPaternIndex].CreatePatern();
 		it = bulletsToSpawn.begin();
 		paternDone = currentPaternIndex;

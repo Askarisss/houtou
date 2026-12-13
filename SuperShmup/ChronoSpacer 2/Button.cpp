@@ -27,14 +27,14 @@ ButtonState Button::GetClick(sf::RenderWindow &window)
     return ButtonState::None;
 }
 
-void Button::SetPosition(sf::Vector2f pos)
-{
-    shape.setPosition(pos);
-}
-
 sf::RectangleShape Button::GetShape()
 {
     return shape;
+}
+
+void Button::SetPosition(sf::Vector2f pos)
+{
+    shape.setPosition(pos);
 }
 
 sf::Text Button::CreateButtonText(int size, sf::Font& font, std::string text,sf::Color color)

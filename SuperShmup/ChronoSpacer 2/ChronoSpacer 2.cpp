@@ -22,11 +22,6 @@ int main()
 	GameManager manager{window};
 	manager.Init();
 	sf::Clock clock;
-	
-	std::cout << std::endl << "PlayerDeath = " << GetDeathSaveFile("Player") << std::endl;
-
-	//std::unique_ptr<Bullet> bullet = std::make_unique<Bullet>(manager.player.GetCollision(), sf::Vector2f(100, 100), sf::Vector2f(0, -1), 100, 0);
-
 
 	// Game loop
 	while (window.isOpen()) {
@@ -43,29 +38,10 @@ int main()
 
 
 		manager.Update(deltaTime);
-		//bullet->UpdateBullet(deltaTime);
-
-		//if (bullet->GetBulletStatus() == BulletStatus::TouchBordure) {
-
-		//	bullet = nullptr;
-
-		//}
-
-
 
 		window.clear();
-		// Whatever I want to draw goes here
 
 		manager.Draw();
-
-		//if (bullet != nullptr) {
-		//	window.draw(bullet->shape);
-		//}
-		
-
-
-
-
 
 		window.display();
 		manager.DestroyBullets();

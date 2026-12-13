@@ -19,9 +19,4 @@ public:
 	DefensiveComportementPlayer(Player* player);
 	Player* player;
 	std::unique_ptr<Shield> shield;
-
-
-	
-
-
 };

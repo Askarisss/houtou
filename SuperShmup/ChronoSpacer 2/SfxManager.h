@@ -39,7 +39,5 @@ public:
 	void Update(float dt);
 	void MuffleSound();
 	void UnMuffleSound();
-
-
 };
 
