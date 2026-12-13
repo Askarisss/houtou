@@ -183,7 +183,7 @@ void GameManager::UpdateRecording(float deltaTime)
 void GameManager::UpdateSounds()
 {
 	std::list<std::unique_ptr<sf::Sound>>::iterator it = (&player.GetAllSoundsRef())->begin();
-	while (it != (&player.GetAllSoundsRef())->begin()) {
+	while (it != (&player.GetAllSoundsRef())->end()) {
 		sf::SoundSource::Status status = (*it)->getStatus();
 		if (status == sf::SoundSource::Status::Stopped) {
 			soundsToDestroy.push_front(std::move((*it)));

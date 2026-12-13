@@ -113,21 +113,21 @@ void Player::StopShootSoundRecording()
 	std::cout << "recording stopped" << std::endl;
 }
 
-sf::Sound& Player::GetShootSound()
+void Player::GetShootSound()
 {
-	//if (shootSound.getBuffer() != nullptr) {
-	//	std::unique_ptr<sf::Sound> sound = std::make_unique<sf::Sound>();
-	//	sound->setBuffer((*shootSound.getBuffer()));
-	//	sound->setVolume(100);
-	//	//int intRand = (rand() % 20) ; si vous voulez etre chaotique
-	//	int intRand = (rand() % 120) + 50;
-	//	float newPitch = intRand / 100.f;
-	//	sound->setPitch(newPitch);
-	//	sound->play();
-	//	sounds.push_front(std::move(sound));
-	//}
-	shootSound.setPitch(((rand() % 120) + 50) / 100.0f);
-	return shootSound;
+	if (shootSound.getBuffer() != nullptr) {
+		std::unique_ptr<sf::Sound> sound = std::make_unique<sf::Sound>();
+		sound->setBuffer((*shootSound.getBuffer()));
+		sound->setVolume(100);
+		//int intRand = (rand() % 20) ; si vous voulez etre chaotique
+		int intRand = (rand() % 120) + 50;
+		float newPitch = intRand / 100.f;
+		sound->setPitch(newPitch);
+		sound->play();
+		sounds.push_front(std::move(sound));
+	}
+	//shootSound.setPitch(((rand() % 120) + 50) / 100.0f);
+	//return shootSound;
 }
 
 void Player::Reset()
