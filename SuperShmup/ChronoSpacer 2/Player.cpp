@@ -126,7 +126,7 @@ sf::Sound& Player::GetShootSound()
 	//	sound->play();
 	//	sounds.push_front(std::move(sound));
 	//}
-	shootSound.setPitch(0.85f + static_cast<float>(std::rand()) / (static_cast<float>(RAND_MAX / (1.05f - 0.9f))));
+	shootSound.setPitch(((rand() % 120) + 50) / 100.0f);
 	return shootSound;
 }
 

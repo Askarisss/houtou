@@ -103,15 +103,8 @@ void GameManager::Update(float deltaTime)
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::X))
 	{
-		switch (isRecording)
-		{
-		case false:
+		if (!isRecording)
 			StartShootSoundRecording();
-			break;
-		case true:
-			StopShootSoundRecording();
-			break;
-		}
 	}
 
 }
